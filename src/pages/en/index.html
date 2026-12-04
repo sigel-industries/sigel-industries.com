@@ -132,7 +132,7 @@ hero_preload: true
           </p>
 <div class="hero-buttons reveal">
 <button class="btn btn-primary" data-order-open="" type="button">Get the Web Intelligence report</button>
-<a class="btn btn-ghost" href="../docs/demo-report-en.pdf" rel="noopener" target="_blank">View report sample</a>
+{% if site.demo_report %}<a class="btn btn-ghost" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">View report sample</a>{% endif %}
 </div>
 <div aria-label="Service parameters" class="hero-meta reveal">
 {%- for value, label in t.home_meta %}<div><b>{{ value }}</b><span>{{ label }}</span></div>{%- endfor %}
@@ -271,7 +271,7 @@ hero_preload: true
 <div class="report-meter"><span>{{ label }}<b>{{ t.report.dashboard.bars[loop.index0] }}</b></span><i style="--v:{{ t.report.dashboard.bars[loop.index0] }}%"></i></div>
 {%- endfor %}
 </div>
-</div><div class="report-actions reveal"><a class="btn btn-primary" href="../docs/demo-report-en.pdf" rel="noopener" target="_blank">View report sample</a><p>The sample shows the output structure. A real report contains specific measurements, interpretation, priorities and evidence data for the submitted website.</p></div>
+</div>{% if site.demo_report %}<div class="report-actions reveal"><a class="btn btn-primary" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">View report sample</a><p>The sample shows the output structure. A real report contains specific measurements, interpretation, priorities and evidence data for the submitted website.</p></div>{% endif %}
 </div>
 </section>
 <section class="section" id="guides">
@@ -325,7 +325,7 @@ hero_preload: true
 </details>
 <details>
 <summary>What if the report tells me nothing new? <span>+</span></summary>
-<p>Look at the <a href="/docs/demo-report-en.pdf" rel="noopener" target="_blank">sample report</a> first so you know what you get. If the delivered report does not match the described scope, you can file a complaint under the <a href="/en/terms.html">Terms and Conditions</a>.</p>
+<p>{% if site.demo_report %}Look at the <a href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">sample report</a> first so you know what you get. {% endif %}If the delivered report does not match the described scope, you can file a complaint under the <a href="/en/terms.html">Terms and Conditions</a>.</p>
 </details>
 </div>
 <div class="faq-group" id="faq-4">

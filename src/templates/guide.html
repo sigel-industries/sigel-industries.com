@@ -12,7 +12,7 @@
 <p class="guide-lead reveal">{% block guide_lead %}{% endblock %}</p>
 <div class="hero-buttons reveal">
 <button class="btn btn-primary" data-order-open="" data-track="guide-hero" type="button">{{ g.order }}</button>
-<a class="btn btn-ghost" data-track="guide-hero" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ g.demo }}</a>
+{% if site.demo_report %}<a class="btn btn-ghost" data-track="guide-hero" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ g.demo }}</a>{% endif %}
 </div>
 <dl class="guide-facts reveal">
 {%- for value, label in g.facts %}

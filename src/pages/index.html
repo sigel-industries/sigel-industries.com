@@ -132,7 +132,7 @@ hero_preload: true
           </p>
 <div class="hero-buttons reveal">
 <button class="btn btn-primary" data-order-open="" type="button">Získat Web Intelligence report</button>
-<a class="btn btn-ghost" href="docs/demo-report.pdf" rel="noopener" target="_blank">Prohlédnout ukázku reportu</a>
+{% if site.demo_report %}<a class="btn btn-ghost" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">Prohlédnout ukázku reportu</a>{% endif %}
 </div>
 <div aria-label="Parametry služby" class="hero-meta reveal">
 {%- for value, label in t.home_meta %}<div><b>{{ value }}</b><span>{{ label }}</span></div>{%- endfor %}
@@ -328,10 +328,10 @@ hero_preload: true
 {%- endfor %}
 </div>
 </div>
-<div class="report-actions reveal">
-<a class="btn btn-primary" href="docs/demo-report.pdf" rel="noopener" target="_blank">Prohlédnout ukázku reportu</a>
+{% if site.demo_report %}<div class="report-actions reveal">
+<a class="btn btn-primary" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">Prohlédnout ukázku reportu</a>
 <p>Ukázka ukazuje strukturu výstupu. Reálný report obsahuje konkrétní měření, interpretaci, priority a důkazová data pro zadaný web.</p>
-</div>
+</div>{% endif %}
 </div>
 </section>
 <section class="section" id="pruvodci">
@@ -410,7 +410,7 @@ hero_preload: true
 </details>
 <details>
 <summary>Co když mi report neřekne nic nového? <span>+</span></summary>
-<p>Podívejte se nejdřív do <a href="/docs/demo-report.pdf" rel="noopener" target="_blank">ukázkového reportu</a>, ať víte, co dostanete. Pokud dodaný report neodpovídá popsanému rozsahu, můžete jej reklamovat podle <a href="/obchodni-podminky.html">obchodních podmínek</a>.</p>
+<p>{% if site.demo_report %}Podívejte se nejdřív do <a href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">ukázkového reportu</a>, ať víte, co dostanete. {% endif %}Pokud dodaný report neodpovídá popsanému rozsahu, můžete jej reklamovat podle <a href="/obchodni-podminky.html">obchodních podmínek</a>.</p>
 </details>
 </div>
 <div class="faq-group" id="faq-4">

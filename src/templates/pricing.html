@@ -22,7 +22,7 @@
 <p class="guide-lead reveal">{{ P.lead }}</p>
 <div class="hero-buttons reveal">
 <button class="btn btn-primary" data-order-open="" data-track="pricing-hero" type="button">{{ P.cta_hero }}</button>
-<a class="btn btn-ghost" data-track="pricing" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ P.demo }}</a>
+{% if site.demo_report %}<a class="btn btn-ghost" data-track="pricing" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ P.demo }}</a>{% endif %}
 </div>
 <ul class="pr-promise reveal">
 {%- for b, rest in P.promise %}
@@ -118,7 +118,7 @@
 <ul class="order-links">
 <li><a href="#obsah">{{ P.ag_links[0] }}</a></li>
 <li><a href="{{ t.compare_url }}">{{ P.ag_links[1] }}</a></li>
-<li><a data-track="pricing" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ P.ag_links[2] }}</a></li>
+{% if site.demo_report %}<li><a data-track="pricing" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ P.ag_links[2] }}</a></li>{% endif %}
 </ul>
 </div>
 </div>

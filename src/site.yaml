@@ -11,3 +11,5 @@ locales: {cs: cs_CZ, sk: sk_SK, en: en_GB, de: de_DE}
 # Advertising pixels: loaded only after cookie consent. Empty = disabled (and not mentioned in cookie bar / privacy).
 linkedin_partner_id: ''
 meta_pixel_id: ''
+# Demo report PDF (i18n chrome.demo). false = every demo link is hidden; set true once the PDFs are back in static/docs/.
+demo_report: false
