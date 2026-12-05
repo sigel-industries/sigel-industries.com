@@ -338,7 +338,7 @@ home_flow_out:
 - 'Výstup: prioritní roadmapa'
 home_report_bars: [Výkon, SEO, UX, Přístupnost, Nabídka, Důvěra]
 home_faq:
-  lead: Jedenáct odpovědí ve čtyřech skupinách. Nenašli jste svou otázku?
+  lead: Dvanáct odpovědí ve čtyřech skupinách. Nenašli jste svou otázku?
   contact: Napište nám
   groups:
   - [Služba, [0, 1, 3]]
@@ -661,6 +661,8 @@ pricing:
     - Report hodnotí web jako celek, ne každou URL velkého e-shopu zvlášť.
   - - Hlavně implementace
     - SIGEL řekne, co opravit a v jakém pořadí. Samotné úpravy dělá váš vývojář nebo agentura.
+  - - Audit zdarma
+    - Nenabízíme. Bezplatný audit bývá reklama na prodej. Diagnostika a postup jsou práce, a ta se platí.
   ag_tag: Agentury a více webů
   ag_h2: Reporty pro klienty, pravidelně.
   ag_p: Potřebujete reporty pro více webů nebo klientů? Objednejte první report, nebo napište na <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a> a domluvíme podmínky opakované spolupráce.

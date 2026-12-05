@@ -339,7 +339,7 @@ home_flow_out:
 - 'Output: priority roadmap'
 home_report_bars: [Performance, SEO, UX, Accessibility, Offer, Trust]
 home_faq:
-  lead: Eleven answers in four groups. Did not find your question?
+  lead: Twelve answers in four groups. Did not find your question?
   contact: Write to us
   groups:
   - [The service, [0, 1, 3]]
@@ -649,6 +649,8 @@ pricing:
     - The report assesses the website as a whole, not every URL of a large e-shop.
   - - Mainly implementation
     - SIGEL tells you what to fix and in which order. Your developer or agency makes the changes.
+  - - A free audit
+    - We do not offer one. A free audit is usually a sales pitch. Diagnosis and a plan are work, and work is paid.
   ag_tag: Agencies and multiple websites
   ag_h2: Reports for clients, on a regular basis.
   ag_p: Need reports for several websites or clients? Order the first report, or write to <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a> and we will agree terms for ongoing work.

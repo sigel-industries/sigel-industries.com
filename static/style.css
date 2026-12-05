@@ -1494,3 +1494,4 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .footer-brand > a, .footer-founder a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer-founder { margin-bottom: 0; }
 }
+.pr-not-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
