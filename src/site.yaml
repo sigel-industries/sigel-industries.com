@@ -13,3 +13,5 @@ linkedin_partner_id: ''
 meta_pixel_id: ''
 # Demo report PDF (i18n chrome.demo). false = every demo link is hidden; set true once the PDFs are back in static/docs/.
 demo_report: false
+# IndexNow key (Bing, Seznam, Yandex, Naver, Yep); the same value is served as /327450870de1a186bfcfa592cb19d7fc.txt
+indexnow_key: 327450870de1a186bfcfa592cb19d7fc

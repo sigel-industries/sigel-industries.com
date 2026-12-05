@@ -165,20 +165,52 @@ def main():
     print(f'built {len(pages)} pages -> {OUT.relative_to(ROOT)}')
 
 
+MAIN_RE = re.compile(r'<main\b.*?</main>', re.S)
+
+
+def load_seo_state():
+    """Previous deploy's {url: {hash, lastmod}}: from SEO_STATE_URL (the live site, in CI) or nothing."""
+    import os
+    import urllib.request
+    src = os.environ.get('SEO_STATE_URL')
+    if not src:
+        return {}
+    try:
+        with urllib.request.urlopen(src, timeout=15) as r:
+            return json.loads(r.read().decode('utf-8'))
+    except Exception as exc:  # first deploy or site down: every page counts as changed
+        print(f'seo state unavailable ({exc}); all pages treated as changed', file=sys.stderr)
+        return {}
+
+
 def write_sitemap(site, pages):
+    """Sitemap with honest lastmod (the day a page's main content last changed) and the list of
+    changed URLs for IndexNow. Change = sha256 of the rendered <main>, so a CSS hash alone is not a change."""
     today = datetime.date.today().isoformat()
-    rows = []
+    prev = load_seo_state()
+    state, changed, rows = {}, [], []
     for _, meta, _ in sorted(pages, key=lambda p: p[1]['url']):
         if 'noindex' in (meta.get('robots') or ''):
             continue
+        html = out_path(meta['url']).read_text(encoding='utf-8')
+        m = MAIN_RE.search(html)
+        digest = hashlib.sha256((m.group(0) if m else html).encode('utf-8')).hexdigest()[:16]
+        old = prev.get(meta['url'])
+        lastmod = old['lastmod'] if old and old.get('hash') == digest else today
+        if lastmod == today and (not old or old.get('hash') != digest):
+            changed.append(site['origin'] + meta['url'])
+        state[meta['url']] = {'hash': digest, 'lastmod': lastmod}
         links = ''.join(
             f'\n    <xhtml:link rel="alternate" hreflang="{lang}" href="{escape(site["origin"] + url)}"/>'
             for lang, url in (meta.get('alternates') or {}).items())
-        rows.append(f'  <url>\n    <loc>{escape(site["origin"] + meta["url"])}</loc>\n    <lastmod>{today}</lastmod>{links}\n  </url>')
+        rows.append(f'  <url>\n    <loc>{escape(site["origin"] + meta["url"])}</loc>\n    <lastmod>{lastmod}</lastmod>{links}\n  </url>')
     (OUT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + '\n'.join(rows) + '\n</urlset>\n', encoding='utf-8')
+    (OUT / 'seo-state.json').write_text(json.dumps(state, indent=0, sort_keys=True), encoding='utf-8')
+    (ROOT / 'indexnow-urls.txt').write_text(''.join(u + '\n' for u in changed), encoding='utf-8')
+    print(f'sitemap: {len(rows)} urls, {len(changed)} changed since last deploy')
 
 
 def check_links():

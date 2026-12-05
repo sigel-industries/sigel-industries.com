@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.changed.outputs.urls }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +26,10 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python src/build.py
+        env:
+          SEO_STATE_URL: https://sigel-industries.com/seo-state.json
+      - id: changed
+        run: echo "urls=$(python -c "import json; print(json.dumps(open('indexnow-urls.txt').read().split()))")" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -36,3 +42,25 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  indexnow:
+    # tell Bing, Seznam, Yandex, Naver and Yep which pages changed in this deploy (Google does not use IndexNow)
+    needs: [build, deploy]
+    if: needs.build.outputs.changed != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit changed URLs
+        env:
+          URLS: ${{ needs.build.outputs.changed }}
+        run: |
+          KEY=$(sed -n 's/^indexnow_key: //p' src/site.yaml)
+          python - "$KEY" <<'PY'
+          import json, os, sys, urllib.request
+          key, urls = sys.argv[1], json.loads(os.environ['URLS'])
+          body = json.dumps({'host': 'sigel-industries.com', 'key': key,
+                             'keyLocation': f'https://sigel-industries.com/{key}.txt', 'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                       headers={'Content-Type': 'application/json; charset=utf-8'})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print('IndexNow', r.status, len(urls), 'urls')
+          PY
