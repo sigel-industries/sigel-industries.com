@@ -59,6 +59,10 @@ chrome:
     - SEO audit vs. audit webu
   - - /sk/audit-webu-agentura-nastroje-alebo-sigel/
     - Agentúra, nástroje, alebo SIGEL
+  - - /sk/pristupnost-e-shopu-zakon/
+    - Prístupnosť e-shopu
+  - - /sk/spf-dkim-dmarc/
+    - SPF, DKIM a DMARC
   nav_products:
   - - /sk/cennik/
     - Cenník
@@ -265,6 +269,12 @@ guide:
   - - /sk/audit-webu-agentura-nastroje-alebo-sigel/
     - Agentúra, nástroje, alebo SIGEL?
     - 'Jedenásť oblastí vedľa seba: čo ktorý audit pokryje, koľko stojí a kedy sa hodí.'
+  - - /sk/pristupnost-e-shopu-zakon/
+    - Prístupnosť e-shopu
+    - 'Koho sa týka zákon 351/2022 Z. z., čo musí e-shop spĺňať, aké hrozia pokuty a ako stav overiť.'
+  - - /sk/spf-dkim-dmarc/
+    - SPF, DKIM a DMARC
+    - 'Prečo môže ktokoľvek posielať e-maily vaším menom, ako to overiť a ako doménu zabezpečiť.'
 home_compare:
   tag: Porovnanie
   h2:

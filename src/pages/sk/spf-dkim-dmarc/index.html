@@ -1,0 +1,164 @@
+---
+url: /sk/spf-dkim-dmarc/
+lang: sk
+title: 'SPF, DKIM a DMARC: ochrana domény pred zneužitím | SIGEL'
+description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /spf-dkim-dmarc/
+  sk: /sk/spf-dkim-dmarc/
+og_type: article
+og_title: 'SPF, DKIM a DMARC: ochrana domény pred zneužitím | SIGEL'
+og_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.'
+og_image_alt: 'SIGEL Web Intelligence — SPF, DKIM a DMARC: ochrana domény pred zneužitím'
+twitter_title: 'SPF, DKIM a DMARC: ochrana domény pred zneužitím | SIGEL'
+twitter_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "IČO",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Praha",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/sk/spf-dkim-dmarc/#webpage",
+      "url": "https://sigel-industries.com/sk/spf-dkim-dmarc/",
+      "name": "SPF, DKIM a DMARC: ochrana domény pred zneužitím | SIGEL",
+      "description": "Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "sk"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://sigel-industries.com/sk/spf-dkim-dmarc/#article",
+      "headline": "SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom",
+      "description": "Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.",
+      "inLanguage": "sk",
+      "mainEntityOfPage": {
+        "@id": "https://sigel-industries.com/sk/spf-dkim-dmarc/#webpage"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Daniel Hajduk",
+        "url": "https://www.linkedin.com/in/daniel-hajduk-/"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "datePublished": "2026-12-05",
+      "dateModified": "2026-12-05"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/sk/spf-dkim-dmarc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/sk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom",
+          "item": "https://sigel-industries.com/sk/spf-dkim-dmarc/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}Bezpečnosť e-mailu{% endblock %}
+{% block guide_title %}SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom{% endblock %}
+{% block guide_lead %}Bez správne nastavených DNS záznamov môže podvodník poslať faktúru z vašej domény a príjemca nespozná rozdiel. Ako to funguje, ako to overiť a čo nastaviť.{% endblock %}
+{% block guide_body %}
+<p>E-mail vznikol v čase, keď sa nikto nepýtal, či je odosielateľ tým, za koho sa vydáva. Adresu v poli „Od“ môže do správy napísať ktokoľvek. SPF, DKIM a DMARC sú tri záznamy v DNS vašej domény, ktoré príjemcom povedia, ktoré servery smú za vašu doménu posielať poštu a čo robiť so správou, ktorá to nesplní.</p>
+<h2>Prečo to firmu zaujíma</h2>
+<p>Najčastejší scenár nie je technický útok, ale obyčajný podvod: zákazník dostane „vašu“ faktúru s iným číslom účtu alebo kolega „váš“ e-mail so žiadosťou o platbu. Bez ochrany taká správa prejde a nesie vašu značku. Druhý dopad je doručiteľnosť: veľkí poskytovatelia pošty dnes správy bez overenia častejšie posielajú do spamu a Google aj Yahoo od roku 2024 vyžadujú SPF, DKIM a DMARC od odosielateľov s veľkým objemom pošty.</p>
+<h2>SPF: zoznam povolených serverov</h2>
+<p>SPF (Sender Policy Framework) je TXT záznam, ktorý vymenuje servery oprávnené posielať poštu za doménu. Vyzerá napríklad takto:</p>
+<pre><code>v=spf1 include:_spf.google.com include:spf.vas-newsletter.sk -all</code></pre>
+<p>Koniec záznamu určuje, čo s ostatnými: <code>-all</code> znamená „odmietnuť“, <code>~all</code> „označiť ako podozrivé“. Doména smie mať len jeden SPF záznam a ten pri vyhodnotení nesmie vyvolať viac ako 10 DNS dopytov, inak je neplatný. To je častá chyba firiem, ktoré postupne pridávajú ďalšie a ďalšie služby.</p>
+<h2>DKIM: podpis každej správy</h2>
+<p>DKIM (DomainKeys Identified Mail) pridá ku každej odoslanej správe kryptografický podpis. Verejný kľúč je v DNS pod takzvaným selektorom, napríklad <code>google._domainkey.vasafirma.sk</code>. Príjemca podľa neho overí, že správu naozaj odoslal oprávnený server a že ju cestou nikto nezmenil. DKIM sa zapína u poskytovateľa pošty a pri každej službe, ktorá posiela e-maily za vás, teda aj pri newsletteri, CRM alebo fakturačnom systéme.</p>
+<h2>DMARC: pravidlo a kontrola</h2>
+<p>DMARC spojí SPF a DKIM s adresou v poli „Od“ a povie príjemcovi, čo urobiť so správou, ktorá neprejde:</p>
+<ul>
+<li><code>p=none</code> len sleduje a nič neblokuje,</li>
+<li><code>p=quarantine</code> posiela podozrivé správy do spamu,</li>
+<li><code>p=reject</code> ich úplne odmietne.</li>
+</ul>
+<pre><code>v=DMARC1; p=reject; rua=mailto:dmarc@vasafirma.sk</code></pre>
+<p>Veľa firiem má DMARC nastavený na <code>p=none</code> a myslí si, že je chránených. Nie sú: <code>p=none</code> je fáza sledovania, nie ochrana. Adresa v <code>rua</code> pritom dostáva súhrnné reporty o tom, kto za vašu doménu posiela poštu, a práve podľa nich sa dá bezpečne prejsť na prísnejšie pravidlo.</p>
+<h2>Domény, ktoré poštu neposielajú</h2>
+<p>Častá a ľahko prehliadnuteľná diera: doména, z ktorej nikdy nechodí pošta, napríklad druhá doména značky, stará doména alebo doména kampane. Ak nemá žiadny SPF ani DMARC, dá sa zneužiť rovnako dobre ako hlavná doména. Riešením sú dva riadky v DNS:</p>
+<pre><code>v=spf1 -all
+v=DMARC1; p=reject</code></pre>
+<h2>Ako záznamy overiť</h2>
+<p>Stav zistíte v príkazovom riadku alebo v ľubovoľnom online nástroji pre DNS:</p>
+<pre><code>nslookup -type=txt vasafirma.sk
+nslookup -type=txt _dmarc.vasafirma.sk</code></pre>
+<p>Prvý príkaz ukáže SPF, druhý DMARC. DKIM sa overuje podľa selektora, ktorý vám povie poskytovateľ pošty, alebo v hlavičke prijatej správy (<code>DKIM-Signature: … s=selektor</code>).</p>
+<h2>Postup nastavenia</h2>
+<ol>
+<li>spísať všetky služby, ktoré posielajú e-maily za vašu doménu,</li>
+<li>zostaviť jeden SPF záznam, ktorý ich pokryje a zmestí sa do 10 dopytov,</li>
+<li>zapnúť DKIM pri každej z týchto služieb,</li>
+<li>nastaviť DMARC na <code>p=none</code> s adresou pre reporty,</li>
+<li>niekoľko týždňov čítať reporty a doplniť zabudnutých odosielateľov,</li>
+<li>prejsť na <code>p=quarantine</code> a potom na <code>p=reject</code>,</li>
+<li>zabezpečiť aj domény, ktoré poštu neposielajú.</li>
+</ol>
+<h2>Čo z toho kontroluje SIGEL</h2>
+<p>SIGEL Web Intelligence číta verejné DNS záznamy domény a v reporte uvedie, či je SPF platný, aké pravidlo má DMARC, či bol nájdený DKIM a čo z toho vyplýva pre riziko zneužitia domény. Kontrola je pasívna: report nič neodosiela ani neskúša, len číta to, čo je verejne dostupné. Nález je zaradený do prioritnej roadmapy spolu s technikou, UX a komunikáciou webu.</p>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">199 €</div><p class="order-sub">Ručne kontrolovaný PDF report pre konkrétnu URL. Technika, SEO, UX, prístupnosť, komunikácia, dôvera a prioritná roadmapa. Dodanie spravidla do 24 hodín počas pracovných dní od potvrdenia platby.</p><div class="order-tags"><span>Komplexný audit webu</span><span>Dodanie do 24 h</span><span>Ručne kontrolovaný</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/sk/#order">Prejsť k objednávke</a></div></div></section>
+{% endblock %}

@@ -1495,3 +1495,7 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .footer-founder { margin-bottom: 0; }
 }
 .pr-not-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.guide-article .guide-note { margin-top: 28px; color: var(--ink-3); font-size: 14px; }
+.guide-article pre { margin: 6px 0 22px; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.03); -webkit-overflow-scrolling: touch; }
+.guide-article pre code { padding: 0; background: none; color: var(--cold); font: 13.5px/1.6 "JetBrains Mono", monospace; white-space: pre; }
+.guide-article code { padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.06); color: var(--ink); font: .88em "JetBrains Mono", monospace; white-space: nowrap; }
