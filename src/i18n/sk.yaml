@@ -29,7 +29,7 @@ chrome:
       - Ukážka reportu
     - - order
       - Objednávka
-    bottom: Website business intelligence before the next spend.
+    bottom: Audit webu skôr, než minete ďalší rozpočet.
   terms:
   - /sk/obchodne-podmienky.html
   - Obchodné podmienky
@@ -281,6 +281,11 @@ home_compare:
   - Kde iné audity končia,
   - SIGEL pokračuje.
   lead: Päť oblastí, v ktorých sa audity najviac líšia.
+  cols_short:
+  - Zadarmo
+  - SEO
+  - Agentúra
+  - SIGEL
   cols:
   - Nástroje zadarmo
   - SEO audit

@@ -343,7 +343,7 @@
   }
   // hero v3: findings appear one by one, then the priority; loops while the hero is on screen
   const heroConsole = $('[data-hero-console]');
-  if (heroConsole && !prefersReduced) {
+  if (heroConsole && !prefersReduced && window.matchMedia('(min-width: 761px)').matches) {
     const lines = $$('.hc-line', heroConsole);
     const tags = $$('.ht-tag');
     const prio = $('.hc-prio', heroConsole);

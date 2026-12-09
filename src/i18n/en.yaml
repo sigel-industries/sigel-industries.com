@@ -271,6 +271,11 @@ home_compare:
   - Where other audits stop,
   - SIGEL keeps going.
   lead: Five areas where audits differ the most.
+  cols_short:
+  - Free
+  - SEO
+  - Agency
+  - SIGEL
   cols:
   - Free tools
   - SEO audit

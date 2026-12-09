@@ -13,7 +13,7 @@
 </ul>
 <div class="cmp-matrix-wrap reveal">
 <table class="cmp-matrix">
-<thead><tr><th scope="col"></th>{% for col in c.cols %}<th class="{{ 'cmp-col-sigel' if loop.last }}" scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+<thead><tr><th scope="col"></th>{% for col in c.cols %}<th class="{{ 'cmp-col-sigel' if loop.last }}" scope="col"><span class="cmp-col-full">{{ col }}</span><span aria-hidden="true" class="cmp-col-short">{{ c.cols_short[loop.index0] }}</span></th>{% endfor %}</tr></thead>
 <tbody>
 {%- for label, cells in c.rows %}
 <tr><th scope="row">{{ label }}</th>{% for state, note in cells %}<td class="cmp-cell cmp-{{ state }}{{ ' cmp-col-sigel' if loop.last }}" data-label="{{ c.cols[loop.index0] }}"><span aria-hidden="true" class="cmp-dot cmp-{{ state }}"></span><span class="cmp-note">{{ note }}</span></td>{% endfor %}</tr>

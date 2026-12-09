@@ -273,6 +273,11 @@ home_compare:
   - Wo andere Audits aufhören,
   - macht SIGEL weiter.
   lead: Fünf Bereiche, in denen sich Audits am stärksten unterscheiden.
+  cols_short:
+  - Gratis
+  - SEO
+  - Agentur
+  - SIGEL
   cols:
   - Kostenlose Tools
   - SEO-Audit
