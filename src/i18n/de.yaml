@@ -557,9 +557,9 @@ home_areas:
   - - Angebotskommunikation
     - warm
     - Was die Website anbietet, für wen, wie klar und konkret, und wo Vertrauen verloren geht.
-  - - KI-Bereitschaft
+  - - KI-Suche (GEO)
     - warm
-    - Strukturierte Daten und Signale für KI-Suche.
+    - Bereitschaft für ChatGPT, Perplexity und Googles KI-Antworten: strukturierte Daten und Signale, aus denen KI schöpft.
   - - Marken- und Zielgruppenarchetyp
     - warm
     - Archetypen-Karte, Brand- und Customer-Playbook, Regeln für die Tonalität.
@@ -601,8 +601,8 @@ pricing:
         - Defekte und blockierte Links, Calls-to-Action und verdächtige Elemente.
       - - Barrierefreiheit
         - Kontrast, Schriftgröße und Touch-Ziele mit den konkreten Elementen auf Desktop und Mobil.
-      - - KI-Bereitschaft
-        - Strukturierte Daten und Signale für KI-Suche.
+      - - KI-Suche (GEO)
+        - Bereitschaft für ChatGPT, Perplexity und Googles KI-Antworten: strukturierte Daten und Signale, aus denen KI schöpft.
   - - Wir bewerten
     - - - Gesamtbild
         - Scores in sechs Bereichen und eine Zusammenfassung von Stärken und Risiken.
@@ -782,7 +782,7 @@ compare:
             - Copy / Strategie separat
           - - y
             - ja
-      - - 'KI-Bereitschaft: strukturierte Daten, Signale für KI'
+      - - 'KI-Suche (GEO): strukturierte Daten, Signale für KI'
         - - - n
             - nein
           - - p
@@ -959,7 +959,7 @@ modal:
     lead: 'Das Kernprodukt von SIGEL: Business Intelligence für eine konkrete Website vor Werbung, Redesign oder einer Geschäftsentscheidung.'
     items:
     - - Enthält
-      - Lighthouse-Metriken für Desktop und Mobilgeräte, Core Web Vitals, Links und CTAs, Barrierefreiheit, Angebotskommunikation, KI-Bereitschaft, Archetypen-Playbook, Sicherheitssignale (HTTPS, TLS, SPF/DKIM/DMARC), Roadmap und Evidenzdaten.
+      - Lighthouse-Metriken für Desktop und Mobilgeräte, Core Web Vitals, Links und CTAs, Barrierefreiheit, Angebotskommunikation, Bereitschaft für KI-Suche (GEO), Archetypen-Playbook, Sicherheitssignale (HTTPS, TLS, SPF/DKIM/DMARC), Roadmap und Evidenzdaten.
     - - Geeignet für
       - Unternehmen, Freelancer, kleine Teams oder Projekte, die einen klaren diagnostischen Input benötigen.
     - - Output

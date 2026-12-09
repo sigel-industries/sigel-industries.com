@@ -565,9 +565,9 @@ home_areas:
   - - Komunikácia ponuky
     - warm
     - Čo web ponúka, komu, ako jasne a konkrétne, a kde stráca dôveru.
-  - - AI pripravenosť
+  - - AI vyhľadávanie (GEO)
     - warm
-    - Štruktúrované dáta a signály pre AI vyhľadávanie.
+    - Pripravenosť na ChatGPT, Perplexity a AI odpovede Googlu: štruktúrované dáta a signály, z ktorých AI čerpá.
   - - Archetyp značky a publika
     - warm
     - Mapa archetypov, brand a customer playbook, pravidlá tónu komunikácie.
@@ -609,8 +609,8 @@ pricing:
         - Nefunkčné a blokované odkazy, výzvy na akciu a podozrivé prvky.
       - - Prístupnosť
         - Kontrast, veľkosť písma a dotykové ciele s konkrétnymi prvkami na desktope aj mobile.
-      - - AI pripravenosť
-        - Štruktúrované dáta a signály pre AI vyhľadávanie.
+      - - AI vyhľadávanie (GEO)
+        - Pripravenosť na ChatGPT, Perplexity a AI odpovede Googlu: štruktúrované dáta a signály, z ktorých AI čerpá.
   - - Vyhodnocujeme
     - - - Celkový obraz
         - Skóre v šiestich oblastiach a súhrn silných stránok a rizík.
@@ -790,7 +790,7 @@ compare:
             - copy / stratégia zvlášť
           - - y
             - áno
-      - - 'AI pripravenosť: štruktúrované dáta, signály pre AI'
+      - - 'AI vyhľadávanie (GEO): štruktúrované dáta, signály pre AI'
         - - - n
             - nie
           - - p
@@ -967,7 +967,7 @@ modal:
     lead: 'Základný produkt SIGEL: business intelligence pre jeden konkrétny web pred reklamou, redizajnom alebo obchodným rozhodnutím.'
     items:
     - - Obsahuje
-      - Desktopové a mobilné Lighthouse metriky, Core Web Vitals, odkazy a CTA, prístupnosť, komunikáciu ponuky, AI pripravenosť, archetypový playbook, bezpečnostné signály (HTTPS, TLS, SPF/DKIM/DMARC), roadmapu a evidence dáta.
+      - Desktopové a mobilné Lighthouse metriky, Core Web Vitals, odkazy a CTA, prístupnosť, komunikáciu ponuky, pripravenosť na AI vyhľadávanie (GEO), archetypový playbook, bezpečnostné signály (HTTPS, TLS, SPF/DKIM/DMARC), roadmapu a evidence dáta.
     - - Hodí sa pre
       - Firmy, freelancerov, menšie tímy alebo projekty, ktoré potrebujú jasný diagnostický vstup.
     - - Výstup

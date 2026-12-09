@@ -564,9 +564,9 @@ home_areas:
   - - Komunikace nabídky
     - warm
     - Co web nabízí, komu, jak jasně a konkrétně, a kde ztrácí důvěru.
-  - - AI připravenost
+  - - AI vyhledávání (GEO)
     - warm
-    - Strukturovaná data a signály pro AI vyhledávání.
+    - Připravenost na ChatGPT, Perplexity a AI odpovědi Googlu: strukturovaná data a signály, ze kterých AI čerpá.
   - - Archetyp značky a publika
     - warm
     - Mapa archetypů, brand a customer playbook, pravidla tónu komunikace.
@@ -608,8 +608,8 @@ pricing:
         - Nefunkční a blokované odkazy, výzvy k akci a podezřelé prvky.
       - - Přístupnost
         - Kontrast, velikost písma a dotykové cíle s konkrétními prvky na desktopu i mobilu.
-      - - AI připravenost
-        - Strukturovaná data a signály pro AI vyhledávání.
+      - - AI vyhledávání (GEO)
+        - Připravenost na ChatGPT, Perplexity a AI odpovědi Googlu: strukturovaná data a signály, ze kterých AI čerpá.
   - - Vyhodnocujeme
     - - - Celkový obraz
         - Skóre v šesti oblastech a souhrn silných stránek a rizik.
@@ -802,7 +802,7 @@ compare:
             - copy / strategie zvlášť
           - - y
             - ano
-      - - 'AI připravenost: strukturovaná data, signály pro AI'
+      - - 'AI vyhledávání (GEO): strukturovaná data, signály pro AI'
         - - - n
             - ne
           - - p
@@ -979,7 +979,7 @@ modal:
     lead: 'Základní produkt SIGELu: business intelligence pro jeden konkrétní web před reklamou, redesignem nebo obchodním rozhodnutím.'
     items:
     - - Obsahuje
-      - Desktopové a mobilní Lighthouse metriky, Core Web Vitals, odkazy a CTA, přístupnost, komunikaci nabídky, AI připravenost, archetypový playbook, bezpečnostní signály (HTTPS, TLS, SPF/DKIM/DMARC), roadmapu a evidence data.
+      - Desktopové a mobilní Lighthouse metriky, Core Web Vitals, odkazy a CTA, přístupnost, komunikaci nabídky, připravenost na AI vyhledávání (GEO), archetypový playbook, bezpečnostní signály (HTTPS, TLS, SPF/DKIM/DMARC), roadmapu a evidence data.
     - - Hodí se pro
       - Firmy, freelancery, menší týmy nebo projekty, které potřebují jasný diagnostický vstup.
     - - Výstup

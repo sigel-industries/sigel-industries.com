@@ -555,9 +555,9 @@ home_areas:
   - - Offer communication
     - warm
     - What the website offers, to whom, how clearly and concretely, and where trust is lost.
-  - - AI readiness
+  - - AI search (GEO)
     - warm
-    - Structured data and signals for AI search.
+    - Readiness for ChatGPT, Perplexity and Google AI answers: the structured data and signals AI draws on.
   - - Brand and audience archetype
     - warm
     - Archetype map, brand and customer playbook, tone-of-voice rules.
@@ -599,8 +599,8 @@ pricing:
         - Broken and blocked links, calls to action and suspicious elements.
       - - Accessibility
         - Contrast, font size and touch targets with the specific elements on desktop and mobile.
-      - - AI readiness
-        - Structured data and signals for AI search.
+      - - AI search (GEO)
+        - Readiness for ChatGPT, Perplexity and Google AI answers: the structured data and signals AI draws on.
   - - We evaluate
     - - - Overall picture
         - Scores in six areas and a summary of strengths and risks.
@@ -780,7 +780,7 @@ compare:
             - separate copy / strategy
           - - y
             - 'yes'
-      - - 'AI readiness: structured data, signals for AI'
+      - - 'AI search (GEO): structured data, signals for AI'
         - - - n
             - 'no'
           - - p
@@ -957,7 +957,7 @@ modal:
     lead: 'The core SIGEL product: business intelligence for one specific website before advertising, redesign or a business decision.'
     items:
     - - Includes
-      - Desktop and mobile Lighthouse metrics, Core Web Vitals, links and CTA, accessibility, offer communication, AI readiness, an archetype playbook, security signals (HTTPS, TLS, SPF/DKIM/DMARC), roadmap and evidence data.
+      - Desktop and mobile Lighthouse metrics, Core Web Vitals, links and CTA, accessibility, offer communication, AI search readiness (GEO), an archetype playbook, security signals (HTTPS, TLS, SPF/DKIM/DMARC), roadmap and evidence data.
     - - Useful for
       - Companies, freelancers, small teams or projects needing clear diagnostic input.
     - - Output
