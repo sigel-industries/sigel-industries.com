@@ -1705,3 +1705,42 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .eyebrow { font-size: 12px; }
   .guide-article code { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* ===== art x data: painted strokes behind key chapters (shared filter #sigelBrush in base.html) ===== */
+.paint-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sec-problems, .sec-offer, .sec-compare { position: relative; overflow: hidden; isolation: isolate; }
+.sec-problems > .wrap, .sec-offer > .wrap, .sec-compare > .wrap { position: relative; z-index: 1; }
+.v2 main > .section.sec-problems::before, .v2 main > .section.sec-problems::after, .v2 main > .section.sec-offer::before, .v2 main > .section.sec-compare::before { content: ""; position: absolute; z-index: -1; inset: auto; pointer-events: none; -webkit-mask-image: none; mask-image: none; background-size: auto; filter: url(#sigelBrush); }
+/* problems: violet sweep behind the headline, teal stroke on the right */
+.v2 main > .section.sec-problems::before { left: -6%; top: 40px; width: min(980px, 70vw); height: 430px; border-radius: 40% 60% 55% 45% / 55% 40% 60% 45%; background: linear-gradient(115deg, #1F2A6B 0%, #3A1F7A 45%, #7E6BFF 100%); transform: rotate(-5deg); opacity: .92; }
+.v2 main > .section.sec-problems::after { right: -6%; top: 400px; width: min(560px, 40vw); height: 300px; border-radius: 50% 40% 60% 50%; background: linear-gradient(90deg, #0f5d57, #4DDFC8); transform: rotate(7deg); opacity: .62; }
+.sec-problems .section-head h2 { text-shadow: 0 4px 40px rgba(0,0,0,.35); }
+/* problem cards become paper cards: the one light surface on the site */
+.sec-problems .problem-card { border: 0; border-radius: 8px; background: #F2EFE8; color: #15151C; box-shadow: 12px 12px 0 rgba(0,0,0,.38); }
+.sec-problems .problem-card:hover { background: #F7F4EE; transform: translateY(-3px); }
+.sec-problems .problem-card h3 { color: #15151C; }
+.sec-problems .problem-card p, .sec-problems .problem-card .pb-checks li { color: #41414D; }
+.sec-problems .problem-card .problem-tag, .sec-problems .problem-card .pb-label { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #B2365A; }
+.sec-problems .problem-card.cold .problem-tag { color: #0E7A6C; }
+.sec-problems .problem-card .pb-label { color: #6B6B78; }
+.sec-problems .problem-card .pb-checks li::before { box-shadow: none; }
+.sec-problems .problem-card.cold .pb-checks li::before { background: #12A08D; }
+.sec-problems .problem-card.warm .pb-checks li::before { background: #E07A1F; }
+.sec-problems .problem-card .pb-finding { border-left-color: #E07A1F; background: rgba(224,122,31,.08); color: #2A2A33; }
+.sec-problems .problem-card .pb-finding span { color: #B2365A; }
+.sec-problems .problem-card .card-more { color: #15151C; }
+.sec-problems .problem-grid { position: relative; gap: 18px; border: 0; background: none; }
+/* comparison: a quiet teal stroke behind the board */
+.v2 main > .section.sec-compare::before { left: 50%; top: 18%; width: 900px; height: 360px; margin-left: -450px; border-radius: 45% 55% 50% 50%; background: radial-gradient(circle at 40% 50%, rgba(77,223,200,.35), rgba(15,93,87,.25) 50%, transparent 70%); opacity: .7; }
+/* offer: ember stroke behind the product list */
+.v2 main > .section.sec-offer::before { right: -8%; top: 8%; width: min(900px, 62vw); height: 84%; border-radius: 45% 55% 50% 50% / 50% 45% 55% 50%; background: radial-gradient(circle at 35% 40%, #FFBE3D 0%, #FF8C47 32%, #B2365A 62%, rgba(58,31,122,.0) 76%); opacity: .82; }
+.sec-offer .offer-row, .sec-offer .offer-group { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sec-offer .offer-data .offer-row { background: rgba(10,9,14,.72); }
+@media (max-width: 760px) {
+  .v2 main > .section.sec-problems::before { left: -30%; top: 30px; width: 130%; height: 300px; }
+  .v2 main > .section.sec-problems::after { right: -45%; top: 640px; width: 90%; height: 200px; }
+  .v2 main > .section.sec-offer::before { right: -40%; top: auto; bottom: 0; width: 150%; height: 60%; }
+  .v2 main > .section.sec-compare::before { width: 600px; margin-left: -300px; height: 300px; }
+  .sec-problems .problem-card { box-shadow: 8px 8px 0 rgba(0,0,0,.38); }
+}
+@media (forced-colors: active) { .v2 main > .section.sec-problems::before, .v2 main > .section.sec-problems::after, .v2 main > .section.sec-offer::before, .v2 main > .section.sec-compare::before { display: none; } }
