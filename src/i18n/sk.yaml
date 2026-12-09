@@ -4,7 +4,7 @@ chrome:
   lang_aria: Jazyk
   menu_open: Otvoriť menu
   nav:
-  - - rozdil
+  - - srovnani
     - Prečo SIGEL
   - - reseni
     - Riešenia
@@ -21,7 +21,7 @@ chrome:
     guides: Sprievodcovia
     documents: Dokumenty
     service_links:
-    - - rozdil
+    - - srovnani
       - Prečo SIGEL
     - - metoda
       - Metóda
@@ -217,7 +217,7 @@ ci:
 og:
   title: Zistite, čo váš web <em>brzdí</em> — a čo zmeniť ako prvé.
   eyebrow: Komplexný audit webu · Web Intelligence
-  meta: PDF report do 24 hodín · ručne kontrolovaný
+  meta: PDF report do 24 hodín · s kontrolou kvality
 contact:
   eyebrow: Nezáväzný dopyt
   title: Napíšte nám
@@ -360,7 +360,7 @@ home_order:
   items:
   - 11 oblastí v jednom PDF reporte
   - Manažérske zhrnutie a prioritná roadmapa
-  - Ručne kontrolovaný výstup
+  - Automatická kontrola kvality
   - Faktúra na IČO
   - Spravidla do 24 h po pripísaní platby
 compare_url: /sk/audit-webu-agentura-nastroje-alebo-sigel/
@@ -379,17 +379,17 @@ about:
   paras:
   - 'Navrhujem a staviam analytické nástroje, ktoré z dát robia podklad na rozhodnutie. Prvý z nich je <strong>Web Intelligence</strong>: kým šiel von, prešiel cez 1&nbsp;700 testovacích auditov.'
   - Popri vývoji sa dlhodobo venujem maľbe a sochárstvu. Preto moje analýzy nekončia pri číslach. Rovnako dôležité je, ako vec pôsobí, čo komunikuje a kde stráca dôveru.
-  - Každý výstup pred odoslaním osobne kontrolujem. Keď v ňom niečo nedáva zmysel, píšete priamo mne, nie na podporu.
+  - Každý report prechádza automatickou kontrolou kvality. Keď v ňom niečo nedáva zmysel, píšete priamo mne, nie na podporu.
   facts:
   - - 1&nbsp;700+
     - testovacích auditov
   - - '1 : 1'
-    - každý výstup kontrolujem osobne
+    - na otázky odpovedám osobne
   - - Praha
     - Sigel s.r.o. · IČO 17428432
   photo_alt: Daniel Hajduk, zakladateľ Sigel s.r.o.
-  strip: Každý report pred odoslaním osobne kontrolujem.
-  order_note: Váš report pred odoslaním osobne skontroluje Daniel Hajduk.
+  strip: Report prechádza automatickou kontrolou kvality. Na otázky odpovedám osobne.
+  order_note: Report pred odoslaním prejde automatickou kontrolou kvality. Na otázky odpovedá priamo Daniel Hajduk.
 report:
   dashboard:
     score: '64'
@@ -578,7 +578,7 @@ home_areas:
   - Cookies
   - Zraniteľnosti knižníc (OSV)
 pricing:
-  ld: 'Komplexný audit webu pre jednu URL: technika, SEO, UX, prístupnosť, komunikácia ponuky, archetypy a prioritná roadmapa v ručne kontrolovanom PDF reporte.'
+  ld: 'Komplexný audit webu pre jednu URL: technika, SEO, UX, prístupnosť, komunikácia ponuky, archetypy a prioritná roadmapa v PDF reporte s kontrolou kvality.'
   crumb: Cenník
   h1: Jedna položka na faktúre.
   lead: Celý Web Intelligence report pre jednu URL za 199 €. Bez balíkov, príplatkov a mesačných poplatkov. Rozkliknite ktorúkoľvek položku dokladu a uvidíte, čo presne obsahuje.
@@ -587,7 +587,7 @@ pricing:
   promise:
   - - Spravidla do 24 h
     - ' v pracovné dni po pripísaní platby'
-  - - Ručne kontrolovaný
+  - - Kontrola kvality
     - ' každý report pred odoslaním'
   - - Faktúra na IČO
     - ', pri českých firmách doplníme údaje z ARES'
@@ -621,8 +621,8 @@ pricing:
       - - Dôkazný appendix
         - Crawl, robots, sitemap, metadáta a namerané dáta.
   review:
-  - Ručná kontrola
-  - Každý report pred odoslaním osobne prechádzame, aby priority dávali zmysel pre váš web.
+  - Kontrola kvality
+  - Každý report pred odoslaním prejde automatickou kontrolou úplnosti, jazyka a súladu priorít.
   total: Spolu
   price: 199 €
   alt: alebo 4 980 Kč · pre firmy a podnikateľov
@@ -699,7 +699,7 @@ compare:
     - podľa dohody
     - Môže pokryť všetko, ale skladá sa z viacerých zadaní a rozsah sa líši agentúra od agentúry.
   - - SIGEL Web Intelligence
-    - jeden report, ručná kontrola
+    - jeden report, kontrola kvality
     - 199 €
     - do 24 h po platbe
     - Technika, UX, bezpečnosť, ponuka aj značka. Na konci roadmapa, čo riešiť ako prvé.
@@ -829,7 +829,7 @@ compare:
     - - vy sami
       - SEO špecialista
       - 'tím: SEO, UX, copy, brand'
-      - jeden report, ručná kontrola
+      - jeden report, kontrola kvality
   - - Cena
     - - 0 €
       - podľa rozsahu webu
@@ -861,7 +861,7 @@ compare:
   o_list:
   - 11 oblastí v jednom PDF reporte
   - Manažérske zhrnutie a prioritná roadmapa
-  - Ručne kontrolovaný výstup
+  - Automatická kontrola kvality
   - Spravidla do 24 h v pracovné dni od pripísania platby
   o_links:
   - Čo presne je v cene
@@ -953,8 +953,8 @@ modal:
       - Systém sleduje, kde návštevník chápe ponuku, kde váha a kde môže strácať dôveru.
     - - Interpretačná vrstva
       - Nad dátami vzniká interpretácia značky, zákazníckych archetypov a komunikácie pre rôzne typy zákazníkov.
-    - - Ručná kontrola výstupu
-      - Každý report pred odoslaním prechádza osobnou kontrolou, aby mal jasné priority a praktický zmysel.
+    - - Kontrola kvality výstupu
+      - Každý report pred odoslaním prejde automatickou kontrolou úplnosti, jazyka a súladu priorít.
     cta: Získať Web Intelligence report za 199 €
   use-web-audit:
     kicker: Dostupné

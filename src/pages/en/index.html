@@ -14,7 +14,7 @@ og_title: Website Audit for SEO, UX & Conversion | SIGEL
 og_description: Find what is holding your website back and what to change first. Technical evidence and business interpretation in one report.
 og_image_alt: SIGEL Web Intelligence — comprehensive website audit
 twitter_title: Website Audit for SEO, UX & Conversion | SIGEL
-twitter_description: Technical SEO, UX, communication and business priorities in one human-reviewed report.
+twitter_description: Technical SEO, UX, communication and business priorities in one quality-checked report.
 hero_preload: true
 ---
 {% extends "base.html" %}
@@ -95,7 +95,7 @@ hero_preload: true
         "@type": "BusinessAudience",
         "audienceType": "Businesses, marketing teams, agencies and founders"
       },
-      "description": "A human-reviewed website audit combining technical SEO, performance, UX, accessibility, offer communication, trust, archetypes and a prioritised roadmap.",
+      "description": "A quality-checked website audit combining technical SEO, performance, UX, accessibility, offer communication, trust, archetypes and a prioritised roadmap.",
       "offers": [
         {
           "@type": "Offer",
@@ -128,7 +128,7 @@ hero_preload: true
 <h1 class="reveal" id="hero-title">See what holds your website <em>back</em> — and what to change first.</h1>
 <p class="hero-sub reveal">
             SIGEL Web Intelligence is a <strong>comprehensive website audit</strong> connecting <strong>measured evidence</strong> with <strong>business interpretation</strong>
-            in one human-reviewed report: technical health, SEO, UX, accessibility, offer clarity, trust, archetypes and a prioritised roadmap. Delivered within 24 hours.
+            in one quality-checked report: technical health, SEO, UX, accessibility, offer clarity, trust, archetypes and a prioritised roadmap. Delivered within 24 hours.
           </p>
 <div class="hero-buttons reveal">
 <button class="btn btn-primary" data-order-open="" type="button">Get the Web Intelligence report</button>
@@ -160,41 +160,6 @@ hero_preload: true
 </div>
 </div>
 </section>
-<section class="section" id="difference">
-<div class="section-divider"></div>
-<div class="wrap">
-<div class="section-head reveal">
-<p class="tag">Why this is not another SEO audit</p>
-<h2>Tools measure separate layers of a website.<br/>SIGEL shows what they mean for the business.</h2>
-<p>Lighthouse, SEO tools and UX checklists each answer only part of the problem. SIGEL connects technical evidence, user friction, offer clarity, trust, archetypes and business priorities into one decision layer.</p>
-</div>
-<div class="versus reveal">
-<div class="vs-side vs-cold">
-<span class="vs-chip"><i></i>What can be measured</span>
-<h3>Data and technical signals</h3>
-<p>Hard evidence about website performance and usability: speed, indexability, structure, mobile behaviour, accessibility and technical health.</p>
-<ul class="vs-list">
-<li>Lighthouse, performance and technical limits</li>
-<li>Indexability, sitemap, robots.txt</li>
-<li>Metadata, schema and content structure</li>
-<li>Mobile path, accessibility and CTA friction</li>
-</ul>
-</div>
-<div class="vs-side vs-warm">
-<span class="vs-chip"><i></i>What must be interpreted</span>
-<h3>Business meaning</h3>
-<p>What the measured signals mean for the offer, trust and visitor decisions — and which changes deserve priority over cosmetic work.</p>
-<ul class="vs-list">
-<li>Where the offer loses clarity or trust</li>
-<li>Which audiences lack the right arguments</li>
-<li>How the brand comes across and what that supports</li>
-<li>What to fix first by impact and effort</li>
-</ul>
-</div>
-<div class="vs-foot"><strong>SIGEL</strong> turns measured evidence and business context into one priority roadmap for decisions.</div>
-</div>
-</div>
-</section>
 {% include "partials/home_compare.html" %}
 {% with section_id = "solutions" %}{% include "partials/home_problems.html" %}{% endwith %}
 <section class="section flow-section" id="method">
@@ -215,20 +180,12 @@ hero_preload: true
 <section class="section system-section" id="engine">
 <div class="section-divider"></div>
 <div class="wrap">
-<div class="section-head reveal"><p class="tag">The SIGEL analytical core</p><h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2><p>The output is not pure AI text or a generic checklist. SIGEL uses its own analytical system, scoring, algorithmic rules, UX heuristics, a business interpretation layer and human review.</p></div>
+<div class="section-head reveal"><p class="tag">The SIGEL analytical core</p><h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2><p>The output is not pure AI text or a generic checklist. SIGEL uses its own analytical system, scoring, algorithmic rules, UX heuristics, a business interpretation layer and an automatic quality check.</p></div>
 <div class="system-layout reveal">
 <div aria-label="{{ t.home_areas.aria }}" class="system-layers" id="diagList">
 {%- for title, layer, text in t.home_areas['items'] %}
 <article class="diag-row {{ layer }}-layer"><div class="diag-n">{{ '%02d' % loop.index }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
 {%- endfor %}
-</div>
-<aside aria-label="How the output is created" class="system-process interactive-card"><p class="tag cold">How the report is created</p><h3>Data → scoring → interpretation → review.</h3><ol><li><span>Technical and content signal collection</span></li><li><span>Own scoring, weights and algorithms</span></li><li><span>UX heuristics and interpretation layer</span></li><li><span>Human-reviewed output</span></li></ol><button class="card-more" data-modal-target="system-process" type="button">How the system works →</button></aside>
-</div>
-<div aria-label="What is actually measured in the report" class="audit-evidence reveal">
-<div class="audit-evidence-head"><p class="tag cold">Evidence layer</p><h3>What is actually measured in the report</h3></div>
-<div class="audit-evidence-grid"><span>{{ t.home_areas.chip }}</span>{% for c in t.home_areas.chips_extra %}<span>{{ c }}</span>{% endfor %}
-<span>Lighthouse and Core Web Vitals</span><span>Links and CTA</span><span>Mobile viewport</span><span>Contrast and touch targets</span><span>Metadata and schema</span><span>Content extraction</span><span>AI readiness</span><span>Evidence data</span>
-</div>
 </div>
 </div>
 </section>
@@ -280,15 +237,13 @@ hero_preload: true
 <div class="section-head reveal">
 <p class="tag">Website performance guides</p>
 <h2>Start with the situation, not the name of a tool.</h2>
-<p>Four practical guides explain when a website audit is useful, why a website fails to convert, what to check before a redesign and where a standard SEO audit stops.</p>
+<p>Practical guides for the situations that make companies look at their website: conversion, redesign, SEO and how audits compare.</p>
 </div>
 <div class="use-grid use-grid-expanded">
-<article class="use-card cold reveal"><h3>Comprehensive website audit</h3><p>What a useful website audit should review, what the output should contain and when the investment makes sense.</p><a class="card-more" href="/en/website-audit/">Explore website audits →</a></article>
-<article class="use-card cold reveal"><h3>Why a website is not converting</h3><p>The most common barriers between traffic and enquiries: offer clarity, trust, calls to action, mobile UX and performance.</p><a class="card-more" href="/en/why-website-not-converting/">Find the causes →</a></article>
-<article class="use-card warm reveal"><h3>Audit before redesign</h3><p>How to create a redesign brief from evidence and real problems instead of opinions and cosmetic changes.</p><a class="card-more" href="/en/website-audit-before-redesign/">Prepare the redesign →</a></article>
-<article class="use-card warm reveal"><h3>SEO audit vs website audit</h3><p>When technical SEO is enough and when UX, communication, trust and conversion also need to be reviewed.</p><a class="card-more" href="/en/seo-audit-vs-website-audit/">Compare the approaches →</a></article>
+{%- for href, title, text in t.guide.cards %}
+<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+{%- endfor %}
 </div>
-{% include "partials/cmp_promo.html" %}
 </div>
 </section><section class="section muted-section" id="faq">
 <div class="section-divider"></div>
@@ -307,7 +262,7 @@ hero_preload: true
 <div class="faq-group" id="faq-1">
 <p class="faq-group-title"><span>01</span>{{ t.home_faq.groups[0][0] }}</p>
 <details><summary>Is SIGEL just an SEO or technical audit? <span>+</span></summary><p>No. SEO, speed and technical health are only one part. SIGEL works as business intelligence for websites: it connects measured evidence with UX, accessibility, offer clarity, trust, archetypes and a priority roadmap. The result is not another error list, but decision support showing what to fix first.</p></details>
-<details><summary>Is the analysis automated or human-reviewed? <span>+</span></summary><p>The base is created by an analytical system: signal collection, technical checks, custom scoring, UX heuristics and interpretation. Every report is reviewed personally before delivery — so the output has clear priorities and makes practical sense.</p></details>
+<details><summary>Is the analysis automated? <span>+</span></summary><p>The base is created by an analytical system: signal collection, technical checks, custom scoring, UX heuristics and interpretation. Archetypes and interpretation are determined by a model on top of the measured data. Before a report goes out, it passes an automatic quality check: section completeness, language and consistency between scores and priorities. If something in it does not make sense, you write to me directly.</p></details>
 <details><summary>When does Web Intelligence make the most sense? <span>+</span></summary><p>It makes the most sense before investing in advertising, before a redesign, when the website gets too few enquiries, or when the offer is good but visitors do not understand it clearly enough. SIGEL does not add another marketing layer blindly; it first shows where the website may be losing clarity, trust or performance.</p></details>
 </div>
 <div class="faq-group" id="faq-2">
@@ -351,7 +306,7 @@ hero_preload: true
 <p class="tag">Web Intelligence report</p>
 <div class="order-price">€199</div>
 <button class="btn btn-primary" data-order-open="" type="button">Get the Web Intelligence report</button>
-<p class="launch-note">For businesses (B2B). Invoiced to your company, report normally within 24 hours on business days after payment. Every output is personally reviewed.</p>
+<p class="launch-note">For businesses (B2B). Invoiced to your company, report normally within 24 hours on business days after payment. Every report passes an automatic quality check.</p>
 </div>
 <ul class="order-list">
 {%- for item in t.home_order['items'] %}

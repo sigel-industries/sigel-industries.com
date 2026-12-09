@@ -4,7 +4,7 @@ chrome:
   lang_aria: Language
   menu_open: Open menu
   nav:
-  - - difference
+  - - srovnani
     - Why SIGEL
   - - solutions
     - Solutions
@@ -21,7 +21,7 @@ chrome:
     guides: Guides
     documents: Documents
     service_links:
-    - - difference
+    - - srovnani
       - Why SIGEL
     - - method
       - Method
@@ -213,7 +213,7 @@ ci:
 og:
   title: See what holds your website <em>back</em> — and what to change first.
   eyebrow: Website audit · Web Intelligence
-  meta: PDF report within 24 hours · human-reviewed
+  meta: PDF report within 24 hours · quality-checked
 contact:
   eyebrow: Non-binding inquiry
   title: Get in touch
@@ -350,7 +350,7 @@ home_order:
   items:
   - 11 areas in one PDF report
   - Executive summary and priority roadmap
-  - Human-reviewed output
+  - Automatic quality check
   - Invoiced to your company
   - Usually within 24 h after payment
 compare_url: /en/website-audit-agency-tools-or-sigel/
@@ -369,17 +369,17 @@ about:
   paras:
   - 'I design and build analytical tools that turn data into decisions. The first one is <strong>Web Intelligence</strong>: before it went live, it ran more than 1,700 test audits.'
   - Alongside development, I have long worked as a painter and sculptor. That is why my analyses do not stop at numbers. How something comes across, what it communicates and where it loses trust matter just as much.
-  - I personally review every output before it is sent. If something in it does not make sense, you write to me directly, not to a support desk.
+  - Every report passes an automatic quality check. If something in it does not make sense, you write to me directly, not to a support desk.
   facts:
   - - 1,700+
     - test audits
   - - '1 : 1'
-    - every output reviewed personally
+    - questions answered personally
   - - Prague
     - Sigel s.r.o. · ID 17428432
   photo_alt: Daniel Hajduk, founder of Sigel s.r.o.
-  strip: I personally review every report before it is sent.
-  order_note: Daniel Hajduk personally reviews your report before it is sent.
+  strip: Every report passes an automatic quality check. I answer questions personally.
+  order_note: Your report passes an automatic quality check before it is sent. Questions go straight to Daniel Hajduk.
 report:
   dashboard:
     score: '64'
@@ -568,7 +568,7 @@ home_areas:
   - Cookies
   - Library vulnerabilities (OSV)
 pricing:
-  ld: 'Comprehensive website audit for one URL: technical health, SEO, UX, accessibility, offer communication, archetypes and a priority roadmap in a human-reviewed PDF report.'
+  ld: 'Comprehensive website audit for one URL: technical health, SEO, UX, accessibility, offer communication, archetypes and a priority roadmap in a quality-checked PDF report.'
   crumb: Pricing
   h1: One line on the invoice.
   lead: The complete Web Intelligence report for one URL for €199. No packages, add-ons or monthly fees. Open any line of the receipt to see exactly what it contains.
@@ -577,7 +577,7 @@ pricing:
   promise:
   - - Usually within 24 h
     - ' on business days after payment'
-  - - Human-reviewed
+  - - Quality check
     - ', every report before it is sent'
   - - Invoiced to your company
     - ', B2B only'
@@ -611,8 +611,8 @@ pricing:
       - - Evidence appendix
         - Crawl, robots, sitemap, metadata, domain and infrastructure (domain age, certificate, hosting), contacts and social profiles, and an evidence register with measurement time.
   review:
-  - Human review
-  - We personally review every report before sending it, so the priorities make sense for your website.
+  - Quality check
+  - Every report passes an automatic check of completeness, language and consistency of priorities before it is sent.
   total: Total
   price: €199
   alt: or CZK 4,980 · for businesses
@@ -689,7 +689,7 @@ compare:
     - by agreement
     - Can cover everything, but is assembled from several briefs and the scope differs from agency to agency.
   - - SIGEL Web Intelligence
-    - one report, human-reviewed
+    - one report, quality-checked
     - €199
     - within 24 h of payment
     - Technical health, UX, security, offer and brand. Ends with a roadmap of what to fix first.
@@ -819,7 +819,7 @@ compare:
     - - you
       - SEO specialist
       - 'team: SEO, UX, copy, brand'
-      - one report, human-reviewed
+      - one report, quality-checked
   - - Price
     - - €0
       - depends on site size
@@ -851,7 +851,7 @@ compare:
   o_list:
   - 11 areas in one PDF report
   - Executive summary and priority roadmap
-  - Human-reviewed output
+  - Automatic quality check
   - Usually within 24 h on business days after payment
   o_links:
   - What exactly is included
@@ -943,8 +943,8 @@ modal:
       - The system checks where visitors understand the offer, hesitate, lose trust or fail to find the next step.
     - - Interpretation layer
       - The data is interpreted through brand, customer archetypes and communication patterns.
-    - - Human review of the output
-      - Every report is personally reviewed before delivery so it has clear priorities and practical value.
+    - - Quality check of the output
+      - Every report passes an automatic check of completeness, language and consistency of priorities before delivery.
     cta: Get the Web Intelligence report for €199
   use-web-audit:
     kicker: Available

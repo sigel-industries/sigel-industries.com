@@ -2,7 +2,7 @@
 url: /
 lang: cs
 title: Komplexní audit webu a Web Intelligence | SIGEL
-description: Komplexní audit webu propojí technické SEO, rychlost, UX, přístupnost, komunikaci nabídky a obchodní priority. Ručně kontrolovaný report do 24 hodin.
+description: Komplexní audit webu propojí technické SEO, rychlost, UX, přístupnost, komunikaci nabídky a obchodní priority. Report s kontrolou kvality do 24 hodin.
 robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 alternates:
   cs: /
@@ -14,7 +14,7 @@ og_title: Komplexní audit webu a Web Intelligence | SIGEL
 og_description: Zjistěte, co váš web brzdí a co změnit jako první. Technika, SEO, UX, komunikace a obchodní priority v jednom reportu.
 og_image_alt: SIGEL Web Intelligence — komplexní audit webu
 twitter_title: Komplexní audit webu a Web Intelligence | SIGEL
-twitter_description: Technické SEO, UX, komunikace a obchodní priority v jednom ručně kontrolovaném reportu.
+twitter_description: Technické SEO, UX, komunikace a obchodní priority v jednom reportu s kontrolou kvality.
 hero_preload: true
 ---
 {% extends "base.html" %}
@@ -95,7 +95,7 @@ hero_preload: true
         "@type": "BusinessAudience",
         "audienceType": "Firmy, marketingové týmy, agentury a podnikatelé"
       },
-      "description": "Komplexní audit webu propojí technické SEO, rychlost, UX, přístupnost, komunikaci nabídky a obchodní priority. Ručně kontrolovaný report do 24 hodin.",
+      "description": "Komplexní audit webu propojí technické SEO, rychlost, UX, přístupnost, komunikaci nabídky a obchodní priority. Report s kontrolou kvality do 24 hodin.",
       "offers": [
         {
           "@type": "Offer",
@@ -128,7 +128,7 @@ hero_preload: true
 <h1 class="reveal" id="hero-title">Zjistěte, co váš web <em>brzdí</em> — a co změnit jako první.</h1>
 <p class="hero-sub reveal">
             SIGEL Web Intelligence je <strong>komplexní audit webu</strong>, který propojí <strong>měřená data</strong> s <strong>obchodní interpretací</strong>
-            v jednom ručně kontrolovaném reportu: technika, SEO, UX, přístupnost, komunikace nabídky, důvěra, archetypy a prioritní roadmapa. Do 24 hodin.
+            v jednom reportu s kontrolou kvality: technika, SEO, UX, přístupnost, komunikace nabídky, důvěra, archetypy a prioritní roadmapa. Do 24 hodin.
           </p>
 <div class="hero-buttons reveal">
 <button class="btn btn-primary" data-order-open="" type="button">Získat Web Intelligence report</button>
@@ -157,41 +157,6 @@ hero_preload: true
 <p class="panel-prio-text">{{ t.home_prio.hero[0] }}</p>
 <p class="panel-prio-why">{{ t.home_prio.hero[1] }}</p>
 </article>
-</div>
-</div>
-</section>
-<section class="section" id="rozdil">
-<div class="section-divider"></div>
-<div class="wrap">
-<div class="section-head reveal">
-<p class="tag">Proč to není další SEO audit</p>
-<h2>Nástroje změří jednotlivé vrstvy webu.<br/>SIGEL ukáže, co z nich plyne pro byznys.</h2>
-<p>Lighthouse, SEO nástroje nebo UX checklist odpoví vždy jen na část problému. SIGEL propojí technickou evidenci, uživatelské tření, jasnost nabídky, důvěru, archetypy a obchodní priority do jedné rozhodovací vrstvy.</p>
-</div>
-<div class="versus reveal">
-<div class="vs-side vs-cold">
-<span class="vs-chip"><i></i>Co lze změřit</span>
-<h3>Data a technické signály</h3>
-<p>Tvrdá evidence o výkonu a použitelnosti webu: rychlost, indexace, struktura, mobilní chování, přístupnost a technické zdraví.</p>
-<ul class="vs-list">
-<li>Lighthouse, výkon a technické limity</li>
-<li>Indexace, sitemap, robots.txt</li>
-<li>Metadata, schema a obsahová struktura</li>
-<li>Mobilní cesta, přístupnost a CTA tření</li>
-</ul>
-</div>
-<div class="vs-side vs-warm">
-<span class="vs-chip"><i></i>Co je nutné vyhodnotit</span>
-<h3>Obchodní význam</h3>
-<p>Co naměřené signály znamenají pro nabídku, důvěru a rozhodování návštěvníka — a které změny mají přednost před kosmetikou.</p>
-<ul class="vs-list">
-<li>Kde nabídka ztrácí jasnost nebo důvěru</li>
-<li>Pro které zákazníky chybí správné argumenty</li>
-<li>Jak značka působí a co tím podporuje</li>
-<li>Co opravit první podle dopadu a náročnosti</li>
-</ul>
-</div>
-<div class="vs-foot"><strong>SIGEL</strong> převádí měřená data a obchodní kontext do jedné prioritní roadmapy pro rozhodnutí.</div>
 </div>
 </div>
 </section>
@@ -236,31 +201,13 @@ hero_preload: true
 <div class="section-head reveal">
 <p class="tag">Analytické jádro SIGEL</p>
 <h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2>
-<p>Výstup nevzniká jako čistý AI text ani běžný checklist. SIGEL používá vlastní analytický systém, scoring, algoritmická pravidla, UX heuristiky, obchodní interpretační vrstvu a ruční kontrolu.</p>
+<p>Výstup nevzniká jako čistý AI text ani běžný checklist. SIGEL používá vlastní analytický systém, scoring, algoritmická pravidla, UX heuristiky, obchodní interpretační vrstvu a automatickou kontrolu kvality.</p>
 </div>
 <div class="system-layout reveal">
 <div aria-label="{{ t.home_areas.aria }}" class="system-layers" id="diagList">
 {%- for title, layer, text in t.home_areas['items'] %}
 <article class="diag-row {{ layer }}-layer"><div class="diag-n">{{ '%02d' % loop.index }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
 {%- endfor %}
-</div>
-<aside aria-label="Jak vzniká výstup" class="system-process interactive-card">
-<p class="tag cold">Jak vzniká report</p>
-<h3>Data → scoring → interpretace → kontrola.</h3>
-<ol>
-<li><span>Sběr technických a obsahových signálů</span></li>
-<li><span>Vlastní scoring, váhy a algoritmy</span></li>
-<li><span>UX heuristiky a interpretační vrstva</span></li>
-<li><span>Ručně kontrolovaný výstup</span></li>
-</ol>
-<button class="card-more" data-modal-target="system-process" type="button">Jak systém pracuje →</button>
-</aside>
-</div>
-<div aria-label="Co je v reportu reálně změřené" class="audit-evidence reveal">
-<div class="audit-evidence-head"><p class="tag cold">Důkazová vrstva</p><h3>Co je v reportu reálně změřené</h3></div>
-<div class="audit-evidence-grid"><span>{{ t.home_areas.chip }}</span>{% for c in t.home_areas.chips_extra %}<span>{{ c }}</span>{% endfor %}
-<span>Lighthouse a Core Web Vitals</span><span>Odkazy a CTA</span><span>Mobilní viewport</span><span>Kontrast a dotykové cíle</span><span>Metadata a schema</span><span>Obsahová extrakce</span><span>AI připravenost</span><span>Evidence data</span>
-</div>
 </div>
 </div>
 </section>
@@ -340,15 +287,13 @@ hero_preload: true
 <div class="section-head reveal">
 <p class="tag">Průvodci k výkonu webu</p>
 <h2>Najděte problém podle situace, ne podle názvu nástroje.</h2>
-<p>Čtyři praktické průvodce vysvětlují, kdy potřebujete audit webu, proč web nekonvertuje, co ověřit před redesignem a kde končí běžný SEO audit.</p>
+<p>Praktické průvodce k situacím, kvůli kterým firmy audit řeší: konverze, redesign, SEO, přístupnost e-shopu i zabezpečení e-mailu.</p>
 </div>
 <div class="use-grid use-grid-expanded">
-<article class="use-card cold reveal"><h3>Komplexní audit webu</h3><p>Co má kvalitní audit webu kontrolovat, jaký výstup čekat a kdy se investice vyplatí.</p><a class="card-more" href="/audit-webu/">Průvodce auditem webu →</a></article>
-<article class="use-card cold reveal"><h3>Proč web nekonvertuje</h3><p>Nejčastější bariéry mezi návštěvností a poptávkou: nabídka, důvěra, CTA, mobil a výkon.</p><a class="card-more" href="/proc-web-nekonvertuje/">Najít příčiny →</a></article>
-<article class="use-card warm reveal"><h3>Audit před redesignem</h3><p>Jak vytvořit zadání redesignu podle problémů a dat místo dojmů a kosmetických změn.</p><a class="card-more" href="/audit-webu-pred-redesignem/">Připravit redesign →</a></article>
-<article class="use-card warm reveal"><h3>SEO audit vs. audit webu</h3><p>Kdy stačí technické SEO a kdy je nutné řešit také UX, komunikaci, důvěru a konverzi.</p><a class="card-more" href="/seo-audit-vs-komplexni-audit-webu/">Porovnat přístupy →</a></article>
+{%- for href, title, text in t.guide.cards %}
+<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+{%- endfor %}
 </div>
-{% include "partials/cmp_promo.html" %}
 </div>
 </section>
 <section class="section muted-section" id="faq">
@@ -375,8 +320,8 @@ hero_preload: true
 <p>Ne. SEO, rychlost a technika jsou jen jedna část. SIGEL funguje jako business intelligence pro web: propojí měřená data s UX, přístupností, jasností nabídky, důvěrou, archetypy a prioritní roadmapou. Výsledkem není další seznam chyb, ale podklad pro rozhodnutí, co řešit první.</p>
 </details>
 <details>
-<summary>Je analýza automatická, nebo ručně kontrolovaná? <span>+</span></summary>
-<p>Základ vzniká nad analytickým systémem: sběr signálů, technické kontroly, vlastní scoring, UX heuristiky a interpretační vrstva. Každý report před odesláním prochází ruční kontrolou, aby měl jasné priority a dával praktický smysl.</p>
+<summary>Je analýza automatická? <span>+</span></summary>
+<p>Základ vzniká nad analytickým systémem: sběr signálů, technické kontroly, vlastní scoring, UX heuristiky a interpretační vrstva. Archetypy a interpretaci určuje model nad naměřenými daty. Než report odejde, projde automatickou kontrolou kvality: úplnost sekcí, jazyk a soulad skóre s prioritami. Když vám v něm něco nedává smysl, píšete přímo mně.</p>
 </details>
 <details>
 <summary>Kdy dává Web Intelligence největší smysl? <span>+</span></summary>

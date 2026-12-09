@@ -4,7 +4,7 @@ chrome:
   lang_aria: Sprache
   menu_open: Menü öffnen
   nav:
-  - - difference
+  - - srovnani
     - Warum SIGEL
   - - solutions
     - Lösungen
@@ -21,7 +21,7 @@ chrome:
     guides: Leitfäden
     documents: Dokumente
     service_links:
-    - - difference
+    - - srovnani
       - Warum SIGEL
     - - method
       - Methode
@@ -215,7 +215,7 @@ ci:
 og:
   title: Was Ihre Website <em>bremst</em> — und was zuerst zu ändern ist.
   eyebrow: Website-Audit · Web Intelligence
-  meta: PDF-Report in 24 Stunden · persönlich geprüft
+  meta: PDF-Report in 24 Stunden · qualitätsgeprüft
 contact:
   eyebrow: Unverbindliche Anfrage
   title: Schreiben Sie uns
@@ -352,7 +352,7 @@ home_order:
   items:
   - 11 Bereiche in einem PDF-Report
   - Management Summary und priorisierte Roadmap
-  - Persönlich geprüfter Output
+  - Automatische Qualitätskontrolle
   - Abrechnung per Rechnung
   - In der Regel innerhalb von 24 Std. nach Zahlung
 compare_url: /de/website-audit-agentur-tools-oder-sigel/
@@ -371,17 +371,17 @@ about:
   paras:
   - 'Ich entwickle Analysewerkzeuge, die aus Daten Entscheidungsgrundlagen machen. Das erste ist <strong>Web Intelligence</strong>: Vor dem Start lief es durch mehr als 1.700 Testaudits.'
   - Neben der Entwicklung arbeite ich seit Langem als Maler und Bildhauer. Deshalb hören meine Analysen nicht bei Zahlen auf. Genauso wichtig ist, wie etwas wirkt, was es kommuniziert und wo es Vertrauen verliert.
-  - Jeden Output prüfe ich vor dem Versand persönlich. Wenn darin etwas keinen Sinn ergibt, schreiben Sie direkt mir, nicht einem Support.
+  - Jeder Report durchläuft eine automatische Qualitätskontrolle. Wenn darin etwas keinen Sinn ergibt, schreiben Sie direkt mir, nicht einem Support.
   facts:
   - - 1.700+
     - Testaudits
   - - '1 : 1'
-    - jeder Output persönlich geprüft
+    - Fragen beantworte ich persönlich
   - - Prag
     - Sigel s.r.o. · ID 17428432
   photo_alt: Daniel Hajduk, Gründer der Sigel s.r.o.
-  strip: Jeden Report prüfe ich vor dem Versand persönlich.
-  order_note: Ihren Report prüft Daniel Hajduk vor dem Versand persönlich.
+  strip: Jeder Report durchläuft eine automatische Qualitätskontrolle. Fragen beantworte ich persönlich.
+  order_note: Ihr Report durchläuft vor dem Versand eine automatische Qualitätskontrolle. Fragen gehen direkt an Daniel Hajduk.
 report:
   dashboard:
     score: '64'
@@ -570,7 +570,7 @@ home_areas:
   - Cookies
   - Schwachstellen in Bibliotheken (OSV)
 pricing:
-  ld: 'Umfassendes Website-Audit für eine URL: Technik, SEO, UX, Barrierefreiheit, Angebotskommunikation, Archetypen und priorisierte Roadmap in einem persönlich geprüften PDF-Report.'
+  ld: 'Umfassendes Website-Audit für eine URL: Technik, SEO, UX, Barrierefreiheit, Angebotskommunikation, Archetypen und priorisierte Roadmap in einem qualitätsgeprüften PDF-Report.'
   crumb: Preise
   h1: Eine Position auf der Rechnung.
   lead: Der vollständige Web-Intelligence-Report für eine URL für 199 €. Keine Pakete, Aufpreise oder Monatsgebühren. Öffnen Sie eine beliebige Position des Belegs und sehen Sie, was genau enthalten ist.
@@ -579,7 +579,7 @@ pricing:
   promise:
   - - In der Regel innerhalb von 24 Std.
     - ' an Werktagen nach Zahlungseingang'
-  - - Persönlich geprüft
+  - - Qualitätskontrolle
     - ': jeder Report vor dem Versand'
   - - Rechnung an Ihr Unternehmen
     - ', nur B2B'
@@ -613,8 +613,8 @@ pricing:
       - - Evidenz-Anhang
         - Crawl, Robots, Sitemap, Metadaten, Domain und Infrastruktur (Domain-Alter, Zertifikat, Hosting), Kontakte und Social-Media-Profile sowie ein Evidenzregister mit Messzeitpunkt.
   review:
-  - Persönliche Prüfung
-  - Jeden Report prüfen wir vor dem Versand persönlich, damit die Prioritäten für Ihre Website Sinn ergeben.
+  - Qualitätskontrolle
+  - Jeder Report durchläuft vor dem Versand eine automatische Prüfung von Vollständigkeit, Sprache und Stimmigkeit der Prioritäten.
   total: Gesamt
   price: 199 €
   alt: oder 4.980 CZK · für Unternehmen
@@ -691,7 +691,7 @@ compare:
     - nach Absprache
     - Kann alles abdecken, setzt sich aber aus mehreren Briefings zusammen, und der Umfang ist je nach Agentur verschieden.
   - - SIGEL Web Intelligence
-    - ein Report, persönlich geprüft
+    - ein Report, qualitätsgeprüft
     - 199 €
     - in 24 Std. nach Zahlung
     - Technik, UX, Sicherheit, Angebot und Marke. Am Ende eine Roadmap, was zuerst zu tun ist.
@@ -821,7 +821,7 @@ compare:
     - - Sie selbst
       - SEO-Spezialist
       - 'Team: SEO, UX, Copy, Brand'
-      - ein Report, persönlich geprüft
+      - ein Report, qualitätsgeprüft
   - - Preis
     - - 0 €
       - je nach Website-Größe
@@ -853,7 +853,7 @@ compare:
   o_list:
   - 11 Bereiche in einem PDF-Report
   - Management Summary und priorisierte Roadmap
-  - Persönlich geprüfter Output
+  - Automatische Qualitätskontrolle
   - In der Regel innerhalb von 24 Std. an Werktagen nach Zahlungseingang
   o_links:
   - Was genau enthalten ist
@@ -945,8 +945,8 @@ modal:
       - Das System prüft, wo Besucher das Angebot verstehen, zögern, Vertrauen verlieren oder den nächsten Schritt nicht finden.
     - - Interpretationsschicht
       - Daten werden über Marke, Kundenarchetypen und Kommunikationsmuster interpretiert.
-    - - Persönliche Prüfung
-      - Jeder Report wird vor der Lieferung geprüft, damit Prioritäten klar und praktisch nutzbar sind.
+    - - Qualitätskontrolle des Outputs
+      - Jeder Report durchläuft vor der Lieferung eine automatische Prüfung von Vollständigkeit, Sprache und Stimmigkeit der Prioritäten.
     cta: Web-Intelligence-Report für 199 € bestellen
   use-web-audit:
     kicker: Verfügbar
