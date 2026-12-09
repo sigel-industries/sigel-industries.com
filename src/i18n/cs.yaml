@@ -1139,3 +1139,33 @@ home_problems:
     title: Hlavičky a cookies
     why: Chybějící ochrany nejsou katastrofa, ale ukazují, jak pečlivě je web spravovaný.
     checks: HSTS · CSP · framing · atributy cookies
+home_hero:
+  eyebrow: Komplexní audit webu · business intelligence pro web
+  h1:
+  - Zjistěte, co váš web
+  - brzdí
+  - — a co změnit jako první.
+  sub: Audit, který spojí měřená data s obchodním výkladem a řekne, co opravit jako první. Jedna URL, 11 oblastí, report do 24 hodin.
+  url_label: Adresa vašeho webu
+  url_ph: vasefirma.cz
+  url_btn: Získat report
+  meta_aria: Parametry služby
+  console_aria: Ukázka toho, co report najde
+  console_title: SIGEL scan
+  kinds:
+    m: Měřeno
+    i: Vyhodnoceno
+  prio_pill: Top priorita
+  findings:
+  - - m
+    - Mobilní LCP 4,8 s
+    - hlavní stránka se na mobilu načítá pomalu
+  - - m
+    - DMARC p=none
+    - doménu lze zneužít k podvodným e-mailům
+  - - i
+    - Jasnost nabídky 41 %
+    - první obrazovka nepojmenuje, co firma dělá
+  - - i
+    - 'Archetyp: Mudrc'
+    - web mluví k technikům, rozhoduje majitel

@@ -1119,3 +1119,33 @@ home_problems:
     title: Header und Cookies
     why: Fehlende Schutzmechanismen sind keine Katastrophe, zeigen aber, wie sorgfältig die Website gepflegt wird.
     checks: HSTS · CSP · Framing · Cookie-Attribute
+home_hero:
+  eyebrow: Umfassendes Website-Audit · Business Intelligence für Websites
+  h1:
+  - Erkennen Sie, was Ihre Website
+  - bremst
+  - — und was Sie zuerst ändern sollten.
+  sub: Ein Audit, das Messdaten mit geschäftlicher Interpretation verbindet und sagt, was zuerst zu beheben ist. Eine URL, 11 Bereiche, Report in 24 Stunden.
+  url_label: Adresse Ihrer Website
+  url_ph: ihrefirma.de
+  url_btn: Report anfordern
+  meta_aria: Leistungsdetails
+  console_aria: Beispiel dafür, was der Report findet
+  console_title: SIGEL Scan
+  kinds:
+    m: Gemessen
+    i: Bewertet
+  prio_pill: Top-Priorität
+  findings:
+  - - m
+    - Mobiler LCP 4,8 s
+    - die Startseite lädt auf dem Handy langsam
+  - - m
+    - DMARC p=none
+    - die Domain lässt sich für gefälschte E-Mails missbrauchen
+  - - i
+    - Angebotsklarheit 41 %
+    - der erste Bildschirm sagt nicht, was die Firma macht
+  - - i
+    - 'Archetyp: der Weise'
+    - die Website spricht Techniker an, entscheidet aber der Inhaber

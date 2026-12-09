@@ -1117,3 +1117,33 @@ home_problems:
     title: Headers and cookies
     why: Missing protections are not a disaster, but they show how carefully the site is maintained.
     checks: HSTS · CSP · framing · cookie attributes
+home_hero:
+  eyebrow: Comprehensive website audit · business intelligence for websites
+  h1:
+  - See what holds your website
+  - back
+  - — and what to change first.
+  sub: An audit that joins measured data with business interpretation and tells you what to fix first. One URL, 11 areas, report within 24 hours.
+  url_label: Your website address
+  url_ph: yourcompany.com
+  url_btn: Get the report
+  meta_aria: Service details
+  console_aria: Example of what the report finds
+  console_title: SIGEL scan
+  kinds:
+    m: Measured
+    i: Interpreted
+  prio_pill: Top priority
+  findings:
+  - - m
+    - Mobile LCP 4.8 s
+    - the main page loads slowly on phones
+  - - m
+    - DMARC p=none
+    - the domain can be used for fake e-mails
+  - - i
+    - Offer clarity 41 %
+    - the first screen does not say what the company does
+  - - i
+    - 'Archetype: Sage'
+    - the site talks to engineers, the owner decides

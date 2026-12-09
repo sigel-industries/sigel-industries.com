@@ -106,52 +106,7 @@ hero_preload: true
   ]
 }{% endblock %}
 {% block main %}
-<section aria-labelledby="hero-title" class="hero hero-monolith">
-<div aria-hidden="true" class="hero-stage">
-<picture class="monolith-picture">
-<source media="(max-width: 760px)" srcset="/assets/hero/sigel-monolith-mobile.webp" type="image/webp"/>
-<img alt="" aria-hidden="true" class="monolith-img" decoding="async" fetchpriority="high" height="1100" loading="eager" src="/assets/hero/sigel-monolith-desktop.webp" width="1600"/>
-</picture>
-</div>
-<canvas aria-hidden="true" class="hero-canvas" id="heroCanvas"></canvas>
-<div class="wrap hero-layout">
-<div class="hero-copy">
-<p class="tag cold hero-eyebrow reveal">Komplexný audit webu · business intelligence pre web</p>
-<h1 class="reveal" id="hero-title">Zistite, čo váš web <em>brzdí</em> — a čo zmeniť ako prvé.</h1>
-<p class="hero-sub reveal">
-            SIGEL Web Intelligence je <strong>komplexný audit webu</strong>, ktorý prepája <strong>namerané dáta</strong> s <strong>obchodnou interpretáciou</strong>
-            v jednom reporte s kontrolou kvality: technika, SEO, UX, prístupnosť, komunikácia ponuky, dôvera, archetypy a prioritná roadmapa. Do 24 hodín.
-          </p>
-<div class="hero-buttons reveal">
-<button class="btn btn-primary" data-order-open="" type="button">Získať Web Intelligence report</button>
-{% if site.demo_report %}<a class="btn btn-ghost" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">Pozrieť ukážku reportu</a>{% endif %}
-</div>
-<div aria-label="Parametre služby" class="hero-meta reveal">
-{%- for value, label in t.home_meta %}<div><b>{{ value }}</b><span>{{ label }}</span></div>{%- endfor %}
-</div>
-</div>
-<div aria-label="Vizualizácia auditného jadra" class="hero-visual reveal">
-<article class="hero-panel panel-measured interactive-card">
-<div class="panel-label cold"><i></i>Merateľné</div>
-<div class="panel-score"><span id="scoreNum">0</span><small>/100</small></div>
-<p>audit skóre · technika a SEO</p>
-<span aria-hidden="true" class="panel-meter"><i></i></span>
-</article>
-<article class="hero-panel panel-interpreted interactive-card">
-<div class="panel-label warm"><i></i>Interpretované</div>
-<strong>Jasnosť ponuky</strong>
-<p>dôvera · CTA · rozhodovacia cesta</p>
-</article>
-<article class="hero-panel panel-priority interactive-card">
-<span class="priority-pill">Top priorita</span>
-<span class="panel-prio-label">{{ t.home_prio.label }}</span>
-<p class="panel-prio-n">01</p>
-<p class="panel-prio-text">{{ t.home_prio.hero[0] }}</p>
-<p class="panel-prio-why">{{ t.home_prio.hero[1] }}</p>
-</article>
-</div>
-</div>
-</section>
+{% include "partials/home_hero.html" %}
 {% include "partials/home_compare.html" %}
 {% with section_id = "reseni" %}{% include "partials/home_problems.html" %}{% endwith %}
 <section class="section flow-section" id="metoda">

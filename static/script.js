@@ -334,6 +334,42 @@
   initParticleCanvas($('#heroCanvas'), { count: window.innerWidth < 760 ? 34 : 58, maxDistance: 115, gx: .62, gy: .42 });
   initParticleCanvas($('#signalCanvas'), { count: window.innerWidth < 760 ? 24 : 34, maxDistance: 96, gx: .5, gy: .5 });
 
+  // hero v3: the scan beam travels the full height of the target frame
+  const heroTarget = $('.hero-target');
+  if (heroTarget) {
+    const setScan = () => heroTarget.style.setProperty('--scan-h', heroTarget.offsetHeight + 'px');
+    setScan();
+    if ('ResizeObserver' in window) new ResizeObserver(setScan).observe(heroTarget);
+  }
+  // hero v3: findings appear one by one, then the priority; loops while the hero is on screen
+  const heroConsole = $('[data-hero-console]');
+  if (heroConsole && !prefersReduced) {
+    const lines = $$('.hc-line', heroConsole);
+    const prio = $('.hc-prio', heroConsole);
+    heroConsole.classList.add('is-live');
+    let timers = [];
+    let running = false;
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const cycle = () => {
+      lines.forEach((l) => l.classList.remove('on', 'typing'));
+      prio?.classList.remove('on');
+      lines.forEach((line, i) => {
+        at(500 + i * 950, () => line.classList.add('on', 'typing'));
+        at(500 + i * 950 + 700, () => line.classList.remove('typing'));
+      });
+      const done = 500 + lines.length * 950;
+      at(done, () => prio?.classList.add('on'));
+      at(done + 7000, () => { lines.forEach((l) => l.classList.remove('on')); prio?.classList.remove('on'); });
+      at(done + 7600, cycle);
+    };
+    const start = () => { if (!running) { running = true; cycle(); } };
+    const stop = () => { running = false; clear(); lines.forEach((l) => l.classList.add('on')); prio?.classList.add('on'); };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => entries.forEach((en) => (en.isIntersecting ? start() : stop())), { threshold: .25 }).observe(heroConsole);
+    } else start();
+  }
+
 
   // Guide table of contents: highlight the section being read
   const tocLinks = $$('.guide-toc-m a');
@@ -748,6 +784,20 @@
     $$('[data-order-open]').forEach((btn) => btn.addEventListener('click', (e) => {
       e.preventDefault();
       openOrderModal(btn.dataset.track || btn.closest('section')?.id || 'button');
+    }));
+    // hero: typing a URL starts the order with the address already filled in
+    $$('form[data-hero-url]').forEach((form) => form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = (form.elements.url?.value || '').trim().replace(/^https?:\/\//i, '');
+      openOrderModal('hero-url');
+      const site = $('#orderWebsite', orderModal);
+      if (site && value) {
+        site.value = 'https://' + value;
+        setTimeout(() => {
+          const next = $$('input[id^="order"], select[id^="order"], textarea[id^="order"]', orderForm).find((el) => el !== site && !el.value && el.offsetParent);
+          (next || site).focus();
+        }, 60);
+      }
     }));
   }
 

@@ -1,0 +1,41 @@
+{#- Homepage hero v3: the tower is "scanned", a live console writes example findings next to it,
+    and the visitor can start an order by typing their URL. Copy in i18n home_hero / home_prio / home_meta. -#}
+{%- set H = t.home_hero -%}
+<section aria-labelledby="hero-title" class="hero hero-monolith hero-v3">
+<div aria-hidden="true" class="hero-stage">
+<picture class="monolith-picture">
+<source media="(max-width: 760px)" srcset="/assets/hero/sigel-monolith-mobile.webp" type="image/webp"/>
+<img alt="" aria-hidden="true" class="monolith-img" decoding="async" fetchpriority="high" height="1100" loading="eager" src="/assets/hero/sigel-monolith-desktop.webp" width="1600"/>
+</picture>
+<div class="hero-target"><i></i><i></i><i></i><i></i><span class="hero-scan"></span></div>
+</div>
+<canvas aria-hidden="true" class="hero-canvas" id="heroCanvas"></canvas>
+<div class="wrap hero-layout">
+<div class="hero-copy">
+<p class="tag cold hero-eyebrow reveal">{{ H.eyebrow }}</p>
+<h1 class="reveal" id="hero-title">{{ H.h1[0] }} <em>{{ H.h1[1] }}</em> {{ H.h1[2] }}</h1>
+<p class="hero-sub reveal">{{ H.sub }}</p>
+<form class="hero-url reveal" data-hero-url="" novalidate="">
+<label class="sr-only" for="heroUrl">{{ H.url_label }}</label>
+<div class="hero-url-field"><span aria-hidden="true">https://</span><input autocomplete="url" id="heroUrl" inputmode="url" name="url" placeholder="{{ H.url_ph }}" type="text"/></div>
+<button class="btn btn-primary" type="submit">{{ H.url_btn }}</button>
+</form>
+<ul aria-label="{{ H.meta_aria }}" class="hero-facts reveal">
+{%- for value, label in t.home_meta %}<li><b>{{ value }}</b> {{ label }}</li>{%- endfor %}
+</ul>
+</div>
+<div aria-label="{{ H.console_aria }}" class="hero-console reveal" data-hero-console="">
+<div class="hc-head"><span class="hc-dot"></span><span>{{ H.console_title }}</span><em>{{ t.home_prio.label }}</em></div>
+<ol class="hc-lines">
+{%- for kind, value, note in H.findings %}
+<li class="hc-line hc-{{ kind }}"><span class="hc-kind">{{ H.kinds[kind] }}</span><b>{{ value }}</b><span class="hc-note">{{ note }}</span></li>
+{%- endfor %}
+</ol>
+<div class="hc-prio">
+<span class="priority-pill">{{ H.prio_pill }}</span>
+<p class="hc-prio-text"><span>01</span>{{ t.home_prio.hero[0] }}</p>
+<p class="hc-prio-why">{{ t.home_prio.hero[1] }}</p>
+</div>
+</div>
+</div>
+</section>

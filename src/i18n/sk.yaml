@@ -1127,3 +1127,33 @@ home_problems:
     title: Hlavičky a cookies
     why: Chýbajúce ochrany nie sú katastrofa, ale ukazujú, ako starostlivo je web spravovaný.
     checks: HSTS · CSP · framing · atribúty cookies
+home_hero:
+  eyebrow: Komplexný audit webu · business intelligence pre web
+  h1:
+  - Zistite, čo váš web
+  - brzdí
+  - — a čo zmeniť ako prvé.
+  sub: Audit, ktorý spojí namerané dáta s obchodným výkladom a povie, čo opraviť ako prvé. Jedna URL, 11 oblastí, report do 24 hodín.
+  url_label: Adresa vášho webu
+  url_ph: vasafirma.sk
+  url_btn: Získať report
+  meta_aria: Parametre služby
+  console_aria: Ukážka toho, čo report nájde
+  console_title: SIGEL scan
+  kinds:
+    m: Namerané
+    i: Vyhodnotené
+  prio_pill: Top priorita
+  findings:
+  - - m
+    - Mobilné LCP 4,8 s
+    - hlavná stránka sa na mobile načítava pomaly
+  - - m
+    - DMARC p=none
+    - doménu možno zneužiť na podvodné e-maily
+  - - i
+    - Jasnosť ponuky 41 %
+    - prvá obrazovka nepomenuje, čo firma robí
+  - - i
+    - 'Archetyp: Mudrc'
+    - web hovorí k technikom, rozhoduje majiteľ
