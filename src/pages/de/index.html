@@ -120,9 +120,8 @@ hero_preload: true
 }{% endblock %}
 {% block main %}
 {% include "partials/home_hero.html" %}
-{% include "partials/home_compare.html" %}
 {% with section_id = "solutions" %}{% include "partials/home_problems.html" %}{% endwith %}
-<section class="section flow-section" id="method">
+<section class="section sec-method flow-section" id="method">
 <div class="section-divider"></div>
 <div class="wrap">
 <div class="section-head reveal">
@@ -137,38 +136,7 @@ hero_preload: true
 </div>
 </div>
 </section>
-<section class="section system-section" id="engine">
-<div class="section-divider"></div>
-<div class="wrap">
-<div class="section-head reveal"><p class="tag">Der analytische Kern von SIGEL</p><h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2><p>Der Output ist weder reiner KI-Text noch eine generische Checkliste. SIGEL nutzt ein eigenes Analysesystem, Scoring, algorithmische Regeln, UX-Heuristiken, eine geschäftliche Interpretationsschicht und automatische Qualitätskontrolle.</p></div>
-<div class="system-layout reveal">
-<div aria-label="{{ t.home_areas.aria }}" class="system-layers" id="diagList">
-{%- for title, layer, text in t.home_areas['items'] %}
-<article class="diag-row {{ layer }}-layer"><div class="diag-n">{{ '%02d' % loop.index }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
-{%- endfor %}
-</div>
-</div>
-</section>
-<section class="section" id="agencies">
-<div class="section-divider"></div>
-<div class="wrap agency-grid">
-<div class="agency-copy reveal">
-<p class="tag">Für Unternehmen, Marketingteams und Agenturen</p><h2>Eine Diagnostik für Menschen, die Website-Entscheidungen treffen.</h2><p>Geschäftsführung, Marketingteams und externe Agenturen erhalten dieselbe Grundlage: gemessene Fakten, Geschäftskontext und klare Prioritäten, ohne fünf getrennte Audits zusammensetzen zu müssen. Je nach Situation als einzelner Report, Agentur-Input, Unternehmensrecherche oder Segment-Benchmark.</p>
-<div class="inline-actions"><button class="btn btn-primary" data-order-open="" type="button">Web-Intelligence-Report bestellen</button></div>
-</div>
-<div class="offer-list reveal">
-<div class="offer-group offer-core">
-<article class="offer-row offer-main"><span class="offer-top"><span class="status-pill ready">Verfügbar</span><span class="offer-price">{{ t.pricing.price }}</span></span><h3>Web-Intelligence-Report</h3><p>Sinnvoll, wenn eine konkrete Website vor Werbung, Redesign oder einer Geschäftsentscheidung verstanden werden muss.</p><button class="card-more" data-modal-target="use-web-audit" type="button">Mehr erfahren →</button></article>
-<article class="offer-row"><span class="status-pill ready">Verfügbar</span><h3>Agentur-Input</h3><p>Derselbe Web-Intelligence-Report für die Websites Ihrer Kunden. Die Konditionen der laufenden Zusammenarbeit vereinbaren wir individuell.</p><button class="card-more" data-modal-target="use-agency" type="button">Mehr erfahren →</button></article>
-</div>
-<div class="offer-group offer-data">
-<article class="offer-row"><span class="status-pill planned">In Vorbereitung</span><h3>Segment-Benchmark</h3><p>Sinnvoll, wenn mehrere Websites in einer Branche, Region oder individuellen Marktauswahl verglichen werden sollen.</p><button class="card-more" data-modal-target="use-benchmark" type="button">Mehr erfahren →</button></article>
-<article class="offer-row"><span class="status-pill pilot">Pilot</span><h3>Lead Research</h3><p>Sinnvoll, wenn relevante Unternehmenswebsites und öffentliche Kontakte in einem bestimmten Segment oder Gebiet benötigt werden.</p><button class="card-more" data-modal-target="use-lead-research" type="button">Mehr erfahren →</button></article>
-</div>
-</div>
-</div>
-</section>
-<section class="section muted-section" id="report">
+<section class="section sec-report muted-section" id="report">
 <div class="section-divider"></div>
 <div class="wrap">
 <div class="section-head reveal"><p class="tag">Web-Intelligence-Report</p><h2>Daten allein reichen nicht. Der Output muss Prioritäten zeigen.</h2><p>Management Summary, Lighthouse-Metriken für Desktop und Mobilgeräte, Core Web Vitals, Links und CTAs, Barrierefreiheit, Angebotskommunikation, Archetypen-Playbook, Roadmap und Evidenz-Anhang in einem lesbaren PDF.</p></div>
@@ -191,21 +159,40 @@ hero_preload: true
 </div>{% if site.demo_report %}<div class="report-actions reveal"><a class="btn btn-primary" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">Beispielreport ansehen (EN)</a><p>Das Beispiel zeigt die Struktur des Outputs. Ein realer Report enthält konkrete Messwerte, Interpretation, Prioritäten und Evidenzdaten für die eingereichte Website.</p></div>{% endif %}
 </div>
 </section>
-<section class="section" id="guides">
+<section class="section sec-engine system-section" id="engine">
 <div class="section-divider"></div>
 <div class="wrap">
-<div class="section-head reveal">
-<p class="tag">Leitfäden zur Website-Performance</p>
-<h2>Beginnen Sie mit der Situation, nicht mit dem Namen eines Tools.</h2>
-<p>Praktische Leitfäden für die Situationen, in denen Unternehmen ihre Website prüfen: Conversion, Redesign, SEO und der Vergleich der Audit-Arten.</p>
-</div>
-<div class="use-grid use-grid-expanded">
-{%- for href, title, text in t.guide.cards %}
-<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+<div class="section-head reveal"><p class="tag">Der analytische Kern von SIGEL</p><h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2><p>Der Output ist weder reiner KI-Text noch eine generische Checkliste. SIGEL nutzt ein eigenes Analysesystem, Scoring, algorithmische Regeln, UX-Heuristiken, eine geschäftliche Interpretationsschicht und automatische Qualitätskontrolle.</p></div>
+<div class="system-layout reveal">
+<div aria-label="{{ t.home_areas.aria }}" class="system-layers" id="diagList">
+{%- for title, layer, text in t.home_areas['items'] %}
+<article class="diag-row {{ layer }}-layer"><div class="diag-n">{{ '%02d' % loop.index }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
 {%- endfor %}
 </div>
 </div>
-</section><section class="section muted-section" id="faq">
+</section>
+{% include "partials/home_compare.html" %}
+{% include "partials/about_card.html" %}
+<section class="section sec-offer" id="agencies">
+<div class="section-divider"></div>
+<div class="wrap agency-grid">
+<div class="agency-copy reveal">
+<p class="tag">Für Unternehmen, Marketingteams und Agenturen</p><h2>Eine Diagnostik für Menschen, die Website-Entscheidungen treffen.</h2><p>Geschäftsführung, Marketingteams und externe Agenturen erhalten dieselbe Grundlage: gemessene Fakten, Geschäftskontext und klare Prioritäten, ohne fünf getrennte Audits zusammensetzen zu müssen. Je nach Situation als einzelner Report, Agentur-Input, Unternehmensrecherche oder Segment-Benchmark.</p>
+<div class="inline-actions"><button class="btn btn-primary" data-order-open="" type="button">Web-Intelligence-Report bestellen</button></div>
+</div>
+<div class="offer-list reveal">
+<div class="offer-group offer-core">
+<article class="offer-row offer-main"><span class="offer-top"><span class="status-pill ready">Verfügbar</span><span class="offer-price">{{ t.pricing.price }}</span></span><h3>Web-Intelligence-Report</h3><p>Sinnvoll, wenn eine konkrete Website vor Werbung, Redesign oder einer Geschäftsentscheidung verstanden werden muss.</p><button class="card-more" data-modal-target="use-web-audit" type="button">Mehr erfahren →</button></article>
+<article class="offer-row"><span class="status-pill ready">Verfügbar</span><h3>Agentur-Input</h3><p>Derselbe Web-Intelligence-Report für die Websites Ihrer Kunden. Die Konditionen der laufenden Zusammenarbeit vereinbaren wir individuell.</p><button class="card-more" data-modal-target="use-agency" type="button">Mehr erfahren →</button></article>
+</div>
+<div class="offer-group offer-data">
+<article class="offer-row"><span class="status-pill planned">In Vorbereitung</span><h3>Segment-Benchmark</h3><p>Sinnvoll, wenn mehrere Websites in einer Branche, Region oder individuellen Marktauswahl verglichen werden sollen.</p><button class="card-more" data-modal-target="use-benchmark" type="button">Mehr erfahren →</button></article>
+<article class="offer-row"><span class="status-pill pilot">Pilot</span><h3>Lead Research</h3><p>Sinnvoll, wenn relevante Unternehmenswebsites und öffentliche Kontakte in einem bestimmten Segment oder Gebiet benötigt werden.</p><button class="card-more" data-modal-target="use-lead-research" type="button">Mehr erfahren →</button></article>
+</div>
+</div>
+</div>
+</section>
+<section class="section sec-faq muted-section" id="faq">
 <div class="section-divider"></div>
 <div class="wrap faq-layout">
 <div class="faq-side">
@@ -258,8 +245,7 @@ hero_preload: true
 </div>
 </div>
 </section>
-{% include "partials/about_card.html" %}
-<section class="section" id="order">
+<section class="section sec-order" id="order">
 <div class="section-divider"></div>
 <div class="wrap"><div class="order-box order-split reveal">
 <div class="order-main">
@@ -273,6 +259,21 @@ hero_preload: true
 <li>{{ item }}</li>
 {%- endfor %}
 </ul>
+</div>
+</div>
+</section>
+<section class="section sec-guides" id="guides">
+<div class="section-divider"></div>
+<div class="wrap">
+<div class="section-head reveal">
+<p class="tag">Leitfäden zur Website-Performance</p>
+<h2>Beginnen Sie mit der Situation, nicht mit dem Namen eines Tools.</h2>
+<p>Praktische Leitfäden für die Situationen, in denen Unternehmen ihre Website prüfen: Conversion, Redesign, SEO und der Vergleich der Audit-Arten.</p>
+</div>
+<div class="use-grid use-grid-expanded">
+{%- for href, title, text in t.guide.cards %}
+<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+{%- endfor %}
 </div>
 </div>
 </section>

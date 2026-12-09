@@ -4,14 +4,14 @@ chrome:
   lang_aria: Sprache
   menu_open: Menü öffnen
   nav:
-  - - srovnani
-    - Warum SIGEL
   - - solutions
     - Lösungen
   - - method
     - Methode
   - - report
     - Report
+  - - srovnani
+    - Warum SIGEL
   nav_guide: Website-Audit
   nav_order: Bestellen
   footer:

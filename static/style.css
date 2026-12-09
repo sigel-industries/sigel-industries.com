@@ -1607,3 +1607,52 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 @media (max-width: 1180px) { .ht-tag { width: 172px; } .ht-1, .ht-3 { right: calc(100% + 18px); } .ht-2, .ht-4 { left: calc(100% + 18px); } }
 @media (max-width: 760px) { .ht-tag { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ht-tag { opacity: 1; transform: none; } }
+
+/* ===== section identities: each homepage chapter gets its own surface, head and rhythm ===== */
+.sec-method, .sec-report, .sec-compare, .sec-offer, .sec-guides { overflow: hidden; }
+.sec-method .section-divider, .sec-report .section-divider, .sec-compare .section-divider, .sec-offer .section-divider, .about-section .section-divider { display: none; }
+
+/* centred heads for the "show" chapters */
+.v2 .sec-method .section-head:has(> p:not(.tag)), .v2 .sec-report .section-head:has(> p:not(.tag)), .v2 .sec-compare .section-head:has(> p:not(.tag)) { display: block; max-width: 860px; margin-inline: auto; text-align: center; }
+.v2 .sec-method .section-head:has(> p:not(.tag)) > p:not(.tag), .v2 .sec-report .section-head:has(> p:not(.tag)) > p:not(.tag), .v2 .sec-compare .section-head:has(> p:not(.tag)) > p:not(.tag) { margin: 18px auto 0; padding: 0; border: 0; max-width: 620px; }
+.v2 .sec-method .section-head:has(> p:not(.tag)) h2, .v2 .sec-report .section-head:has(> p:not(.tag)) h2, .v2 .sec-compare .section-head:has(> p:not(.tag)) h2 { margin-inline: auto; max-width: 760px; text-wrap: balance; }
+
+/* 02 method: blueprint band with oversized step numbers */
+.sec-method { background: radial-gradient(70% 90% at 50% 0%, rgba(77,223,200,.07), transparent 60%), #080B12; border-block: 1px solid rgba(255,255,255,.06); }
+.sec-method::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(77,223,200,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(77,223,200,.05) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(80% 80% at 50% 40%, #000, transparent); mask-image: radial-gradient(80% 80% at 50% 40%, #000, transparent); }
+.sec-method .flow-step { background: rgba(8,11,18,.75); }
+.sec-method .flow-num { width: auto; height: auto; margin-bottom: 14px; border: 0; border-radius: 0; background: none; box-shadow: none; display: block; font: 300 64px/1 "Fraunces", serif; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(77,223,200,.75); }
+.sec-method .flow-step:nth-child(4) .flow-num, .sec-method .flow-step:nth-child(5) .flow-num { -webkit-text-stroke-color: rgba(255,170,90,.8); color: transparent; }
+.sec-method .flow-line { top: 58px; }
+
+/* 03 report: the product on a lit stage */
+.sec-report { background: radial-gradient(60% 55% at 50% 62%, rgba(126,107,255,.16), transparent 70%), radial-gradient(40% 40% at 50% 70%, rgba(77,223,200,.10), transparent 70%), #05060A; }
+.sec-report .report-shell { position: relative; box-shadow: 0 60px 140px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.04), 0 0 120px rgba(126,107,255,.18); }
+
+/* 04 eleven areas: plain ground, the list itself is the visual */
+.sec-engine { background: linear-gradient(180deg, var(--bg) 0%, #07080D 100%); }
+
+/* 05 comparison: verdict board on a cool band */
+.sec-compare { background: linear-gradient(180deg, #0A0D16, #06070C); border-block: 1px solid rgba(77,223,200,.10); }
+
+/* 06 about: warm studio light */
+.about-section { background: radial-gradient(50% 70% at 20% 50%, rgba(255,140,71,.08), transparent 70%); }
+
+/* 07 offer: warm price band */
+.sec-offer { background: radial-gradient(55% 80% at 12% 40%, rgba(255,160,70,.12), transparent 70%), linear-gradient(135deg, rgba(255,190,61,.05), transparent 60%), #0B0A0E; border-block: 1px solid rgba(255,190,61,.12); }
+.sec-offer .agency-copy h2 { font-size: clamp(2.5rem, 4.4vw, 3.75rem); line-height: 1.04; }
+
+/* 08 faq stays quiet, 10 guides become a compact reading strip */
+.sec-faq { background: var(--bg); }
+.sec-guides { padding-block: clamp(56px, 6vw, 84px); background: #08090E; border-top: 1px solid rgba(255,255,255,.06); }
+.v2 .sec-guides .section-head h2 { font-size: clamp(1.8rem, 2.6vw, 2.4rem); }
+.v2 .sec-guides .section-head { margin-bottom: 28px; }
+.sec-guides .use-grid-expanded { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sec-guides .use-grid-expanded .use-card { min-height: 0; padding: 18px 18px 16px; }
+.sec-guides .use-card h3 { font-size: 17px; }
+.sec-guides .use-card p { font-size: 13.5px; margin: 6px 0 12px; }
+@media (max-width: 760px) {
+  .sec-method .flow-num { font-size: 48px; }
+    .sec-guides .use-grid-expanded { display: flex; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding-bottom: 6px; }
+  .sec-guides .use-grid-expanded .use-card { flex: 0 0 78%; scroll-snap-align: start; }
+}

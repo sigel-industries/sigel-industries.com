@@ -115,9 +115,8 @@ hero_preload: true
 }{% endblock %}
 {% block main %}
 {% include "partials/home_hero.html" %}
-{% include "partials/home_compare.html" %}
 {% with section_id = "reseni" %}{% include "partials/home_problems.html" %}{% endwith %}
-<section class="section flow-section" id="metoda">
+<section class="section sec-method flow-section" id="metoda">
 <div class="section-divider"></div>
 <div class="wrap">
 <div class="section-head reveal">
@@ -150,46 +149,7 @@ hero_preload: true
 </div>
 </div>
 </section>
-<section class="section system-section" id="engine">
-<div class="section-divider"></div>
-<div class="wrap">
-<div class="section-head reveal">
-<p class="tag">Analytické jádro SIGEL</p>
-<h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2>
-<p>Výstup nevzniká jako čistý AI text ani běžný checklist. SIGEL používá vlastní analytický systém, scoring, algoritmická pravidla, UX heuristiky, obchodní interpretační vrstvu a automatickou kontrolu kvality.</p>
-</div>
-<div class="system-layout reveal">
-<div aria-label="{{ t.home_areas.aria }}" class="system-layers" id="diagList">
-{%- for title, layer, text in t.home_areas['items'] %}
-<article class="diag-row {{ layer }}-layer"><div class="diag-n">{{ '%02d' % loop.index }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
-{%- endfor %}
-</div>
-</div>
-</section>
-<section class="section" id="agentury">
-<div class="section-divider"></div>
-<div class="wrap agency-grid">
-<div class="agency-copy reveal">
-<p class="tag">Pro firmy, marketing i agentury</p>
-<h2>Jedna diagnostika pro lidi, kteří rozhodují o webu.</h2>
-<p>Majitel firmy, marketingový tým i externí agentura dostanou stejný základ: měřená fakta, obchodní kontext a jasné priority bez nutnosti skládat pět oddělených auditů. Podle situace jako jeden report, podklad pro agenturu, výzkum firem nebo segmentový benchmark.</p>
-<div class="inline-actions">
-<button class="btn btn-primary" data-order-open="" type="button">Získat Web Intelligence report</button>
-</div>
-</div>
-<div class="offer-list reveal">
-<div class="offer-group offer-core">
-<article class="offer-row offer-main"><span class="offer-top"><span class="status-pill ready">Dostupné</span><span class="offer-price">{{ t.pricing.price }}</span></span><h3>Web Intelligence Report</h3><p>Hodí se, když potřebujete pochopit jeden konkrétní web před reklamou, redesignem nebo obchodním rozhodnutím.</p><button class="card-more" data-modal-target="use-web-audit" type="button">Zjistit víc →</button></article>
-<article class="offer-row"><span class="status-pill ready">Dostupné</span><h3>Agenturní podklad</h3><p>Stejný Web Intelligence report pro weby vašich klientů. Podmínky opakované spolupráce domluvíme individuálně.</p><button class="card-more" data-modal-target="use-agency" type="button">Zjistit víc →</button></article>
-</div>
-<div class="offer-group offer-data">
-<article class="offer-row"><span class="status-pill planned">Připravujeme</span><h3>Segmentový benchmark</h3><p>Hodí se, když chcete porovnat více webů v jednom odvětví, lokalitě nebo vlastním tržním výběru.</p><button class="card-more" data-modal-target="use-benchmark" type="button">Zjistit víc →</button></article>
-<article class="offer-row"><span class="status-pill pilot">Pilotně</span><h3>Lead Research</h3><p>Hodí se, když chcete najít relevantní firemní weby a veřejné kontakty v konkrétním segmentu nebo lokalitě.</p><button class="card-more" data-modal-target="use-lead-research" type="button">Zjistit víc →</button></article>
-</div>
-</div>
-</div>
-</section>
-<section class="section muted-section" id="report">
+<section class="section sec-report muted-section" id="report">
 <div class="section-divider"></div>
 <div class="wrap">
 <div class="section-head reveal">
@@ -236,22 +196,48 @@ hero_preload: true
 </div>{% endif %}
 </div>
 </section>
-<section class="section" id="pruvodci">
+<section class="section sec-engine system-section" id="engine">
 <div class="section-divider"></div>
 <div class="wrap">
 <div class="section-head reveal">
-<p class="tag">Průvodci k výkonu webu</p>
-<h2>Najděte problém podle situace, ne podle názvu nástroje.</h2>
-<p>Praktické průvodce k situacím, kvůli kterým firmy audit řeší: konverze, redesign, SEO, přístupnost e-shopu i zabezpečení e-mailu.</p>
+<p class="tag">Analytické jádro SIGEL</p>
+<h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2>
+<p>Výstup nevzniká jako čistý AI text ani běžný checklist. SIGEL používá vlastní analytický systém, scoring, algoritmická pravidla, UX heuristiky, obchodní interpretační vrstvu a automatickou kontrolu kvality.</p>
 </div>
-<div class="use-grid use-grid-expanded">
-{%- for href, title, text in t.guide.cards %}
-<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+<div class="system-layout reveal">
+<div aria-label="{{ t.home_areas.aria }}" class="system-layers" id="diagList">
+{%- for title, layer, text in t.home_areas['items'] %}
+<article class="diag-row {{ layer }}-layer"><div class="diag-n">{{ '%02d' % loop.index }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
 {%- endfor %}
 </div>
 </div>
 </section>
-<section class="section muted-section" id="faq">
+{% include "partials/home_compare.html" %}
+{% include "partials/about_card.html" %}
+<section class="section sec-offer" id="agentury">
+<div class="section-divider"></div>
+<div class="wrap agency-grid">
+<div class="agency-copy reveal">
+<p class="tag">Pro firmy, marketing i agentury</p>
+<h2>Jedna diagnostika pro lidi, kteří rozhodují o webu.</h2>
+<p>Majitel firmy, marketingový tým i externí agentura dostanou stejný základ: měřená fakta, obchodní kontext a jasné priority bez nutnosti skládat pět oddělených auditů. Podle situace jako jeden report, podklad pro agenturu, výzkum firem nebo segmentový benchmark.</p>
+<div class="inline-actions">
+<button class="btn btn-primary" data-order-open="" type="button">Získat Web Intelligence report</button>
+</div>
+</div>
+<div class="offer-list reveal">
+<div class="offer-group offer-core">
+<article class="offer-row offer-main"><span class="offer-top"><span class="status-pill ready">Dostupné</span><span class="offer-price">{{ t.pricing.price }}</span></span><h3>Web Intelligence Report</h3><p>Hodí se, když potřebujete pochopit jeden konkrétní web před reklamou, redesignem nebo obchodním rozhodnutím.</p><button class="card-more" data-modal-target="use-web-audit" type="button">Zjistit víc →</button></article>
+<article class="offer-row"><span class="status-pill ready">Dostupné</span><h3>Agenturní podklad</h3><p>Stejný Web Intelligence report pro weby vašich klientů. Podmínky opakované spolupráce domluvíme individuálně.</p><button class="card-more" data-modal-target="use-agency" type="button">Zjistit víc →</button></article>
+</div>
+<div class="offer-group offer-data">
+<article class="offer-row"><span class="status-pill planned">Připravujeme</span><h3>Segmentový benchmark</h3><p>Hodí se, když chcete porovnat více webů v jednom odvětví, lokalitě nebo vlastním tržním výběru.</p><button class="card-more" data-modal-target="use-benchmark" type="button">Zjistit víc →</button></article>
+<article class="offer-row"><span class="status-pill pilot">Pilotně</span><h3>Lead Research</h3><p>Hodí se, když chcete najít relevantní firemní weby a veřejné kontakty v konkrétním segmentu nebo lokalitě.</p><button class="card-more" data-modal-target="use-lead-research" type="button">Zjistit víc →</button></article>
+</div>
+</div>
+</div>
+</section>
+<section class="section sec-faq muted-section" id="faq">
 <div class="section-divider"></div>
 <div class="wrap faq-layout">
 <div class="faq-side">
@@ -331,8 +317,7 @@ hero_preload: true
 </div>
 </div>
 </section>
-{% include "partials/about_card.html" %}
-<section class="section" id="order">
+<section class="section sec-order" id="order">
 <div class="section-divider"></div>
 <div class="wrap">
 <div class="order-box order-split reveal">
@@ -347,6 +332,21 @@ hero_preload: true
 <li>{{ item }}</li>
 {%- endfor %}
 </ul>
+</div>
+</div>
+</section>
+<section class="section sec-guides" id="pruvodci">
+<div class="section-divider"></div>
+<div class="wrap">
+<div class="section-head reveal">
+<p class="tag">Průvodci k výkonu webu</p>
+<h2>Najděte problém podle situace, ne podle názvu nástroje.</h2>
+<p>Praktické průvodce k situacím, kvůli kterým firmy audit řeší: konverze, redesign, SEO, přístupnost e-shopu i zabezpečení e-mailu.</p>
+</div>
+<div class="use-grid use-grid-expanded">
+{%- for href, title, text in t.guide.cards %}
+<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+{%- endfor %}
 </div>
 </div>
 </section>

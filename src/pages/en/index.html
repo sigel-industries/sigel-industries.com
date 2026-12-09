@@ -115,9 +115,8 @@ hero_preload: true
 }{% endblock %}
 {% block main %}
 {% include "partials/home_hero.html" %}
-{% include "partials/home_compare.html" %}
 {% with section_id = "solutions" %}{% include "partials/home_problems.html" %}{% endwith %}
-<section class="section flow-section" id="method">
+<section class="section sec-method flow-section" id="method">
 <div class="section-divider"></div>
 <div class="wrap">
 <div class="section-head reveal">
@@ -132,38 +131,7 @@ hero_preload: true
 </div>
 </div>
 </section>
-<section class="section system-section" id="engine">
-<div class="section-divider"></div>
-<div class="wrap">
-<div class="section-head reveal"><p class="tag">The SIGEL analytical core</p><h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2><p>The output is not pure AI text or a generic checklist. SIGEL uses its own analytical system, scoring, algorithmic rules, UX heuristics, a business interpretation layer and an automatic quality check.</p></div>
-<div class="system-layout reveal">
-<div aria-label="{{ t.home_areas.aria }}" class="system-layers" id="diagList">
-{%- for title, layer, text in t.home_areas['items'] %}
-<article class="diag-row {{ layer }}-layer"><div class="diag-n">{{ '%02d' % loop.index }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
-{%- endfor %}
-</div>
-</div>
-</section>
-<section class="section" id="agencies">
-<div class="section-divider"></div>
-<div class="wrap agency-grid">
-<div class="agency-copy reveal">
-<p class="tag">For companies, marketing teams and agencies</p><h2>One diagnostic for people who make website decisions.</h2><p>Business owners, marketing teams and external agencies get the same foundation: measured facts, business context and clear priorities without assembling five separate audits. Available, depending on the situation, as a single report, agency input, company research or a segment benchmark.</p>
-<div class="inline-actions"><button class="btn btn-primary" data-order-open="" type="button">Get the Web Intelligence report</button></div>
-</div>
-<div class="offer-list reveal">
-<div class="offer-group offer-core">
-<article class="offer-row offer-main"><span class="offer-top"><span class="status-pill ready">Available</span><span class="offer-price">{{ t.pricing.price }}</span></span><h3>Web Intelligence Report</h3><p>Useful when you need to understand one specific website before advertising, redesign or a business decision.</p><button class="card-more" data-modal-target="use-web-audit" type="button">Learn more →</button></article>
-<article class="offer-row"><span class="status-pill ready">Available</span><h3>Agency input</h3><p>The same Web Intelligence report for your clients’ websites. Terms for ongoing work are agreed individually.</p><button class="card-more" data-modal-target="use-agency" type="button">Learn more →</button></article>
-</div>
-<div class="offer-group offer-data">
-<article class="offer-row"><span class="status-pill planned">In preparation</span><h3>Segment benchmark</h3><p>Useful when you want to compare multiple websites in one industry, location or custom market selection.</p><button class="card-more" data-modal-target="use-benchmark" type="button">Learn more →</button></article>
-<article class="offer-row"><span class="status-pill pilot">Pilot</span><h3>Lead Research</h3><p>Useful when you need relevant company websites and public contacts in a specific segment or location.</p><button class="card-more" data-modal-target="use-lead-research" type="button">Learn more →</button></article>
-</div>
-</div>
-</div>
-</section>
-<section class="section muted-section" id="report">
+<section class="section sec-report muted-section" id="report">
 <div class="section-divider"></div>
 <div class="wrap">
 <div class="section-head reveal"><p class="tag">Web Intelligence Report</p><h2>Data is not enough. The output must show priorities.</h2><p>Management summary, desktop and mobile Lighthouse metrics, Core Web Vitals, links and CTA, accessibility, offer communication, archetype playbook, roadmap and evidence appendix in one readable PDF.</p></div>
@@ -186,21 +154,40 @@ hero_preload: true
 </div>{% if site.demo_report %}<div class="report-actions reveal"><a class="btn btn-primary" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">View report sample</a><p>The sample shows the output structure. A real report contains specific measurements, interpretation, priorities and evidence data for the submitted website.</p></div>{% endif %}
 </div>
 </section>
-<section class="section" id="guides">
+<section class="section sec-engine system-section" id="engine">
 <div class="section-divider"></div>
 <div class="wrap">
-<div class="section-head reveal">
-<p class="tag">Website performance guides</p>
-<h2>Start with the situation, not the name of a tool.</h2>
-<p>Practical guides for the situations that make companies look at their website: conversion, redesign, SEO and how audits compare.</p>
-</div>
-<div class="use-grid use-grid-expanded">
-{%- for href, title, text in t.guide.cards %}
-<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+<div class="section-head reveal"><p class="tag">The SIGEL analytical core</p><h2>{{ t.home_areas.h2[0] }}<br/>{{ t.home_areas.h2[1] }} {{ t.home_areas.h2[2] }}</h2><p>The output is not pure AI text or a generic checklist. SIGEL uses its own analytical system, scoring, algorithmic rules, UX heuristics, a business interpretation layer and an automatic quality check.</p></div>
+<div class="system-layout reveal">
+<div aria-label="{{ t.home_areas.aria }}" class="system-layers" id="diagList">
+{%- for title, layer, text in t.home_areas['items'] %}
+<article class="diag-row {{ layer }}-layer"><div class="diag-n">{{ '%02d' % loop.index }}</div><h3>{{ title }}</h3><p>{{ text }}</p></article>
 {%- endfor %}
 </div>
 </div>
-</section><section class="section muted-section" id="faq">
+</section>
+{% include "partials/home_compare.html" %}
+{% include "partials/about_card.html" %}
+<section class="section sec-offer" id="agencies">
+<div class="section-divider"></div>
+<div class="wrap agency-grid">
+<div class="agency-copy reveal">
+<p class="tag">For companies, marketing teams and agencies</p><h2>One diagnostic for people who make website decisions.</h2><p>Business owners, marketing teams and external agencies get the same foundation: measured facts, business context and clear priorities without assembling five separate audits. Available, depending on the situation, as a single report, agency input, company research or a segment benchmark.</p>
+<div class="inline-actions"><button class="btn btn-primary" data-order-open="" type="button">Get the Web Intelligence report</button></div>
+</div>
+<div class="offer-list reveal">
+<div class="offer-group offer-core">
+<article class="offer-row offer-main"><span class="offer-top"><span class="status-pill ready">Available</span><span class="offer-price">{{ t.pricing.price }}</span></span><h3>Web Intelligence Report</h3><p>Useful when you need to understand one specific website before advertising, redesign or a business decision.</p><button class="card-more" data-modal-target="use-web-audit" type="button">Learn more →</button></article>
+<article class="offer-row"><span class="status-pill ready">Available</span><h3>Agency input</h3><p>The same Web Intelligence report for your clients’ websites. Terms for ongoing work are agreed individually.</p><button class="card-more" data-modal-target="use-agency" type="button">Learn more →</button></article>
+</div>
+<div class="offer-group offer-data">
+<article class="offer-row"><span class="status-pill planned">In preparation</span><h3>Segment benchmark</h3><p>Useful when you want to compare multiple websites in one industry, location or custom market selection.</p><button class="card-more" data-modal-target="use-benchmark" type="button">Learn more →</button></article>
+<article class="offer-row"><span class="status-pill pilot">Pilot</span><h3>Lead Research</h3><p>Useful when you need relevant company websites and public contacts in a specific segment or location.</p><button class="card-more" data-modal-target="use-lead-research" type="button">Learn more →</button></article>
+</div>
+</div>
+</div>
+</section>
+<section class="section sec-faq muted-section" id="faq">
 <div class="section-divider"></div>
 <div class="wrap faq-layout">
 <div class="faq-side">
@@ -253,8 +240,7 @@ hero_preload: true
 </div>
 </div>
 </section>
-{% include "partials/about_card.html" %}
-<section class="section" id="order">
+<section class="section sec-order" id="order">
 <div class="section-divider"></div>
 <div class="wrap"><div class="order-box order-split reveal">
 <div class="order-main">
@@ -268,6 +254,21 @@ hero_preload: true
 <li>{{ item }}</li>
 {%- endfor %}
 </ul>
+</div>
+</div>
+</section>
+<section class="section sec-guides" id="guides">
+<div class="section-divider"></div>
+<div class="wrap">
+<div class="section-head reveal">
+<p class="tag">Website performance guides</p>
+<h2>Start with the situation, not the name of a tool.</h2>
+<p>Practical guides for the situations that make companies look at their website: conversion, redesign, SEO and how audits compare.</p>
+</div>
+<div class="use-grid use-grid-expanded">
+{%- for href, title, text in t.guide.cards %}
+<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+{%- endfor %}
 </div>
 </div>
 </section>
