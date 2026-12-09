@@ -1041,7 +1041,7 @@ home_problems:
     - Ladezeit der Landingpages mobil
     - Passung von Anzeige und Seite
     - Tracking, Cookies und Einwilligung
-    finding: 4,8 s mobile Ladezeit auf der Seite, auf die die meisten Kampagnen zielen.
+    finding: 4,8 s mobile Ladezeit auf der Seite, auf die die meisten Kampagnen zielen.
   - id: problem-redesign
     tone: warm
     tag: Redesign
@@ -1138,13 +1138,13 @@ home_hero:
   prio_pill: Top-Priorität
   findings:
   - - m
-    - Mobiler LCP 4,8 s
+    - Mobiler LCP 4,8 s
     - die Startseite lädt auf dem Handy langsam
   - - m
     - DMARC p=none
     - die Domain lässt sich für gefälschte E-Mails missbrauchen
   - - i
-    - Angebotsklarheit 41 %
+    - Angebotsklarheit 41 %
     - der erste Bildschirm sagt nicht, was die Firma macht
   - - i
     - 'Archetyp: der Weise'

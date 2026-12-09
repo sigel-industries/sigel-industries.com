@@ -345,6 +345,7 @@
   const heroConsole = $('[data-hero-console]');
   if (heroConsole && !prefersReduced) {
     const lines = $$('.hc-line', heroConsole);
+    const tags = $$('.ht-tag');
     const prio = $('.hc-prio', heroConsole);
     heroConsole.classList.add('is-live');
     let timers = [];
@@ -353,18 +354,19 @@
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
     const cycle = () => {
       lines.forEach((l) => l.classList.remove('on', 'typing'));
+      tags.forEach((g) => g.classList.remove('on'));
       prio?.classList.remove('on');
       lines.forEach((line, i) => {
-        at(500 + i * 950, () => line.classList.add('on', 'typing'));
+        at(500 + i * 950, () => { line.classList.add('on', 'typing'); tags[i]?.classList.add('on'); });
         at(500 + i * 950 + 700, () => line.classList.remove('typing'));
       });
       const done = 500 + lines.length * 950;
       at(done, () => prio?.classList.add('on'));
-      at(done + 7000, () => { lines.forEach((l) => l.classList.remove('on')); prio?.classList.remove('on'); });
+      at(done + 7000, () => { lines.forEach((l) => l.classList.remove('on')); tags.forEach((g) => g.classList.remove('on')); prio?.classList.remove('on'); });
       at(done + 7600, cycle);
     };
     const start = () => { if (!running) { running = true; cycle(); } };
-    const stop = () => { running = false; clear(); lines.forEach((l) => l.classList.add('on')); prio?.classList.add('on'); };
+    const stop = () => { running = false; clear(); lines.forEach((l) => l.classList.add('on')); tags.forEach((g) => g.classList.add('on')); prio?.classList.add('on'); };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => entries.forEach((en) => (en.isIntersecting ? start() : stop())), { threshold: .25 }).observe(heroConsole);
     } else start();

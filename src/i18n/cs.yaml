@@ -1061,7 +1061,7 @@ home_problems:
     - Rychlost vstupních stránek na mobilu
     - Shoda reklamy a stránky
     - Měření, cookies a souhlas
-    finding: Mobilní načtení 4,8 s na stránce, kam míří většina kampaní.
+    finding: Mobilní načtení 4,8 s na stránce, kam míří většina kampaní.
   - id: problem-redesign
     tone: warm
     tag: Redesign
@@ -1158,13 +1158,13 @@ home_hero:
   prio_pill: Top priorita
   findings:
   - - m
-    - Mobilní LCP 4,8 s
+    - Mobilní LCP 4,8 s
     - hlavní stránka se na mobilu načítá pomalu
   - - m
     - DMARC p=none
     - doménu lze zneužít k podvodným e-mailům
   - - i
-    - Jasnost nabídky 41 %
+    - Jasnost nabídky 41 %
     - první obrazovka nepojmenuje, co firma dělá
   - - i
     - 'Archetyp: Mudrc'

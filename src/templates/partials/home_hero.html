@@ -7,7 +7,11 @@
 <source media="(max-width: 760px)" srcset="/assets/hero/sigel-monolith-mobile.webp" type="image/webp"/>
 <img alt="" aria-hidden="true" class="monolith-img" decoding="async" fetchpriority="high" height="1100" loading="eager" src="/assets/hero/sigel-monolith-desktop.webp" width="1600"/>
 </picture>
-<div class="hero-target"><i></i><i></i><i></i><i></i><span class="hero-scan"></span></div>
+<div class="hero-target"><i></i><i></i><i></i><i></i><span class="hero-scan"></span>
+{%- for kind, value, note in H.findings %}
+<div class="ht-tag ht-{{ kind }} ht-{{ loop.index }}"><span class="hc-kind">{{ H.kinds[kind] }}</span><b>{{ value }}</b><span class="ht-note">{{ note }}</span></div>
+{%- endfor %}
+</div>
 </div>
 <canvas aria-hidden="true" class="hero-canvas" id="heroCanvas"></canvas>
 <div class="wrap hero-layout">

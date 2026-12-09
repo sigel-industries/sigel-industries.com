@@ -1039,7 +1039,7 @@ home_problems:
     - Landing page speed on mobile
     - Ad-to-page match
     - Tracking, cookies and consent
-    finding: 4.8 s mobile load on the page most campaigns point to.
+    finding: 4.8 s mobile load on the page most campaigns point to.
   - id: problem-redesign
     tone: warm
     tag: Redesign
@@ -1136,13 +1136,13 @@ home_hero:
   prio_pill: Top priority
   findings:
   - - m
-    - Mobile LCP 4.8 s
+    - Mobile LCP 4.8 s
     - the main page loads slowly on phones
   - - m
     - DMARC p=none
     - the domain can be used for fake e-mails
   - - i
-    - Offer clarity 41 %
+    - Offer clarity 41 %
     - the first screen does not say what the company does
   - - i
     - 'Archetype: Sage'

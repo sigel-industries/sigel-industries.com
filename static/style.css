@@ -1510,7 +1510,7 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 
 /* ===== hero v3: scanned tower, live findings console, URL start ===== */
 .hero-v3 .hero-visual { display: none; }
-.hero-target { position: absolute; left: 64%; top: 14%; width: 20%; height: 34%; pointer-events: none; }
+.hero-target { position: absolute; left: 64%; top: 15%; width: 20%; height: 62%; pointer-events: none; }
 .hero-target i { position: absolute; width: 26px; height: 26px; border: 0 solid rgba(77,223,200,.75); filter: drop-shadow(0 0 6px rgba(77,223,200,.55)); }
 .hero-target i:nth-child(1) { left: 0; top: 0; border-left-width: 2px; border-top-width: 2px; }
 .hero-target i:nth-child(2) { right: 0; top: 0; border-right-width: 2px; border-top-width: 2px; }
@@ -1558,8 +1558,10 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .hero-target { left: 60%; width: 26%; }
 }
 @media (min-width: 761px) {
-  .hero-v3 .hero-layout { align-items: end; }
+  .hero-v3 { align-items: stretch; }
+  .hero-v3 .hero-layout { align-items: center; }
   .hero-v3 .hero-copy { align-self: center; }
+  .hero-v3 .hero-console { align-self: end; }
 }
 @media (max-width: 760px) {
   .hero-target { left: 30%; width: 40%; top: 6%; height: 60%; }
@@ -1576,15 +1578,32 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 @media (min-width: 761px) {
   .hero-v3 { min-height: min(900px, calc(100svh - var(--header-h))); }
   .hero-v3 .hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hero-v3 .hero-console { margin-top: clamp(150px, 30vh, 300px); }
-  .hero-v3 .hc-lines { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .hero-v3 .hero-console { width: min(100%, 360px); justify-self: end; margin-top: 0; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .hero-v3 .hc-head, .hero-v3 .hc-lines { display: none; }
+  .hero-v3 .hc-prio { margin: 0; background: linear-gradient(135deg, rgba(40,30,12,.92), rgba(20,14,10,.92)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 24px 60px rgba(0,0,0,.55); }
   .hero-v3 .hc-line { grid-template-columns: 1fr; row-gap: 2px; }
   .hero-v3 .hc-kind { grid-row: auto; margin: 0; }
-  .hero-v3 .hc-prio { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
-  .hero-v3 .hc-prio .priority-pill { grid-row: span 2; }
-  .hero-v3 .hc-prio-text { margin: 0 0 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-scan, .hc-dot { animation: none; }
   .hero-scan { opacity: 0; }
 }
+
+/* desktop: findings pinned to the tower, revealed as the scan passes */
+.ht-tag { position: absolute; width: 190px; padding: 9px 12px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(8,10,16,.82); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 14px 40px rgba(0,0,0,.45); opacity: 0; transform: translateY(6px) scale(.97); transition: opacity .5s ease, transform .5s ease; }
+.ht-tag.on { opacity: 1; transform: none; }
+.ht-tag::before { content: ""; position: absolute; top: 18px; width: 22px; height: 1px; background: currentColor; opacity: .7; }
+.ht-tag::after { content: ""; position: absolute; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+.ht-m { color: var(--cold); border-color: rgba(77,223,200,.35); }
+.ht-i { color: var(--warm-2); border-color: rgba(255,190,61,.35); }
+.ht-1, .ht-3 { right: calc(100% + 26px); }
+.ht-2, .ht-4 { left: calc(100% + 26px); }
+.ht-1::before, .ht-3::before { left: 100%; } .ht-1::after, .ht-3::after { left: calc(100% + 22px); }
+.ht-2::before, .ht-4::before { right: 100%; } .ht-2::after, .ht-4::after { right: calc(100% + 22px); }
+.ht-1 { top: 12%; } .ht-2 { top: 26%; } .ht-3 { top: 42%; } .ht-4 { top: 56%; }
+.ht-tag .hc-kind { display: block; margin: 0 0 2px; }
+.ht-tag b { display: block; color: var(--ink); font: 500 14px/1.3 "JetBrains Mono", monospace; }
+.ht-note { display: block; margin-top: 3px; color: var(--ink-3); font-size: 12.5px; line-height: 1.35; }
+@media (max-width: 1180px) { .ht-tag { width: 172px; } .ht-1, .ht-3 { right: calc(100% + 18px); } .ht-2, .ht-4 { left: calc(100% + 18px); } }
+@media (max-width: 760px) { .ht-tag { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ht-tag { opacity: 1; transform: none; } }
