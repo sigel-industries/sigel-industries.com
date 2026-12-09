@@ -897,9 +897,11 @@
   }
 
   const savedConsent = storage.get(consentKey);
+  // One overlay at a time: the language offer waits until the cookie choice is made.
+  const cookiePending = !savedConsent && !!cookieBar;
   if (savedConsent === 'accepted') {
     grantConsent();
-  } else if (!savedConsent && cookieBar) {
+  } else if (cookiePending) {
     cookieBar.hidden = false;
   }
 
@@ -909,14 +911,15 @@
       storage.set(consentKey, choice === 'accept' ? 'accepted' : 'denied');
       if (cookieBar) cookieBar.hidden = true;
       if (choice === 'accept') grantConsent();
+      offerLanguage();
     });
   });
 
   // Language offer: if the browser prefers another site language that this page exists in,
   // show a small dismissible bar. No automatic redirect (bad for SEO and for people who chose a language).
   const offerKey = 'sigel_lang_offer_dismissed';
-  (function offerLanguage() {
-    if (!site.langOffer || storage.get(offerKey)) return;
+  function offerLanguage() {
+    if (!site.langOffer || storage.get(offerKey) || $('.lang-offer')) return;
     const preferred = (navigator.languages || [navigator.language || ''])
       .map((code) => String(code).toLowerCase().split('-')[0])
       .find((code) => site.langOffer[code]);
@@ -941,5 +944,6 @@
     close.addEventListener('click', dismiss);
     body.appendChild(bar);
     track('lang_offer_shown', { to: preferred });
-  })();
+  }
+  if (!cookiePending) offerLanguage();
 })();

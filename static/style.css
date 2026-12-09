@@ -1744,3 +1744,12 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .sec-problems .problem-card { box-shadow: 8px 8px 0 rgba(0,0,0,.38); }
 }
 @media (forced-colors: active) { .v2 main > .section.sec-problems::before, .v2 main > .section.sec-problems::after, .v2 main > .section.sec-offer::before, .v2 main > .section.sec-compare::before { display: none; } }
+
+/* Mobile consent bar: sits under the header (over the decorative tower), never over the H1 or hero CTA */
+@media (max-width: 760px) {
+  .cookie-bar { top: calc(var(--header-h, 64px) + 8px); bottom: auto; grid-template-columns: 1fr; gap: 10px; padding: 12px 14px; border-radius: 16px; }
+  .cookie-bar strong { display: none; }
+  .cookie-bar p { font-size: 12.5px; }
+  .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cookie-actions .btn { width: 100%; min-height: 44px; }
+}
