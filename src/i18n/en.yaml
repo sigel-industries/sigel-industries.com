@@ -16,7 +16,8 @@ chrome:
   nav_order: Order
   footer:
     tagline: Comprehensive website audit and business intelligence for technical health, UX, communication, trust and business priorities.
-    company: Sigel, s.r.o. · Company ID 17428432 · Prague
+    company: Sigel, s.r.o. · Company ID 17428432 · Roháčova 1637/88, 130 00 Prague 3, Czech Republic
+    register: Registered in the Commercial Register kept by the Municipal Court in Prague, section C, file 371173.
     service: Service
     guides: Guides
     documents: Documents
@@ -40,6 +41,7 @@ chrome:
   - /docs/demo-report-en.pdf
   - Demo report
   cookie:
+    settings: Cookie settings
     text: We use analytics to improve the website. No advertising cookies.
     deny: Decline
     accept: Accept

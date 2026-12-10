@@ -99,6 +99,7 @@
 <strong>SIGEL INDUSTRIES</strong>
 <p>{{ c.footer.tagline }}</p>
 <p>{{ c.footer.company }}</p>
+<p class="footer-register">{{ c.footer.register }}</p>
 <p class="footer-founder">{{ t.about.name }} · <a href="{{ t.about.linkedin }}" rel="noopener" target="_blank">LinkedIn</a></p>
 <a href="mailto:{{ site.email }}">{{ site.email }}</a>
 </div>
@@ -109,7 +110,7 @@
 <div class="footer-col"><span>{{ c.footer.guides }}</span>
 {%- for href, label in c.guides %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
 </div>
-<div class="footer-col"><span>{{ c.footer.documents }}</span><a href="{{ c.terms[0] }}">{{ c.terms[1] }}</a><a href="{{ c.privacy[0] }}">{{ c.privacy[1] }}</a>{% if site.demo_report %}<a data-track="demo" href="{{ c.demo[0] }}" rel="noopener" target="_blank">{{ c.demo[1] }}</a>{% endif %}
+<div class="footer-col"><span>{{ c.footer.documents }}</span><a href="{{ c.terms[0] }}">{{ c.terms[1] }}</a><a href="{{ c.privacy[0] }}">{{ c.privacy[1] }}</a><button class="footer-link-btn" data-cookie-settings="" type="button">{{ c.cookie.settings }}</button>{% if site.demo_report %}<a data-track="demo" href="{{ c.demo[0] }}" rel="noopener" target="_blank">{{ c.demo[1] }}</a>{% endif %}
 {%- for l in site.langs if l != lang %}<a hreflang="{{ l }}" href="{{ i18n[l].chrome.home }}">{{ site.lang_names[l] }}</a>{% endfor %}
 </div>
 </div>

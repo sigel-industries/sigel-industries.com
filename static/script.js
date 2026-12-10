@@ -905,13 +905,35 @@
     cookieBar.hidden = false;
   }
 
+  // Withdrawing consent must be as easy as giving it (GDPR art. 7(3)): drop analytics cookies and reload without GA.
+  function revokeConsent() {
+    const host = location.hostname.replace(/^www\./, '');
+    doc.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^(_ga|_gid|_gat)/.test(n)).forEach((name) => {
+      [host, `.${host}`, ''].forEach((domain) => {
+        doc.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+      });
+    });
+    location.reload();
+  }
+
   $$('[data-cookie-choice]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const choice = btn.getAttribute('data-cookie-choice');
+      const wasAccepted = storage.get(consentKey) === 'accepted';
       storage.set(consentKey, choice === 'accept' ? 'accepted' : 'denied');
       if (cookieBar) cookieBar.hidden = true;
       if (choice === 'accept') grantConsent();
+      else if (wasAccepted || window.__sigelGaLoaded || window.__sigelAdsLoaded) { revokeConsent(); return; }
       offerLanguage();
+    });
+  });
+
+  $$('[data-cookie-settings]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!cookieBar) return;
+      $('.lang-offer')?.remove();
+      cookieBar.hidden = false;
+      $('[data-cookie-choice="deny"]', cookieBar)?.focus();
     });
   });
 

@@ -16,7 +16,8 @@ chrome:
   nav_order: Objednávka
   footer:
     tagline: Komplexný audit webu a business intelligence pre techniku, UX, komunikáciu, dôveru a obchodné priority.
-    company: Sigel, s.r.o. · IČO 17428432 · Praha
+    company: Sigel, s.r.o. · IČO 17428432 · Roháčova 1637/88, 130 00 Praha 3
+    register: Zapísaná v obchodnom registri vedenom Mestským súdom v Prahe, oddiel C, vložka 371173.
     service: Služba
     guides: Sprievodcovia
     documents: Dokumenty
@@ -40,6 +41,7 @@ chrome:
   - /docs/demo-report-sk.pdf
   - Demo report
   cookie:
+    settings: Nastavenie cookies
     text: Používame analytiku na zlepšovanie webu. Bez reklamných cookies.
     deny: Odmietnuť
     accept: Prijať
