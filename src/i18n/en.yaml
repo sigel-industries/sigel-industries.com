@@ -59,6 +59,8 @@ chrome:
     - SEO audit vs website audit
   - - /en/website-audit-agency-tools-or-sigel/
     - Agency, tools, or SIGEL
+  - - /en/geo-ai-search/
+    - GEO and AI search
   nav_products:
   - - /en/pricing/
     - Pricing
@@ -265,6 +267,9 @@ guide:
   - - /en/website-audit-agency-tools-or-sigel/
     - Agency, tools, or SIGEL?
     - 'Eleven areas side by side: what each audit covers, what it costs and when it fits.'
+  - - /en/geo-ai-search/
+    - GEO and AI search
+    - 'What decides citation in AI answers, which AI crawlers read your site and how to check it in 15 minutes.'
 home_compare:
   tag: Comparison
   h2:

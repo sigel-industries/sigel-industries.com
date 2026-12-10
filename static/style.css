@@ -1753,3 +1753,16 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .cookie-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .cookie-actions .btn { width: 100%; min-height: 44px; }
 }
+
+/* Guide tables (crawler overview, myths vs reality): scroll inside their own box on narrow screens */
+.guide-article .table-scroll { margin: 22px 0 26px; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 14px; }
+.guide-article table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+.guide-article th, .guide-article td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.guide-article th { color: var(--ink); font-weight: 600; background: rgba(255,255,255,.035); white-space: nowrap; }
+.guide-article td { color: var(--ink-2); }
+.guide-article tr:last-child td { border-bottom: 0; }
+.guide-article td:first-child { color: var(--ink); font-weight: 500; }
+.guide-article td code { white-space: nowrap; }
+.guide-article .faq-list { margin-top: 18px; }
+.guide-article .faq-list summary { cursor: pointer; }
+.guide-article ol pre { margin-top: 10px; }

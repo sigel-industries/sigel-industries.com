@@ -59,6 +59,8 @@ chrome:
     - SEO-Audit vs. Website-Audit
   - - /de/website-audit-agentur-tools-oder-sigel/
     - Agentur, Tools oder SIGEL
+  - - /de/geo-ki-suche/
+    - GEO und KI-Suche
   nav_products:
   - - /de/preise/
     - Preise
@@ -267,6 +269,9 @@ guide:
   - - /de/website-audit-agentur-tools-oder-sigel/
     - Agentur, Tools oder SIGEL?
     - 'Elf Bereiche nebeneinander: was welches Audit abdeckt, was es kostet und wann es passt.'
+  - - /de/geo-ki-suche/
+    - GEO und KI-Suche
+    - 'Was über Zitate in KI-Antworten entscheidet, welche KI-Crawler Ihre Website lesen und wie Sie es in 15 Minuten prüfen.'
 home_compare:
   tag: Vergleich
   h2:

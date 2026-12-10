@@ -1,0 +1,193 @@
+---
+url: /en/geo-ai-search/
+lang: en
+title: 'GEO Without the Myths: Getting Into AI Answers | SIGEL'
+description: 'GEO and AI search without the marketing myths: what Google says, which AI crawlers read your site, what decides citation and how to check it in 15 minutes.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /geo-ai-vyhledavani/
+  sk: /sk/geo-ai-vyhledavani/
+  en: /en/geo-ai-search/
+  de: /de/geo-ki-suche/
+og_type: article
+og_title: 'GEO Without the Myths: Getting Into AI Answers | SIGEL'
+og_description: 'GEO and AI search without the marketing myths: what Google says, which AI crawlers read your site, what decides citation and how to check it in 15 minutes.'
+og_image_alt: 'SIGEL Web Intelligence — GEO without the myths: what AI actually reads on your website'
+twitter_title: 'GEO Without the Myths: Getting Into AI Answers | SIGEL'
+twitter_description: 'GEO and AI search without the marketing myths: what Google says, which AI crawlers read your site, what decides citation and how to check it in 15 minutes.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Company ID",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Prague",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/en/geo-ai-search/#webpage",
+      "url": "https://sigel-industries.com/en/geo-ai-search/",
+      "name": "GEO Without the Myths: Getting Into AI Answers | SIGEL",
+      "description": "GEO and AI search without the marketing myths: what Google says, which AI crawlers read your site, what decides citation and how to check it in 15 minutes.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://sigel-industries.com/en/geo-ai-search/#article",
+      "headline": "GEO without the myths: what AI actually reads on your website",
+      "description": "GEO and AI search without the marketing myths: what Google says, which AI crawlers read your site, what decides citation and how to check it in 15 minutes.",
+      "inLanguage": "en",
+      "mainEntityOfPage": {
+        "@id": "https://sigel-industries.com/en/geo-ai-search/#webpage"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Daniel Hajduk",
+        "url": "https://www.linkedin.com/in/daniel-hajduk-/"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/en/geo-ai-search/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GEO without the myths: what AI actually reads on your website",
+          "item": "https://sigel-industries.com/en/geo-ai-search/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}AI search (GEO){% endblock %}
+{% block guide_title %}GEO without the myths: what AI actually reads on your website{% endblock %}
+{% block guide_lead %}Google’s AI answers, ChatGPT and Perplexity draw on the ordinary web. Special markup and “AI files” do not decide anything. What decides is whether AI can reach your content, understand it and find something worth citing. What holds, what is myth and how to check it yourself.{% endblock %}
+{% block guide_body %}
+<p>GEO (Generative Engine Optimization) is the new name for getting a website cited in AI answers: AI Overviews and AI Mode in Google Search, ChatGPT, Perplexity, Claude or Copilot. A market of tools, “AI optimisation” and new file types grew around the acronym fast. Before you spend money on any of it, it is worth knowing what the operators of AI search actually say and what can genuinely be verified.</p>
+<h2>What Google says plainly</h2>
+<p>In December 2026 Google updated its documentation on generative AI features in Search. The summary is dry and practical:</p>
+<ul>
+<li>AI Overviews and AI Mode are built on the same core ranking and quality systems as regular Search. For Google, GEO is still SEO.</li>
+<li>Structured data is not required for generative AI search and there is no special schema.org markup for AI. It remains useful for rich results.</li>
+<li>You do not need <code>llms.txt</code>, “AI text files” or Markdown versions of your pages. Google Search ignores them.</li>
+<li>There is no need to chop content into small pieces or write “for AI”. There is no ideal page length.</li>
+<li>To appear in AI features, a page must be indexed and eligible to be shown in Search with a snippet.</li>
+</ul>
+<p>That applies to Google. ChatGPT, Perplexity and Claude do not publish rules in that much detail, but their crawlers also read the public, crawlable web. Anyone selling you GEO as a separate discipline with its own markup is mostly selling an acronym.</p>
+<h2>Which AI crawlers read your site</h2>
+<p>Most operators now run separate bots for search, for model training and for pages a user requests directly in a conversation. Visibility in answers depends on the first column. Blocking training while keeping search open is a legitimate choice.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Operator</th><th>Search and answers</th><th>Model training</th><th>User-initiated</th></tr></thead>
+<tbody>
+<tr><td>Google</td><td><code>Googlebot</code>: AI Overviews and AI Mode use the regular index</td><td><code>Google-Extended</code>: not a crawler but a token for Gemini and Vertex AI; no effect on Search</td><td>–</td></tr>
+<tr><td>OpenAI</td><td><code>OAI-SearchBot</code></td><td><code>GPTBot</code></td><td><code>ChatGPT-User</code>: per OpenAI, robots.txt may not apply</td></tr>
+<tr><td>Anthropic</td><td><code>Claude-SearchBot</code></td><td><code>ClaudeBot</code></td><td><code>Claude-User</code></td></tr>
+<tr><td>Perplexity</td><td><code>PerplexityBot</code></td><td>– (does not train its own foundation models)</td><td><code>Perplexity-User</code>: generally ignores robots.txt</td></tr>
+</tbody></table></div>
+<p>The most common mistake we see: a copied “block all AI bots” list from some tutorial. The company wanted to stop training and accidentally removed itself from ChatGPT or Claude search as well.</p>
+<h2>Three gates a website has to pass</h2>
+<p>Our reading, not an official methodology: for AI to cite you, a website has to pass three gates. Each can be checked from the outside, without admin access.</p>
+<h3>1. Can AI reach the content?</h3>
+<p>The page must be indexable and reachable for the bots in the first column. More common than a robots.txt rule is silent blocking: bot protection at the host or CDN rejects anything that does not look like a browser, and nobody in the company knows. The second trap is JavaScript. If the page text is rendered only by a script, a bot that does not run scripts sees an empty page. The third is snippet limits: <code>nosnippet</code> or <code>max-snippet</code> in meta robots also limit what Google can use in AI answers.</p>
+<h3>2. Does it understand who you are and what you offer?</h3>
+<p>AI needs an unambiguous company and an unambiguous offer. Company name, registration number, address and contact should be clearly visible and identical everywhere, including your Google Business Profile. The main heading and page title should name what you sell, not just carry a slogan. Organisation structured data helps as a machine-readable business card, but only when it matches what is visible on the page.</p>
+<h3>3. Is there anything to cite?</h3>
+<p>An AI answer is assembled from claims. “Property viewing within 48 hours, 3 % commission, Prague and Central Bohemia” can be cited. “We are market leaders with an individual approach” cannot. Concrete prices, lead times, scope, location and answers to questions customers actually ask are the material an answer is built from. Empty phrases are not. Google adds freshness: outdated prices and invalid details do more harm than missing ones.</p>
+<h2>Myths and reality</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Myth</th><th>Reality</th></tr></thead>
+<tbody>
+<tr><td>“We need llms.txt.”</td><td>Google Search ignores it. For other AI tools it is at most a cheap experiment, not a foundation.</td></tr>
+<tr><td>“AI needs special schema.”</td><td>There is no AI schema. Structured data is useful for rich results and as an unambiguous company card.</td></tr>
+<tr><td>“We have to chop content into short blocks for AI.”</td><td>According to Google this is unnecessary and there is no ideal length. Write for people who are asking something.</td></tr>
+<tr><td>“If we block GPTBot, we disappear from ChatGPT.”</td><td>GPTBot is for training. Appearing in ChatGPT search depends on OAI-SearchBot.</td></tr>
+<tr><td>“Google-Extended removes us from AI Overviews.”</td><td>It does not; it has no effect on Search. Opting out of Google’s AI features is a Search Console setting.</td></tr>
+<tr><td>“A GEO tool measures our AI visibility precisely.”</td><td>For Google, the data is in Search Console. For the others it is a sample of prompts, and answers vary by query, model and user.</td></tr>
+</tbody></table></div>
+<h2>A 15-minute check</h2>
+<ol>
+<li><strong>robots.txt:</strong> open <code>yourcompany.com/robots.txt</code> and look for <code>Disallow: /</code> under the bots in the first column or under <code>User-agent: *</code>.</li>
+<li><strong>Silent blocking:</strong> try loading the page as a search bot. Status 200 means it passes, 403 or 503 means it is blocked. The result is indicative, because some protections also verify the IP address. Server logs give the definitive answer.
+<pre><code>curl -s -o /dev/null -w "%{http_code}\n" \
+  -A "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.3; +https://openai.com/searchbot" \
+  https://yourcompany.com/</code></pre></li>
+<li><strong>Text without JavaScript:</strong> view the page source (Ctrl+U) and search for a sentence from your offer. If it is not there, the text is created by a script.</li>
+<li><strong>Indexing and snippets:</strong> use URL Inspection in Search Console to confirm the page is indexed and has no <code>noindex</code> or <code>nosnippet</code>.</li>
+<li><strong>Company:</strong> find your name, registration number, address and contact on the site and compare them with your Google Business Profile.</li>
+<li><strong>Citability:</strong> on the main offer page, find the price or scope, lead time and location. What is not there, AI cannot take.</li>
+<li><strong>Result:</strong> in Search Console, open Performance and the generative AI report to see where you already appear in AI Overviews and AI Mode.</li>
+</ol>
+<h2>How to measure whether AI cites you</h2>
+<p>For Google there is official data: since the end of August 2026, the generative AI performance report in Search Console is available to all websites and shows impressions in AI Overviews and AI Mode. The same tool also has a setting to exclude your content from Google’s AI features. It is worth knowing it exists and deciding deliberately.</p>
+<p>ChatGPT, Perplexity and Claude provide no such data. Only one thing works in practice: write down 5 to 10 questions your customers really ask, ask them once a month with identical wording and record whether and how the answers mention you. It is a sample, not a market measurement, but it shows the trend. Tools selling “AI visibility” do essentially the same at a larger volume.</p>
+<h2>What SIGEL checks</h2>
+<p>The SIGEL Web Intelligence report has an AI search (GEO) section with an indicative checklist: one clear H1, a meta description, organisation details in structured data, FAQ data and complete Open Graph. Other signals from the three gates are measured in other parts of the report: availability of <code>robots.txt</code> and the sitemap, whether the text is readable from static HTML without JavaScript, structured data types, operator details, offer concreteness and generic phrases. The report explicitly does not say whether AI cites you. It measures whether the website stands in the way, and places the findings in a priority roadmap together with technical health, UX and communication.</p>
+<h2>Frequently asked questions</h2>
+<div class="faq-list">
+<details><summary>Is GEO different from SEO? <span>+</span></summary><p>For Google, no: AI Overviews and AI Mode run on the same systems as regular Search. The only additions are that other AI assistants rely on their own crawlers and that content needs concrete, citable claims.</p></details>
+<details><summary>Should we create llms.txt? <span>+</span></summary><p>Not for Google; Google Search ignores it. If you want it for other tools, it is a cheap experiment. Crawler access, text in HTML and concrete content come first.</p></details>
+<details><summary>Should we block AI crawlers? <span>+</span></summary><p>Distinguish by purpose. Training bots (GPTBot, ClaudeBot) can be blocked without affecting search. Block search bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot) only if you really do not want to appear in their answers.</p></details>
+<details><summary>How do we find out whether AI cites us? <span>+</span></summary><p>For Google, in the generative AI report in Search Console. For other AI assistants, by regularly asking the same questions your customers ask and recording the answers.</p></details>
+</div>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">199 €</div><p class="order-sub">A quality-checked PDF report for a specific URL. Technical health, SEO, UX, accessibility, communication, trust, AI search (GEO) and a prioritised roadmap. Normally delivered within 24 hours on business days after payment is confirmed.</p><div class="order-tags"><span>Comprehensive website audit</span><span>24h delivery</span><span>Quality check</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/en/#order">Continue to order</a></div></div></section>
+{% endblock %}

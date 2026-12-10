@@ -1,0 +1,193 @@
+---
+url: /de/geo-ki-suche/
+lang: de
+title: 'GEO ohne Mythen: So kommen Sie in KI-Antworten | SIGEL'
+description: 'GEO und KI-Suche ohne Marketing-Mythen: was Google sagt, welche KI-Crawler Ihre Website lesen, was über Zitate entscheidet und wie Sie es in 15 Minuten prüfen.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /geo-ai-vyhledavani/
+  sk: /sk/geo-ai-vyhledavani/
+  en: /en/geo-ai-search/
+  de: /de/geo-ki-suche/
+og_type: article
+og_title: 'GEO ohne Mythen: So kommen Sie in KI-Antworten | SIGEL'
+og_description: 'GEO und KI-Suche ohne Marketing-Mythen: was Google sagt, welche KI-Crawler Ihre Website lesen, was über Zitate entscheidet und wie Sie es in 15 Minuten prüfen.'
+og_image_alt: 'SIGEL Web Intelligence — GEO ohne Mythen: Was KI auf Ihrer Website wirklich liest'
+twitter_title: 'GEO ohne Mythen: So kommen Sie in KI-Antworten | SIGEL'
+twitter_description: 'GEO und KI-Suche ohne Marketing-Mythen: was Google sagt, welche KI-Crawler Ihre Website lesen, was über Zitate entscheidet und wie Sie es in 15 Minuten prüfen.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Company ID",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Prag",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/de/geo-ki-suche/#webpage",
+      "url": "https://sigel-industries.com/de/geo-ki-suche/",
+      "name": "GEO ohne Mythen: So kommen Sie in KI-Antworten | SIGEL",
+      "description": "GEO und KI-Suche ohne Marketing-Mythen: was Google sagt, welche KI-Crawler Ihre Website lesen, was über Zitate entscheidet und wie Sie es in 15 Minuten prüfen.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "de"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://sigel-industries.com/de/geo-ki-suche/#article",
+      "headline": "GEO ohne Mythen: Was KI auf Ihrer Website wirklich liest",
+      "description": "GEO und KI-Suche ohne Marketing-Mythen: was Google sagt, welche KI-Crawler Ihre Website lesen, was über Zitate entscheidet und wie Sie es in 15 Minuten prüfen.",
+      "inLanguage": "de",
+      "mainEntityOfPage": {
+        "@id": "https://sigel-industries.com/de/geo-ki-suche/#webpage"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Daniel Hajduk",
+        "url": "https://www.linkedin.com/in/daniel-hajduk-/"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/de/geo-ki-suche/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GEO ohne Mythen: Was KI auf Ihrer Website wirklich liest",
+          "item": "https://sigel-industries.com/de/geo-ki-suche/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}KI-Suche (GEO){% endblock %}
+{% block guide_title %}GEO ohne Mythen: Was KI auf Ihrer Website wirklich liest{% endblock %}
+{% block guide_lead %}Googles KI-Antworten, ChatGPT und Perplexity schöpfen aus dem normalen Web. Spezielle Auszeichnungen oder „KI-Dateien“ entscheiden nichts. Entscheidend ist, ob KI an den Inhalt herankommt, ihn versteht und etwas Zitierfähiges findet. Was gilt, was Mythos ist und wie Sie es selbst prüfen.{% endblock %}
+{% block guide_body %}
+<p>GEO (Generative Engine Optimization) ist der neue Name für das Ziel, in KI-Antworten zitiert zu werden: in KI-Übersichten und im KI-Modus der Google-Suche, in ChatGPT, Perplexity, Claude oder Copilot. Rund um das Kürzel ist schnell ein Markt aus Tools, „KI-Optimierung“ und neuen Dateitypen entstanden. Bevor Sie dafür Geld ausgeben, lohnt sich ein Blick darauf, was die Betreiber der KI-Suche selbst sagen und was sich tatsächlich überprüfen lässt.</p>
+<h2>Was Google klar sagt</h2>
+<p>Google hat im Dezember 2026 seine Dokumentation zu generativen KI-Funktionen der Suche aktualisiert. Die Kernaussagen sind nüchtern und praktisch:</p>
+<ul>
+<li>KI-Übersichten und KI-Modus basieren auf denselben Ranking- und Qualitätssystemen wie die normale Suche. Für Google ist GEO weiterhin SEO.</li>
+<li>Strukturierte Daten sind für die KI-Suche nicht erforderlich, und es gibt keine speziellen schema.org-Auszeichnungen für KI. Für Rich Results bleiben sie sinnvoll.</li>
+<li>Sie brauchen weder <code>llms.txt</code> noch „KI-Textdateien“ oder Markdown-Versionen Ihrer Seiten. Die Google-Suche ignoriert sie.</li>
+<li>Inhalte müssen nicht in kleine Stücke zerlegt oder „für KI“ geschrieben werden. Eine ideale Seitenlänge gibt es nicht.</li>
+<li>Um in KI-Funktionen zu erscheinen, muss eine Seite indexiert sein und mit Snippet in der Suche angezeigt werden dürfen.</li>
+</ul>
+<p>Das gilt für Google. ChatGPT, Perplexity und Claude veröffentlichen ihre Regeln nicht so detailliert, doch auch ihre Crawler lesen das öffentliche, crawlbare Web. Wer Ihnen GEO als eigene Disziplin mit eigenen Auszeichnungen verkauft, verkauft vor allem ein Kürzel.</p>
+<h2>Welche KI-Crawler Ihre Website lesen</h2>
+<p>Die meisten Anbieter betreiben heute getrennte Bots für die Suche, für das Modelltraining und für Seiten, die ein Nutzer direkt im Gespräch abruft. Für die Sichtbarkeit in Antworten zählt die erste Spalte. Training zu blockieren und die Suche offen zu lassen, ist eine legitime Entscheidung.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Anbieter</th><th>Suche und Antworten</th><th>Modelltraining</th><th>Auf Nutzeranfrage</th></tr></thead>
+<tbody>
+<tr><td>Google</td><td><code>Googlebot</code>: KI-Übersichten und KI-Modus nutzen den normalen Index</td><td><code>Google-Extended</code>: kein Crawler, sondern ein Token für Gemini und Vertex AI; ohne Einfluss auf die Suche</td><td>–</td></tr>
+<tr><td>OpenAI</td><td><code>OAI-SearchBot</code></td><td><code>GPTBot</code></td><td><code>ChatGPT-User</code>: laut OpenAI gilt robots.txt hier möglicherweise nicht</td></tr>
+<tr><td>Anthropic</td><td><code>Claude-SearchBot</code></td><td><code>ClaudeBot</code></td><td><code>Claude-User</code></td></tr>
+<tr><td>Perplexity</td><td><code>PerplexityBot</code></td><td>– (trainiert keine eigenen Basismodelle)</td><td><code>Perplexity-User</code>: ignoriert robots.txt in der Regel</td></tr>
+</tbody></table></div>
+<p>Der häufigste Fehler, den wir sehen: eine kopierte Liste „alle KI-Bots blockieren“ aus irgendeiner Anleitung. Das Unternehmen wollte das Training stoppen und hat sich versehentlich auch aus der Suche von ChatGPT oder Claude entfernt.</p>
+<h2>Drei Tore, die eine Website passieren muss</h2>
+<p>Unsere Lesart, keine offizielle Methodik: Damit KI Sie zitieren kann, muss eine Website drei Tore passieren. Jedes lässt sich von außen prüfen, ohne Zugang zur Administration.</p>
+<h3>1. Kommt KI an den Inhalt heran?</h3>
+<p>Die Seite muss indexierbar und für die Bots aus der ersten Spalte erreichbar sein. Häufiger als eine Regel in der robots.txt ist eine stille Sperre: Der Bot-Schutz beim Hoster oder im CDN weist alles ab, was nicht wie ein Browser aussieht, und im Unternehmen weiß niemand davon. Die zweite Falle ist JavaScript. Wird der Seitentext erst per Skript erzeugt, sieht ein Bot, der keine Skripte ausführt, eine leere Seite. Die dritte sind Snippet-Beschränkungen: <code>nosnippet</code> oder <code>max-snippet</code> in Meta-Robots begrenzen auch, was Google in KI-Antworten verwenden darf.</p>
+<h3>2. Versteht sie, wer Sie sind und was Sie anbieten?</h3>
+<p>KI braucht ein eindeutiges Unternehmen und ein eindeutiges Angebot. Firmenname, Registernummer, Adresse und Kontakt sollten gut sichtbar und überall identisch sein, auch im Google-Unternehmensprofil. Hauptüberschrift und Seitentitel sollten benennen, was Sie verkaufen, nicht nur einen Slogan tragen. Strukturierte Daten zur Organisation helfen als maschinenlesbare Visitenkarte, aber nur, wenn sie dem sichtbaren Inhalt entsprechen.</p>
+<h3>3. Gibt es etwas zu zitieren?</h3>
+<p>Eine KI-Antwort besteht aus Aussagen. „Besichtigung innerhalb von 48 Stunden, 3 % Provision, Prag und Mittelböhmen“ lässt sich zitieren. „Wir sind Marktführer mit individuellem Ansatz“ nicht. Konkrete Preise, Fristen, Umfang, Ort und Antworten auf Fragen, die Kunden wirklich stellen, sind das Material, aus dem eine Antwort entsteht. Leere Phrasen sind es nicht. Google ergänzt die Aktualität: veraltete Preise und ungültige Angaben schaden mehr als fehlende.</p>
+<h2>Mythen und Realität</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Mythos</th><th>Realität</th></tr></thead>
+<tbody>
+<tr><td>„Wir brauchen eine llms.txt.“</td><td>Die Google-Suche ignoriert sie. Für andere KI-Tools ist sie höchstens ein günstiges Experiment, keine Grundlage.</td></tr>
+<tr><td>„KI braucht ein spezielles Schema.“</td><td>Ein KI-Schema gibt es nicht. Strukturierte Daten sind für Rich Results und als eindeutige Firmenvisitenkarte sinnvoll.</td></tr>
+<tr><td>„Wir müssen Inhalte für KI in kurze Blöcke zerlegen.“</td><td>Laut Google ist das unnötig, und eine ideale Länge gibt es nicht. Schreiben Sie für Menschen, die etwas fragen.</td></tr>
+<tr><td>„Wenn wir GPTBot blockieren, verschwinden wir aus ChatGPT.“</td><td>GPTBot dient dem Training. Über die Anzeige in der ChatGPT-Suche entscheidet OAI-SearchBot.</td></tr>
+<tr><td>„Google-Extended entfernt uns aus den KI-Übersichten.“</td><td>Nein, es hat keinen Einfluss auf die Suche. Der Ausschluss aus Googles KI-Funktionen ist eine Einstellung in der Search Console.</td></tr>
+<tr><td>„Ein GEO-Tool misst unsere KI-Sichtbarkeit genau.“</td><td>Für Google liegen die Daten in der Search Console. Bei den anderen handelt es sich um eine Stichprobe von Prompts, und Antworten schwanken je nach Anfrage, Modell und Nutzer.</td></tr>
+</tbody></table></div>
+<h2>Der 15-Minuten-Check</h2>
+<ol>
+<li><strong>robots.txt:</strong> Öffnen Sie <code>ihrefirma.de/robots.txt</code> und suchen Sie nach <code>Disallow: /</code> bei den Bots aus der ersten Spalte oder bei <code>User-agent: *</code>.</li>
+<li><strong>Stille Sperre:</strong> Laden Sie die Seite testweise als Such-Bot. Status 200 heißt durchgelassen, 403 oder 503 gesperrt. Das Ergebnis ist ein Anhaltspunkt, weil manche Schutzsysteme auch die IP-Adresse prüfen. Gewissheit geben erst die Server-Logs.
+<pre><code>curl -s -o /dev/null -w "%{http_code}\n" \
+  -A "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.3; +https://openai.com/searchbot" \
+  https://ihrefirma.de/</code></pre></li>
+<li><strong>Text ohne JavaScript:</strong> Öffnen Sie den Seitenquelltext (Strg+U) und suchen Sie einen Satz aus Ihrem Angebot. Fehlt er, entsteht der Text erst per Skript.</li>
+<li><strong>Indexierung und Snippets:</strong> Prüfen Sie mit der URL-Prüfung in der Search Console, dass die Seite indexiert ist und weder <code>noindex</code> noch <code>nosnippet</code> trägt.</li>
+<li><strong>Unternehmen:</strong> Suchen Sie Firmennamen, Registernummer, Adresse und Kontakt auf der Website und vergleichen Sie sie mit dem Google-Unternehmensprofil.</li>
+<li><strong>Zitierfähigkeit:</strong> Suchen Sie auf der wichtigsten Angebotsseite Preis oder Umfang, Frist und Ort. Was dort fehlt, kann KI nicht übernehmen.</li>
+<li><strong>Ergebnis:</strong> Öffnen Sie in der Search Console die Leistung und den Bericht zu generativer KI. Dort sehen Sie, wo Sie bereits in KI-Übersichten und im KI-Modus erscheinen.</li>
+</ol>
+<h2>Wie Sie messen, ob KI Sie zitiert</h2>
+<p>Für Google gibt es offizielle Daten: Der Leistungsbericht zu generativer KI in der Search Console steht seit Ende August 2026 allen Websites zur Verfügung und zeigt Impressionen in KI-Übersichten und im KI-Modus. Im selben Tool gibt es auch eine Einstellung, mit der sich Inhalte aus Googles KI-Funktionen ausschließen lassen. Es ist gut zu wissen, dass es sie gibt, und bewusst zu entscheiden.</p>
+<p>ChatGPT, Perplexity und Claude liefern keine solchen Daten. In der Praxis funktioniert nur eines: 5 bis 10 Fragen notieren, die Ihre Kunden wirklich stellen, sie einmal im Monat im identischen Wortlaut stellen und festhalten, ob und wie die Antworten Sie erwähnen. Das ist eine Stichprobe, keine Marktmessung, zeigt aber den Trend. Tools, die „KI-Sichtbarkeit“ verkaufen, machen im Prinzip dasselbe in größerem Umfang.</p>
+<h2>Was SIGEL davon prüft</h2>
+<p>Der Report SIGEL Web Intelligence enthält einen Abschnitt KI-Suche (GEO) mit einer orientierenden Checkliste: eine klare H1, Meta-Description, Organisationsdaten in strukturierten Daten, FAQ-Daten und vollständiges Open Graph. Weitere Signale der drei Tore messen andere Teile des Reports: Verfügbarkeit von <code>robots.txt</code> und Sitemap, ob der Text aus statischem HTML ohne JavaScript lesbar ist, Typen strukturierter Daten, Betreiberangaben, Konkretheit des Angebots und Floskeln. Der Report sagt ausdrücklich nicht, ob KI Sie zitiert. Er misst, ob die Website dem im Weg steht, und ordnet die Befunde zusammen mit Technik, UX und Kommunikation in eine priorisierte Roadmap ein.</p>
+<h2>Häufige Fragen</h2>
+<div class="faq-list">
+<details><summary>Ist GEO etwas anderes als SEO? <span>+</span></summary><p>Für Google nein: KI-Übersichten und KI-Modus laufen auf denselben Systemen wie die normale Suche. Neu ist nur, dass bei anderen KI-Assistenten deren eigene Crawler entscheiden und dass Inhalte konkrete, zitierfähige Aussagen brauchen.</p></details>
+<details><summary>Sollten wir eine llms.txt anlegen? <span>+</span></summary><p>Für Google nicht, die Google-Suche ignoriert sie. Wenn Sie sie für andere Tools wollen, ist sie ein günstiges Experiment. Vorrang haben Crawler-Zugang, Text im HTML und konkrete Inhalte.</p></details>
+<details><summary>Sollten wir KI-Crawler blockieren? <span>+</span></summary><p>Unterscheiden Sie nach Zweck. Trainings-Bots (GPTBot, ClaudeBot) können Sie ohne Folgen für die Suche blockieren. Such-Bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot) sollten Sie nur blockieren, wenn Sie wirklich nicht in deren Antworten erscheinen wollen.</p></details>
+<details><summary>Wie finden wir heraus, ob KI uns zitiert? <span>+</span></summary><p>Für Google im Bericht zu generativer KI in der Search Console. Für andere KI-Assistenten, indem Sie regelmäßig dieselben Fragen stellen, die Ihre Kunden stellen, und die Antworten festhalten.</p></details>
+</div>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">199 €</div><p class="order-sub">Ein qualitätsgeprüfter PDF-Report für eine konkrete URL. Technik, SEO, UX, Barrierefreiheit, Kommunikation, Vertrauen, KI-Suche (GEO) und eine priorisierte Roadmap. Lieferung in der Regel innerhalb von 24 Stunden an Werktagen nach Zahlungseingang.</p><div class="order-tags"><span>Umfassendes Website-Audit</span><span>Lieferung in 24 Std.</span><span>Qualitätskontrolle</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/de/#order">Weiter zur Bestellung</a></div></div></section>
+{% endblock %}
