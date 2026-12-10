@@ -46,6 +46,8 @@
 {%- endif %}{% endblock %}
 </head>
 {%- set kind = "home" if page.url in ["/", "/sk/", "/en/", "/de/"] else ("pricing" if page.url == t.chrome.nav_products[0][0] else ("compare" if page.url == t.compare_url else ("legal" if page.url.endswith(".html") else "guide"))) %}
+{#- Target of every language switch: the same page in that language; a guide without a translation lands on that language's guides index, anything else on its home. -#}
+{%- macro lang_href(l) -%}{{ (page.alternates or {}).get(l) or (i18n[l].chrome.guides_url if kind == "guide" else i18n[l].chrome.home) }}{%- endmacro %}
 <body class="kind-{{ kind }}{{ " is-home" if kind == "home" }}{{ " v2" if kind != "legal" }}" data-lang="{{ lang }}">
 <svg aria-hidden="true" class="paint-defs" focusable="false" height="0" width="0"><filter height="160%" id="sigelBrush" width="140%" x="-20%" y="-30%"><feTurbulence baseFrequency=".011 .055" numOctaves="3" seed="4" type="fractalNoise"/><feDisplacementMap in="SourceGraphic" scale="70"/></filter></svg>
 <div aria-hidden="true" class="ambient"></div>
@@ -74,14 +76,14 @@
 {%- endif %}
 <div aria-label="{{ c.lang_aria }}" class="nav-langs">
 {%- for l in site.langs %}
-<a{% if l == lang %} aria-current="page"{% endif %} hreflang="{{ l }}" href="{{ (page.alternates or {}).get(l) or i18n[l].chrome.home }}">{{ site.lang_names[l] }}</a>
+<a{% if l == lang %} aria-current="page"{% endif %} hreflang="{{ l }}" href="{{ lang_href(l) }}">{{ site.lang_names[l] }}</a>
 {%- endfor %}
 </div>
 </nav>
 <div class="header-actions">
 <div aria-label="{{ c.lang_aria }}" class="lang-switch">
 {%- for l in site.langs %}
-<a{% if l == lang %} aria-current="page" class="active"{% endif %} hreflang="{{ l }}" href="{{ (page.alternates or {}).get(l) or i18n[l].chrome.home }}">{{ site.lang_labels[l] }}</a>
+<a{% if l == lang %} aria-current="page" class="active"{% endif %} hreflang="{{ l }}" href="{{ lang_href(l) }}">{{ site.lang_labels[l] }}</a>
 {%- endfor %}
 </div>
 <button aria-controls="mainNav" aria-expanded="false" aria-label="{{ c.menu_open }}" class="menu-toggle" id="menuToggle" type="button">
@@ -111,7 +113,7 @@
 {%- for href, label in c.guides %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
 </div>
 <div class="footer-col"><span>{{ c.footer.documents }}</span><a href="{{ c.terms[0] }}">{{ c.terms[1] }}</a><a href="{{ c.privacy[0] }}">{{ c.privacy[1] }}</a><button class="footer-link-btn" data-cookie-settings="" type="button">{{ c.cookie.settings }}</button>{% if site.demo_report %}<a data-track="demo" href="{{ c.demo[0] }}" rel="noopener" target="_blank">{{ c.demo[1] }}</a>{% endif %}
-{%- for l in site.langs if l != lang %}<a hreflang="{{ l }}" href="{{ i18n[l].chrome.home }}">{{ site.lang_names[l] }}</a>{% endfor %}
+{%- for l in site.langs if l != lang %}<a hreflang="{{ l }}" href="{{ lang_href(l) }}">{{ site.lang_names[l] }}</a>{% endfor %}
 </div>
 </div>
 <div class="wrap footer-bottom"><span>© {{ year }} SIGEL INDUSTRIES</span><span>{{ c.footer.bottom }}</span></div>
