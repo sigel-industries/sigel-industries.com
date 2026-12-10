@@ -1,0 +1,204 @@
+---
+url: /archetypy-znacky-a-zakazniku/
+lang: cs
+title: 'Archetypy značky a zákazníků: jak mluvit k těm, kdo kupují | SIGEL'
+description: 'Dvanáct archetypů značky, deset zákaznických typů a proč web prodává hůř, když spolu nesedí. Jak archetyp poznat na vlastním webu a co s ním dělat.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /archetypy-znacky-a-zakazniku/
+  sk: /sk/archetypy-znacky-a-zakaznikov/
+  en: /en/brand-and-customer-archetypes/
+  de: /de/marken-und-kundenarchetypen/
+og_type: article
+og_title: 'Archetypy značky a zákazníků: jak mluvit k těm, kdo kupují | SIGEL'
+og_description: 'Dvanáct archetypů značky, deset zákaznických typů a proč web prodává hůř, když spolu nesedí. Jak archetyp poznat na vlastním webu a co s ním dělat.'
+og_image_alt: 'SIGEL Web Intelligence — Archetypy značky a zákazníků: proč web mluví, ale neprodává'
+twitter_title: 'Archetypy značky a zákazníků: jak mluvit k těm, kdo kupují | SIGEL'
+twitter_description: 'Dvanáct archetypů značky, deset zákaznických typů a proč web prodává hůř, když spolu nesedí. Jak archetyp poznat na vlastním webu a co s ním dělat.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "IČO",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Praha",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/archetypy-znacky-a-zakazniku/#webpage",
+      "url": "https://sigel-industries.com/archetypy-znacky-a-zakazniku/",
+      "name": "Archetypy značky a zákazníků: jak mluvit k těm, kdo kupují | SIGEL",
+      "description": "Dvanáct archetypů značky, deset zákaznických typů a proč web prodává hůř, když spolu nesedí. Jak archetyp poznat na vlastním webu a co s ním dělat.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "cs"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://sigel-industries.com/archetypy-znacky-a-zakazniku/#article",
+      "headline": "Archetypy značky a zákazníků: proč web mluví, ale neprodává",
+      "description": "Dvanáct archetypů značky, deset zákaznických typů a proč web prodává hůř, když spolu nesedí. Jak archetyp poznat na vlastním webu a co s ním dělat.",
+      "inLanguage": "cs",
+      "mainEntityOfPage": {
+        "@id": "https://sigel-industries.com/archetypy-znacky-a-zakazniku/#webpage"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Daniel Hajduk",
+        "url": "https://www.linkedin.com/in/daniel-hajduk-/"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/archetypy-znacky-a-zakazniku/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Archetypy značky a zákazníků: proč web mluví, ale neprodává",
+          "item": "https://sigel-industries.com/archetypy-znacky-a-zakazniku/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}Archetypy{% endblock %}
+{% block guide_title %}Archetypy značky a zákazníků: proč web mluví, ale neprodává{% endblock %}
+{% block guide_lead %}Archetyp značky říká, jak firma mluví. Zákaznický archetyp říká, co potřebuje slyšet ten, kdo platí. Když se tyto dvě vrstvy minou, web může být krásný a odborný, a přesto neprodává. Jak archetypy fungují, jak je poznat a co z nich plyne pro web.{% endblock %}
+{% block guide_body %}
+<p>Archetypy jsou opakující se vzorce postav a motivací, které lidé poznávají intuitivně: mudrc, vládce, rebel, pečovatel. Do psychologie je zavedl Carl Gustav Jung, do brandingu je převedly Margaret Mark a Carol S. Pearson v knize <em>The Hero and the Outlaw</em> (2001). Jejich dvanáct archetypů značky se od té doby používá jako společný jazyk pro tón komunikace.</p>
+<p>Pro web to není esoterika, ale praktická otázka: jakým hlasem stránka mluví, jaké argumenty používá a jestli ten hlas sedí lidem, kteří mají zaplatit.</p>
+<h2>Dvě vrstvy: značka a zákazník</h2>
+<p>Většina článků o archetypech řeší jen značku. To je polovina obrazu. Na webu se potkávají dvě vrstvy:</p>
+<ul>
+<li><strong>Archetyp značky:</strong> jak firma vystupuje, čím se chce odlišit a jakým tónem mluví.</li>
+<li><strong>Zákaznický archetyp:</strong> co potřebuje člověk na druhé straně, aby se rozhodl. Rychlou odpověď, důkazy, jistotu, prestiž, nebo zážitek.</li>
+</ul>
+<p>Nejčastější chyba: firma si archetyp vybere podle toho, čím se chce cítit, a ne podle toho, kdo u ní kupuje. Odborná firma mluví jako Mudrc a vysvětluje, ale její zákazník je Efektivní pragmatik, který chce cenu, lhůtu a jedno tlačítko. Oba jsou v pořádku. Problém je, že se míjejí.</p>
+<h2>Dvanáct archetypů značky</h2>
+<p>Archetypy se dělí do čtyř směrů podle toho, po čem značka touží. V naší mapě je pojmenováváme Poznání, Změna, Vztahy a Struktura.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Archetyp</th><th>Na čem stojí</th><th>Jak zní na webu</th><th>Na co si dát pozor</th></tr></thead>
+<tbody>
+<tr><td>Nevinný</td><td>jednoduchost, optimismus, čistota</td><td>jednoduše, pozitivně, bez komplikací</td><td>naivita, prázdný optimismus</td></tr>
+<tr><td>Objevitel</td><td>svoboda, objevování, nezávislost</td><td>dobrodružně, s chutí zkoušet</td><td>neukotvenost, chybí jasná nabídka</td></tr>
+<tr><td>Mudrc</td><td>poznání, odbornost, ověřitelná fakta</td><td>přesně, důkazově, vysvětlující</td><td>akademičnost, hodnota schovaná za odborným jazykem</td></tr>
+<tr><td>Hrdina</td><td>výkon, odvaha, překonání překážek</td><td>odhodlaně, výsledkově</td><td>tlak a přehánění</td></tr>
+<tr><td>Rebel</td><td>boření pravidel, alternativa ke zavedenému</td><td>provokativně, proti proudu</td><td>odcizení opatrných zákazníků</td></tr>
+<tr><td>Mág</td><td>proměna, vize, „nemožné je možné“</td><td>vizionářsky, transformačně</td><td>sliby bez důkazů</td></tr>
+<tr><td>Obyčejný člověk</td><td>sounáležitost, férovost, realita</td><td>lidsky, bez pozlátka</td><td>zaměnitelnost</td></tr>
+<tr><td>Milovník</td><td>blízkost, krása, prožitek</td><td>emotivně, smyslově</td><td>povrchnost</td></tr>
+<tr><td>Šašek</td><td>radost, humor, lehkost</td><td>hravě, s nadsázkou</td><td>že vás nebudou brát vážně</td></tr>
+<tr><td>Pečovatel</td><td>péče, ochrana, služba druhým</td><td>vlídně, starostlivě</td><td>podbízivost</td></tr>
+<tr><td>Tvůrce</td><td>tvořivost, originalita, řešení na míru</td><td>tvořivě, inspirativně</td><td>zjednodušit tvorbu na šablonu</td></tr>
+<tr><td>Vládce</td><td>jistota, pořádek, kompetence</td><td>strukturovaně, sebevědomě, jasně</td><td>chlad, autoritativnost</td></tr>
+</tbody></table></div>
+<p>Poznání tvoří Nevinný, Objevitel a Mudrc, Změnu Hrdina, Rebel a Mág, Vztahy Obyčejný člověk, Milovník a Šašek a Strukturu Pečovatel, Tvůrce a Vládce. Značka má obvykle jeden hlavní a jeden vedlejší archetyp. Hlavní určuje tón, vedlejší ho doplňuje, třeba Mudrc s Vládcem: odborník, který vede jasnou strukturou.</p>
+<h2>Deset zákaznických typů</h2>
+<p>Zákaznickou vrstvu Mark a Pearson nepopisují. SIGEL proto používá vlastní sadu deseti typů, které popisují, co člověk potřebuje k rozhodnutí. Nejde o demografii, ale o motivaci.</p>
+<div class="table-scroll"><table>
+<thead><tr><th>Typ</th><th>Co chce</th><th>Co ho na webu přesvědčí</th></tr></thead>
+<tbody>
+<tr><td>Efektivní pragmatik</td><td>rychlé, jednoduché a spolehlivé řešení bez zbytečných řečí</td><td>cena, lhůta, rozsah a jeden jasný další krok</td></tr>
+<tr><td>Technokrat / analytik</td><td>přesné informace, důkazy a možnost ověřit si tvrzení</td><td>metodika, čísla, specifikace, transparentní postup</td></tr>
+<tr><td>Statusový hráč</td><td>volbu, která posílí jeho postavení a uznání okolí</td><td>prestiž, známé reference, exkluzivita</td></tr>
+<tr><td>Sociální patriarcha / matriarcha</td><td>jistotu pro lidi, za které rozhoduje: rodinu, tým, firmu</td><td>záruky, stabilita, konkrétní lidé za firmou</td></tr>
+<tr><td>Experimentátor / hledač nového</td><td>novinky a možnost zkoušet jako první</td><td>novost, inovace, snadné vyzkoušení</td></tr>
+<tr><td>Nostalgický domácí typ</td><td>ověřené, tradiční a pohodlné</td><td>historie firmy, osobní přístup, místní kořeny</td></tr>
+<tr><td>Seberealizující tvůrce</td><td>tvořit a realizovat vlastní vizi</td><td>přizpůsobení, originalita, prostor pro vlastní nápady</td></tr>
+<tr><td>Spirituální intuitiv</td><td>smysl, souznění a dobrý pocit z volby</td><td>hodnoty, příběh, atmosféra</td></tr>
+<tr><td>Zodpovědný idealista</td><td>volbu, která je eticky a společensky v pořádku</td><td>doložený dopad, transparentnost, hodnoty s fakty</td></tr>
+<tr><td>Zážitkový hedonista</td><td>požitek a zážitek, ideálně hned</td><td>vizuál, emoce, krátká cesta k objednávce</td></tr>
+</tbody></table></div>
+<h2>Kde to drhne: tři typické nesoulady</h2>
+<p>Náš výklad z praxe, ne pravidlo. Žádná kombinace není zakázaná, ale některé potřebují vědomý překlad:</p>
+<ul>
+<li><strong>Mudrc × Efektivní pragmatik:</strong> značka vysvětluje, zákazník chce odpověď. Řešení: odpověď nahoru, vysvětlení pod ni pro ty, kdo chtějí víc.</li>
+<li><strong>Rebel × Sociální patriarcha:</strong> značka provokuje, zákazník hledá jistotu pro své lidi. Řešení: provokovat můžete v tónu, ale záruky a reference musí být klidné a konkrétní.</li>
+<li><strong>Vládce × Zážitkový hedonista:</strong> značka řídí a strukturuje, zákazník chce požitek. Řešení: struktura v pozadí, zážitek v popředí, hlavně obraz a krátká cesta.</li>
+</ul>
+<h2>Jak archetyp poznat na vlastním webu</h2>
+<ol>
+<li><strong>Přečtěte si hlavní nadpis nahlas.</strong> Zní jako rada odborníka, slib výsledku, pozvánka, nebo vtip?</li>
+<li><strong>Podívejte se na slovesa.</strong> Vysvětlujeme, vedeme, tvoříme, pečujeme, bouráme? Slovesa prozradí archetyp rychleji než slogan.</li>
+<li><strong>Zjistěte, čím dokazujete.</strong> Čísla a metodika ukazují na Mudrce, záruky a pořádek na Vládce, příběhy lidí na Pečovatele nebo Obyčejného člověka.</li>
+<li><strong>Přečtěte si tlačítka.</strong> „Objednat“, „Prozkoumat“, „Začít tvořit“, „Chci zážitek“: každé mluví k jinému zákazníkovi.</li>
+<li><strong>Porovnejte to s posledními deseti zákazníky.</strong> Kdo to byl a proč koupil? Pokud web mluví k jinému typu, než který kupuje, máte nesoulad.</li>
+</ol>
+<h2>Co archetyp není</h2>
+<p>Archetyp není osobnostní test firmy ani měření zákazníků. Je to rámec pro interpretaci: pomáhá pojmenovat tón a zkontrolovat, jestli je konzistentní. Výsledek z textu webu je odhad. Čím méně vlastního textu web má, tím je odhad méně spolehlivý. Kdo vám prodává archetyp jako vědecky přesné číslo, prodává jistotu, kterou nemá.</p>
+<h2>Co z toho dělá SIGEL</h2>
+<p>Archetypy jsou v reportu SIGEL Web Intelligence samostatnou částí a vycházejí z textu webu, jeho stylu a typu služby. Report uvádí:</p>
+<ul>
+<li>hlavní a vedlejší archetyp značky s relativní silou v modelu a spolehlivostí odhadu,</li>
+<li>zákaznickou vrstvu: které z deseti typů text webu oslovuje,</li>
+<li>mapu čtyř směrů a teoretické propojení archetypu značky se zákaznickými typy,</li>
+<li>praktický postup: jaký tón používat, jaká slova a argumenty fungují a na co si dát pozor, s citací konkrétních vět z vašeho webu.</li>
+</ul>
+<p>Procenta v reportu jsou relativní síla archetypu podle modelu, ne podíl zákazníků. Když je textu málo, report to řekne a spolehlivost označí jako nízkou, místo aby předstíral jistotu.</p>
+<h2>Časté otázky</h2>
+<div class="faq-list">
+<details><summary>Jsou archetypy vědecká metoda? <span>+</span></summary><p>Ne v přísném smyslu. Je to zavedený interpretační rámec z brandingu, ne měřicí přístroj. Užitečný je tím, že dává společný jazyk pro tón a umožňuje kontrolovat konzistenci komunikace.</p></details>
+<details><summary>Může mít firma více archetypů? <span>+</span></summary><p>Obvykle má jeden hlavní a jeden vedlejší. Problém nastává, když web střídá tři a více hlasů podle toho, kdo psal kterou stránku. Zákazník pak neví, s kým mluví.</p></details>
+<details><summary>Co když archetyp značky nesedí k zákazníkům? <span>+</span></summary><p>Nemusíte měnit identitu. Většinou stačí přeložit stejné sdělení do jazyka zákazníka: jinak seřadit obsah, změnit důkazy a formulaci tlačítek.</p></details>
+<details><summary>Jak archetyp souvisí s prodejem? <span>+</span></summary><p>Nepřímo, ale prakticky. Web, jehož tón a argumenty odpovídají tomu, co zákazník potřebuje k rozhodnutí, odstraňuje třecí plochy. Archetyp samotný nic neprodá, nesoulad ale prodej brzdí.</p></details>
+</div>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">4 980 Kč</div><p class="order-sub">PDF report s kontrolou kvality pro konkrétní URL. Technika, SEO, UX, přístupnost, komunikace, důvěra, archetypy značky a zákazníků a prioritní roadmapa. Dodání zpravidla do 24 hodin v pracovních dnech od připsání platby.</p><div class="order-tags"><span>Komplexní audit webu</span><span>24 h dodání</span><span>Kontrola kvality</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/#order">Přejít k objednávce</a></div></div></section>
+{% endblock %}

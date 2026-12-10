@@ -63,6 +63,8 @@ chrome:
     - Agency, tools, or SIGEL
   - - /en/geo-ai-search/
     - GEO and AI search
+  - - /en/brand-and-customer-archetypes/
+    - Brand and customer archetypes
   nav_products:
   - - /en/pricing/
     - Pricing
@@ -272,6 +274,9 @@ guide:
   - - /en/geo-ai-search/
     - GEO and AI search
     - 'What decides citation in AI answers, which AI crawlers read your site and how to check it in 15 minutes.'
+  - - /en/brand-and-customer-archetypes/
+    - Brand and customer archetypes
+    - 'Twelve brand archetypes, ten customer types and why a website sells worse when they do not match.'
 home_compare:
   tag: Comparison
   h2:

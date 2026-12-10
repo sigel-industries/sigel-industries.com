@@ -67,6 +67,8 @@ chrome:
     - SPF, DKIM a DMARC
   - - /geo-ai-vyhledavani/
     - GEO a AI vyhledávání
+  - - /archetypy-znacky-a-zakazniku/
+    - Archetypy značky a zákazníků
   nav_products:
   - - /cenik/
     - Ceník
@@ -281,6 +283,9 @@ guide:
   - - /geo-ai-vyhledavani/
     - GEO a AI vyhledávání
     - 'Co o citacích v AI odpovědích rozhoduje, kteří AI roboti čtou váš web a jak to zkontrolovat za 15 minut.'
+  - - /archetypy-znacky-a-zakazniku/
+    - Archetypy značky a zákazníků
+    - 'Dvanáct archetypů značky, deset zákaznických typů a proč web prodává hůř, když spolu nesedí.'
 home_compare:
   tag: Srovnání
   h2:

@@ -63,6 +63,8 @@ chrome:
     - Agentur, Tools oder SIGEL
   - - /de/geo-ki-suche/
     - GEO und KI-Suche
+  - - /de/marken-und-kundenarchetypen/
+    - Marken- und Kundenarchetypen
   nav_products:
   - - /de/preise/
     - Preise
@@ -274,6 +276,9 @@ guide:
   - - /de/geo-ki-suche/
     - GEO und KI-Suche
     - 'Was über Zitate in KI-Antworten entscheidet, welche KI-Crawler Ihre Website lesen und wie Sie es in 15 Minuten prüfen.'
+  - - /de/marken-und-kundenarchetypen/
+    - Marken- und Kundenarchetypen
+    - 'Zwölf Markenarchetypen, zehn Kundentypen und warum eine Website schlechter verkauft, wenn beide nicht zusammenpassen.'
 home_compare:
   tag: Vergleich
   h2:
