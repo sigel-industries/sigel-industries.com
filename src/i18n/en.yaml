@@ -66,6 +66,10 @@ chrome:
     - GEO and AI search
   - - /en/brand-and-customer-archetypes/
     - Brand and customer archetypes
+  - - /en/spf-dkim-dmarc/
+    - SPF, DKIM and DMARC
+  - - /en/website-accessibility-eaa/
+    - European Accessibility Act
   nav_products:
   - - /en/pricing/
     - Pricing
@@ -250,6 +254,8 @@ guide:
     /en/website-audit-agency-tools-or-sigel/: Comparison
     /en/geo-ai-search/: AI search
     /en/brand-and-customer-archetypes/: Brand
+    /en/spf-dkim-dmarc/: Security
+    /en/website-accessibility-eaa/: Legislation
   author_label: Author
   author_role: Founder of Sigel s.r.o.
   facts:
@@ -288,6 +294,12 @@ guide:
   - - /en/brand-and-customer-archetypes/
     - Brand and customer archetypes
     - 'Twelve brand archetypes, ten customer types and why a website sells worse when they do not match.'
+  - - /en/spf-dkim-dmarc/
+    - SPF, DKIM and DMARC
+    - 'Who may send e-mail in your name, how to check the DNS records and how to set them up step by step.'
+  - - /en/website-accessibility-eaa/
+    - European Accessibility Act
+    - 'Who the EAA covers since June 2025, the microenterprise exemption, what a website must meet and how to check it.'
 home_compare:
   tag: Comparison
   h2:

@@ -1,0 +1,146 @@
+---
+url: /de/spf-dkim-dmarc/
+lang: de
+title: 'SPF, DKIM und DMARC: Domain vor Missbrauch schützen | SIGEL'
+description: 'Was SPF, DKIM und DMARC sind, warum ohne sie jeder E-Mails in Ihrem Namen senden kann, wie Sie die Einträge prüfen und Schritt für Schritt einrichten.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /spf-dkim-dmarc/
+  sk: /sk/spf-dkim-dmarc/
+  en: /en/spf-dkim-dmarc/
+  de: /de/spf-dkim-dmarc/
+og_type: article
+og_title: 'SPF, DKIM und DMARC: Domain vor Missbrauch schützen | SIGEL'
+og_description: 'Was SPF, DKIM und DMARC sind, warum ohne sie jeder E-Mails in Ihrem Namen senden kann, wie Sie die Einträge prüfen und Schritt für Schritt einrichten.'
+og_image_alt: 'SIGEL Web Intelligence — SPF, DKIM und DMARC: Wer darf E-Mails in Ihrem Namen senden'
+twitter_title: 'SPF, DKIM und DMARC: Domain vor Missbrauch schützen | SIGEL'
+twitter_description: 'Was SPF, DKIM und DMARC sind, warum ohne sie jeder E-Mails in Ihrem Namen senden kann, wie Sie die Einträge prüfen und Schritt für Schritt einrichten.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Company ID",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Prag",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/de/spf-dkim-dmarc/#webpage",
+      "url": "https://sigel-industries.com/de/spf-dkim-dmarc/",
+      "name": "SPF, DKIM und DMARC: Domain vor Missbrauch schützen | SIGEL",
+      "description": "Was SPF, DKIM und DMARC sind, warum ohne sie jeder E-Mails in Ihrem Namen senden kann, wie Sie die Einträge prüfen und Schritt für Schritt einrichten.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "de"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/de/spf-dkim-dmarc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SPF, DKIM und DMARC: Wer darf E-Mails in Ihrem Namen senden",
+          "item": "https://sigel-industries.com/de/spf-dkim-dmarc/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}E-Mail-Sicherheit{% endblock %}
+{% block guide_title %}SPF, DKIM und DMARC: Wer darf E-Mails in Ihrem Namen senden{% endblock %}
+{% block guide_lead %}Ohne korrekt eingerichtete DNS-Einträge kann ein Betrüger eine Rechnung von Ihrer Domain senden, und der Empfänger erkennt keinen Unterschied. Wie es funktioniert, wie Sie es prüfen und was Sie einrichten sollten.{% endblock %}
+{% block guide_body %}
+<p>E-Mail entstand zu einer Zeit, in der niemand fragte, ob der Absender auch der ist, für den er sich ausgibt. Die Adresse im Feld „Von“ kann jeder beliebig eintragen. SPF, DKIM und DMARC sind drei Einträge im DNS Ihrer Domain, die Empfängern mitteilen, welche Server für Ihre Domain E-Mails senden dürfen und was mit einer Nachricht geschehen soll, die die Prüfung nicht besteht.</p>
+<h2>Warum das ein Unternehmen betrifft</h2>
+<p>Das häufigste Szenario ist kein technischer Angriff, sondern gewöhnlicher Betrug: Ein Kunde erhält „Ihre“ Rechnung mit einer anderen Kontonummer, oder ein Kollege „Ihre“ E-Mail mit einer Zahlungsaufforderung. Ohne Schutz kommt eine solche Nachricht durch und trägt Ihre Marke. Die zweite Folge ist die Zustellbarkeit: Große Mailanbieter stellen nicht authentifizierte Nachrichten immer häufiger in den Spam, und Google und Yahoo verlangen seit 2024 von Massenversendern SPF, DKIM und DMARC.</p>
+<h2>SPF: die Liste erlaubter Server</h2>
+<p>SPF (Sender Policy Framework) ist ein TXT-Eintrag, der die Server aufführt, die für die Domain E-Mails senden dürfen. Er sieht zum Beispiel so aus:</p>
+<pre><code>v=spf1 include:_spf.google.com include:spf.ihr-newsletter.de -all</code></pre>
+<p>Das Ende des Eintrags legt fest, was mit allen anderen geschieht: <code>-all</code> bedeutet „ablehnen“, <code>~all</code> „als verdächtig markieren“. Eine Domain darf nur einen SPF-Eintrag haben, und dessen Auswertung darf nicht mehr als 10 DNS-Abfragen auslösen, sonst ist er ungültig. Das ist ein häufiger Fehler bei Unternehmen, die nach und nach weitere Dienste hinzufügen.</p>
+<h2>DKIM: eine Signatur für jede Nachricht</h2>
+<p>DKIM (DomainKeys Identified Mail) versieht jede ausgehende Nachricht mit einer kryptografischen Signatur. Der öffentliche Schlüssel liegt im DNS unter einem sogenannten Selektor, zum Beispiel <code>google._domainkey.ihrefirma.de</code>. Der Empfänger prüft damit, dass die Nachricht wirklich von einem berechtigten Server stammt und unterwegs nicht verändert wurde. DKIM wird beim Mailanbieter aktiviert und bei jedem Dienst, der in Ihrem Namen E-Mails sendet, also auch beim Newsletter-Tool, CRM oder Rechnungssystem.</p>
+<h2>DMARC: Regel und Bericht</h2>
+<p>DMARC verknüpft SPF und DKIM mit der Adresse im Feld „Von“ und sagt dem Empfänger, was mit einer Nachricht geschehen soll, die die Prüfung nicht besteht:</p>
+<ul>
+<li><code>p=none</code> beobachtet nur und blockiert nichts,</li>
+<li><code>p=quarantine</code> verschiebt verdächtige Nachrichten in den Spam,</li>
+<li><code>p=reject</code> weist sie vollständig ab.</li>
+</ul>
+<pre><code>v=DMARC1; p=reject; rua=mailto:dmarc@ihrefirma.de</code></pre>
+<p>Viele Unternehmen haben DMARC auf <code>p=none</code> gesetzt und halten sich für geschützt. Das sind sie nicht: <code>p=none</code> ist eine Beobachtungsphase, kein Schutz. Die Adresse in <code>rua</code> erhält zusammenfassende Berichte darüber, wer für Ihre Domain E-Mails sendet, und genau diese Berichte erlauben einen sicheren Wechsel zu einer strengeren Regel.</p>
+<h2>Domains, die keine E-Mails senden</h2>
+<p>Eine häufige und leicht übersehene Lücke: eine Domain, von der nie E-Mails kommen, etwa eine zweite Markendomain, eine alte Domain oder eine Kampagnendomain. Ohne SPF und DMARC lässt sie sich genauso missbrauchen wie die Hauptdomain. Die Lösung sind zwei Zeilen im DNS:</p>
+<pre><code>v=spf1 -all
+v=DMARC1; p=reject</code></pre>
+<h2>So prüfen Sie die Einträge</h2>
+<p>Den Stand prüfen Sie in der Kommandozeile oder mit einem beliebigen DNS-Tool im Web:</p>
+<pre><code>nslookup -type=txt ihrefirma.de
+nslookup -type=txt _dmarc.ihrefirma.de</code></pre>
+<p>Der erste Befehl zeigt SPF, der zweite DMARC. DKIM prüfen Sie anhand des Selektors, den Ihnen der Mailanbieter nennt, oder im Header einer empfangenen Nachricht (<code>DKIM-Signature: … s=selektor</code>).</p>
+<h2>Vorgehen bei der Einrichtung</h2>
+<ol>
+<li>alle Dienste auflisten, die für Ihre Domain E-Mails senden,</li>
+<li>einen SPF-Eintrag erstellen, der sie abdeckt und unter 10 Abfragen bleibt,</li>
+<li>DKIM für jeden dieser Dienste aktivieren,</li>
+<li>DMARC auf <code>p=none</code> mit einer Adresse für Berichte setzen,</li>
+<li>einige Wochen die Berichte lesen und vergessene Absender ergänzen,</li>
+<li>zu <code>p=quarantine</code> und danach zu <code>p=reject</code> wechseln,</li>
+<li>auch Domains absichern, die keine E-Mails senden.</li>
+</ol>
+<h2>Was SIGEL davon prüft</h2>
+<p>SIGEL Web Intelligence liest die öffentlichen DNS-Einträge der Domain und gibt im Report an, ob SPF gültig ist, welche Regel DMARC verwendet, ob DKIM gefunden wurde und was das für das Missbrauchsrisiko der Domain bedeutet. Die Prüfung ist passiv: Der Report sendet nichts und testet nichts, er liest nur, was öffentlich verfügbar ist. Der Befund wird zusammen mit Technik, UX und Kommunikation in die priorisierte Roadmap eingeordnet.</p>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">199 €</div><p class="order-sub">Ein qualitätsgeprüfter PDF-Report für eine konkrete URL. Technik, SEO, UX, Barrierefreiheit, Kommunikation, Vertrauen, KI-Suche (GEO) und eine priorisierte Roadmap. Lieferung in der Regel innerhalb von 24 Stunden an Werktagen nach Zahlungseingang.</p><div class="order-tags"><span>Umfassendes Website-Audit</span><span>Lieferung in 24 Std.</span><span>Qualitätskontrolle</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/de/#order">Weiter zur Bestellung</a></div></div></section>
+{% endblock %}

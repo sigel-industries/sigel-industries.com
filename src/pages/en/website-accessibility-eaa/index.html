@@ -1,0 +1,144 @@
+---
+url: /en/website-accessibility-eaa/
+lang: en
+title: 'European Accessibility Act: What Your E-shop Must Meet | SIGEL'
+description: 'The European Accessibility Act applies to e-shops since 28 June 2025. Who it covers, the microenterprise exemption, what to meet and how to check it.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /pristupnost-e-shopu-zakon/
+  sk: /sk/pristupnost-e-shopu-zakon/
+  en: /en/website-accessibility-eaa/
+  de: /de/barrierefreiheit-bfsg/
+og_type: article
+og_title: 'European Accessibility Act: What Your E-shop Must Meet | SIGEL'
+og_description: 'The European Accessibility Act applies to e-shops since 28 June 2025. Who it covers, the microenterprise exemption, what to meet and how to check it.'
+og_image_alt: 'SIGEL Web Intelligence — European Accessibility Act: what it means for your e-shop'
+twitter_title: 'European Accessibility Act: What Your E-shop Must Meet | SIGEL'
+twitter_description: 'The European Accessibility Act applies to e-shops since 28 June 2025. Who it covers, the microenterprise exemption, what to meet and how to check it.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "Company ID",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Prague",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/en/website-accessibility-eaa/#webpage",
+      "url": "https://sigel-industries.com/en/website-accessibility-eaa/",
+      "name": "European Accessibility Act: What Your E-shop Must Meet | SIGEL",
+      "description": "The European Accessibility Act applies to e-shops since 28 June 2025. Who it covers, the microenterprise exemption, what to meet and how to check it.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/en/website-accessibility-eaa/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "European Accessibility Act: what it means for your e-shop",
+          "item": "https://sigel-industries.com/en/website-accessibility-eaa/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}Website accessibility{% endblock %}
+{% block guide_title %}European Accessibility Act: what it means for your e-shop{% endblock %}
+{% block guide_lead %}Since 28 June 2025, online shops selling to consumers in the EU must meet accessibility requirements. Who is covered, what the website must meet and how to find out where you stand.{% endblock %}
+{% block guide_body %}
+<p>The European Accessibility Act (EAA, Directive (EU) 2019/882) sets common accessibility requirements for selected products and services across the EU. Member states transposed it into their own laws, and the requirements apply since 28 June 2025. E-commerce is one of the regulated services. For online shops this means accessibility is no longer a voluntary “nice to have” but an obligation with market surveillance and penalties.</p>
+<h2>Who it covers</h2>
+<p>The EAA applies to e-commerce services for consumers: classic online shops, sellers on marketplaces and similar services where a contract is concluded at a distance. It also covers, for example, banking services, e-books, electronic communications and passenger transport services. The decisive factor is the customer, not where the company is based: a business outside the EU that sells online to consumers in the EU is covered too.</p>
+<p>Two important limits:</p>
+<ul>
+<li><strong>Microenterprises providing services are exempt.</strong> A microenterprise has fewer than 10 employees and an annual turnover or balance sheet total of no more than €2 million. The exemption applies to services, not to products.</li>
+<li><strong>Pure B2B is out of scope.</strong> The obligations concern services for consumers. A shop that sells exclusively to businesses is not covered, but a mixed shop open to consumers is.</li>
+</ul>
+<h2>What the website must meet</h2>
+<p>The directive does not list individual website elements. It requires the service to be perceivable, operable, understandable and robust for people with disabilities. In practice, compliance is assessed against the harmonised standard EN 301 549, which for websites refers to WCAG 2.1 at level AA. The newer version of the standard moves to WCAG 2.2, so it makes sense to build to that already. Typically this means:</p>
+<ul>
+<li>sufficient contrast of text and controls,</li>
+<li>alternative text for product images and icons,</li>
+<li>labelled form fields and understandable error messages,</li>
+<li>the whole purchase operable by keyboard, including cart and checkout,</li>
+<li>a logical heading structure and code that screen readers can read,</li>
+<li>touch targets on mobile that are large enough and well separated,</li>
+<li>no content that flashes or cannot be stopped.</li>
+</ul>
+<p>The service provider must also publish information on how the service meets the accessibility requirements, typically in the terms and conditions or in a separate accessibility statement.</p>
+<h2>Penalties and supervision</h2>
+<p>Penalties are not set by the directive itself but by each member state, and each country has its own market surveillance authority. The range is wide: in Germany fines go up to €100,000, in the Czech Republic up to CZK 10 million. Transitional rules apply to services already in place: contracts concluded before 28 June 2025 may continue unchanged at most until 28 June 2030. A new or redesigned shop, however, must follow the new rules immediately.</p>
+<h2>Why it is not just a legal obligation</h2>
+<p>An accessible shop is easier to use for everyone: older customers, people on a phone in bright sunlight, users on a slow connection, and search engines. Unreadable contrast, a button without a label or a form that does not say what is wrong costs orders even if no authority ever checks.</p>
+<h2>How to find out where your website stands</h2>
+<p>Some requirements can be measured automatically: contrast, missing alternative text, field labels, touch target size or heading structure. Others, such as operating the whole purchase by keyboard or the clarity of error messages, need a manual test. An automated tool therefore never confirms compliance on its own, but it quickly shows the worst problems and their extent.</p>
+<p>SIGEL Web Intelligence measures accessibility as one area of the report: contrast of specific elements with the measured ratio, touch targets on mobile, labels, alternative text and Lighthouse results. Every finding has evidence and a location on the page and is ordered in a priority roadmap together with technical health, UX and communication. The report is not a legal opinion or a certificate of conformity, but a basis that tells you what to fix first. More on the other report areas is in the guide <a href="/en/website-audit/">Comprehensive website audit</a>.</p>
+<h2>What to do first</h2>
+<ol>
+<li>check whether you are a microenterprise and whether you sell to consumers,</li>
+<li>measure the website and find the most serious barriers,</li>
+<li>fix contrast, form labels and alternative text, as they are the most common and cheapest,</li>
+<li>go through the whole purchase by keyboard, from product listing to payment,</li>
+<li>add accessibility information to your terms or an accessibility statement,</li>
+<li>for larger changes, have the result verified by an accessibility specialist.</li>
+</ol>
+<p class="guide-note">This text is for information only and does not replace legal advice. It is based on Directive (EU) 2019/882; the exact obligations, authorities and penalties are set by the national law of the country where you sell.</p>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">199 €</div><p class="order-sub">A quality-checked PDF report for a specific URL. Technical health, SEO, UX, accessibility, communication, trust, AI search (GEO) and a prioritised roadmap. Normally delivered within 24 hours on business days after payment is confirmed.</p><div class="order-tags"><span>Comprehensive website audit</span><span>24h delivery</span><span>Quality check</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/en/#order">Continue to order</a></div></div></section>
+{% endblock %}

@@ -66,6 +66,10 @@ chrome:
     - GEO und KI-Suche
   - - /de/marken-und-kundenarchetypen/
     - Marken- und Kundenarchetypen
+  - - /de/spf-dkim-dmarc/
+    - SPF, DKIM und DMARC
+  - - /de/barrierefreiheit-bfsg/
+    - Barrierefreiheit nach BFSG
   nav_products:
   - - /de/preise/
     - Preise
@@ -252,6 +256,8 @@ guide:
     /de/website-audit-agentur-tools-oder-sigel/: Vergleich
     /de/geo-ki-suche/: KI-Suche
     /de/marken-und-kundenarchetypen/: Marke
+    /de/spf-dkim-dmarc/: Sicherheit
+    /de/barrierefreiheit-bfsg/: Recht
   author_label: Autor
   author_role: Gründer der Sigel s.r.o.
   facts:
@@ -290,6 +296,12 @@ guide:
   - - /de/marken-und-kundenarchetypen/
     - Marken- und Kundenarchetypen
     - 'Zwölf Markenarchetypen, zehn Kundentypen und warum eine Website schlechter verkauft, wenn beide nicht zusammenpassen.'
+  - - /de/spf-dkim-dmarc/
+    - SPF, DKIM und DMARC
+    - 'Wer E-Mails in Ihrem Namen senden darf, wie Sie die DNS-Einträge prüfen und Schritt für Schritt einrichten.'
+  - - /de/barrierefreiheit-bfsg/
+    - Barrierefreiheit nach BFSG
+    - 'Wen das BFSG seit Juni 2025 betrifft, die Ausnahme für Kleinstunternehmen, Bußgelder und wie Sie den Stand prüfen.'
 home_compare:
   tag: Vergleich
   h2:
