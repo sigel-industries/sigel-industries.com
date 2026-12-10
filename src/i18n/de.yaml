@@ -70,6 +70,10 @@ chrome:
     - SPF, DKIM und DMARC
   - - /de/barrierefreiheit-bfsg/
     - Barrierefreiheit nach BFSG
+  - - /de/website-audit-fuer-agenturen/
+    - Website-Audit für Agenturen
+  - - /de/website-relaunch-checkliste/
+    - Website-Relaunch-Checkliste
   nav_products:
   - - /de/preise/
     - Preise
@@ -258,6 +262,8 @@ guide:
     /de/marken-und-kundenarchetypen/: Marke
     /de/spf-dkim-dmarc/: Sicherheit
     /de/barrierefreiheit-bfsg/: Recht
+    /de/website-audit-fuer-agenturen/: Agenturen
+    /de/website-relaunch-checkliste/: Redesign
   author_label: Autor
   author_role: Gründer der Sigel s.r.o.
   facts:
@@ -302,6 +308,12 @@ guide:
   - - /de/barrierefreiheit-bfsg/
     - Barrierefreiheit nach BFSG
     - 'Wen das BFSG seit Juni 2025 betrifft, die Ausnahme für Kleinstunternehmen, Bußgelder und wie Sie den Stand prüfen.'
+  - - /de/website-audit-fuer-agenturen/
+    - Website-Audit für Agenturen
+    - 'Wie Agenturen ein Audit für Akquise, Relaunch-Briefing und Kampagnen nutzen, was der Report enthält und wo die Grenzen liegen.'
+  - - /de/website-relaunch-checkliste/
+    - Website-Relaunch-Checkliste
+    - '40 Punkte vor dem Relaunch: Daten, SEO und Weiterleitungen, Inhalte, Conversion, Technik und Launch.'
 home_compare:
   tag: Vergleich
   h2:

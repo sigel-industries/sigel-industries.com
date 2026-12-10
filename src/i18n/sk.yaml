@@ -70,6 +70,12 @@ chrome:
     - GEO a AI vyhľadávanie
   - - /sk/archetypy-znacky-a-zakaznikov/
     - Archetypy značky a zákazníkov
+  - - /sk/audit-webu-pre-agentury/
+    - Audit webu pre agentúry
+  - - /sk/web-neprinasa-dopyty/
+    - Web neprináša dopyty
+  - - /sk/checklist-pred-redizajnom/
+    - Checklist pred redizajnom
   nav_products:
   - - /sk/cennik/
     - Cenník
@@ -256,6 +262,9 @@ guide:
     /sk/spf-dkim-dmarc/: Bezpečnosť
     /sk/geo-ai-vyhledavani/: AI vyhľadávanie
     /sk/archetypy-znacky-a-zakaznikov/: Značka
+    /sk/audit-webu-pre-agentury/: Agentúry
+    /sk/web-neprinasa-dopyty/: Konverzie
+    /sk/checklist-pred-redizajnom/: Redizajn
   author_label: Autor
   author_role: Zakladateľ Sigel s.r.o.
   facts:
@@ -300,6 +309,15 @@ guide:
   - - /sk/archetypy-znacky-a-zakaznikov/
     - Archetypy značky a zákazníkov
     - 'Dvanásť archetypov značky, desať zákazníckych typov a prečo web predáva horšie, keď spolu nesedia.'
+  - - /sk/audit-webu-pre-agentury/
+    - Audit webu pre agentúry
+    - 'Ako audit použiť pri získaní klienta, pred redizajnom aj kampaňou, čo report obsahuje a kde sú jeho hranice.'
+  - - /sk/web-neprinasa-dopyty/
+    - Web neprináša dopyty
+    - 'Štyri miesta, kde sa dopyty strácajú: návštevnosť, nesprávni ľudia, nikto nenapíše, alebo správa nedorazí.'
+  - - /sk/checklist-pred-redizajnom/
+    - Checklist pred redizajnom
+    - '40 bodov, ktoré overiť pred redizajnom: dáta, SEO a presmerovania, obsah, konverzie, technika a spustenie.'
 home_compare:
   tag: Porovnanie
   h2:

@@ -1,0 +1,164 @@
+---
+url: /audit-webu-pro-agentury/
+lang: cs
+title: 'Audit webu pro agentury: podklad pro klienta za 24 h | SIGEL'
+description: 'Jak agentura využije audit webu při získání klienta, před redesignem i v kampani. Co report obsahuje, jak s ním pracovat a kdy se nevyplatí.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /audit-webu-pro-agentury/
+  sk: /sk/audit-webu-pre-agentury/
+  en: /en/website-audit-for-agencies/
+  de: /de/website-audit-fuer-agenturen/
+og_type: article
+og_title: 'Audit webu pro agentury: podklad pro klienta za 24 h | SIGEL'
+og_description: 'Jak agentura využije audit webu při získání klienta, před redesignem i v kampani. Co report obsahuje, jak s ním pracovat a kdy se nevyplatí.'
+og_image_alt: 'SIGEL Web Intelligence — Audit webu pro agentury: z prvního dojmu na podklad s důkazy'
+twitter_title: 'Audit webu pro agentury: podklad pro klienta za 24 h | SIGEL'
+twitter_description: 'Jak agentura využije audit webu při získání klienta, před redesignem i v kampani. Co report obsahuje, jak s ním pracovat a kdy se nevyplatí.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "IČO",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Praha",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/audit-webu-pro-agentury/#webpage",
+      "url": "https://sigel-industries.com/audit-webu-pro-agentury/",
+      "name": "Audit webu pro agentury: podklad pro klienta za 24 h | SIGEL",
+      "description": "Jak agentura využije audit webu při získání klienta, před redesignem i v kampani. Co report obsahuje, jak s ním pracovat a kdy se nevyplatí.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "cs"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/audit-webu-pro-agentury/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Audit webu pro agentury: z prvního dojmu na podklad s důkazy",
+          "item": "https://sigel-industries.com/audit-webu-pro-agentury/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}Pro agentury{% endblock %}
+{% block guide_title %}Audit webu pro agentury: z prvního dojmu na podklad s důkazy{% endblock %}
+{% block guide_lead %}Agentura potřebuje znát stav klientského webu dřív, než nacení redesign, SEO nebo kampaň. Jak k tomu použít externí audit, co od něj čekat a kde jsou jeho hranice.{% endblock %}
+{% block guide_body %}
+<p>Většina agentur dělá první diagnostiku klientského webu ručně: projde stránky, pustí Lighthouse, otevře Search Console, pokud k ní dostane přístup, a z dojmů sestaví doporučení. Trvá to hodiny, výsledek se liší podle toho, kdo ho dělal, a klient ho často bere jako názor, ne jako fakt. Externí audit s naměřenými daty tuhle fázi zkrátí a dá jí váhu, kterou názor agentury sám nemá.</p>
+<h2>Kdy agentura audit webu potřebuje</h2>
+<p>Audit se vyplatí ve chvílích, kdy se rozhoduje o rozsahu práce a rozpočtu:</p>
+<ul>
+<li><strong>před první nabídkou novému klientovi:</strong> místo obecné prezentace přinesete konkrétní nálezy z jeho webu,</li>
+<li><strong>před redesignem:</strong> víte, co na starém webu funguje a co se nesmí ztratit, a zadání stojí na datech,</li>
+<li><strong>před spuštěním kampaně:</strong> ověříte, že web návštěvnost unese, formulář funguje a mobil neztrácí poptávky,</li>
+<li><strong>při převzetí klienta po jiné agentuře:</strong> zdokumentujete výchozí stav, než za něj začnete odpovídat,</li>
+<li><strong>při obhajobě rozpočtu:</strong> klient vidí, proč navrhujete právě tyto kroky a v jakém pořadí.</li>
+</ul>
+<h2>Co audit agentuře ušetří</h2>
+<p>Nejde jen o čas. Ruční diagnostika od nuly má tři slabiny: je drahá, nedá se snadno opakovat a klient ji těžko ověří. Report s naměřenými hodnotami, konkrétními prvky na stránce a časem měření řeší všechny tři. Senior konzultant pak nemusí trávit hodiny sběrem dat a může se věnovat tomu, co umí jen člověk: výkladu, strategii a návrhu řešení.</p>
+<p>Druhý přínos je neutralita. Když agentura sama řekne, že starý web je špatný, klient může mít pocit, že si hledá zakázku. Externí report s důkazy tenhle konflikt zájmů zmírní: nálezy nejsou názor agentury, ale měření, které si klient může nechat ověřit.</p>
+<h2>Co report SIGEL obsahuje</h2>
+<p>SIGEL Web Intelligence je PDF report pro jednu URL, který pokrývá 11 oblastí najednou:</p>
+<ul>
+<li>výkon a Core Web Vitals na desktopu i mobilu,</li>
+<li>indexaci a SEO: robots.txt, sitemapu, canonical, metadata a nadpisy,</li>
+<li>odkazy a výzvy k akci, včetně nefunkčních,</li>
+<li>přístupnost s naměřeným kontrastem a dotykovými cíli,</li>
+<li>bezpečnostní signály: HTTPS, TLS, hlavičky, SPF, DKIM a DMARC, známé zranitelnosti knihoven,</li>
+<li>UX a mobilní použitelnost,</li>
+<li>komunikaci nabídky a důvěru,</li>
+<li>připravenost na AI vyhledávání (GEO),</li>
+<li>archetyp značky a publika s pravidly tónu komunikace,</li>
+<li>manažerské shrnutí a roadmapu dopad × náročnost,</li>
+<li>důkazní appendix s časem měření.</li>
+</ul>
+<p>Report prochází kontrolou kvality automatického výstupu a je k dispozici v češtině nebo slovenštině, angličtině a němčině. Pro agenturu se zahraničními klienty to znamená, že stejný podklad dostane v jazyce klienta. Podrobný přehled je v průvodci <a href="/audit-webu/">Komplexní audit webu</a>.</p>
+<h2>Jak s reportem pracovat</h2>
+<p>Report není hotová nabídka. Je to vstup, ze kterého agentura nabídku staví. V praxi funguje tento postup:</p>
+<ol>
+<li><strong>Objednejte report před schůzkou.</strong> Do poznámky k objednávce napište kontext: co klient řeší, jaký má cíl a co chystáte. Dodání je zpravidla do 24 hodin v pracovních dnech od připsání platby.</li>
+<li><strong>Vyberte tři až pět nálezů s největším dopadem.</strong> Roadmapa je seřazená podle dopadu a náročnosti, takže výběr je rychlý. Klient si zapamatuje pět konkrétních věcí, ne padesát.</li>
+<li><strong>Přeložte nálezy do práce.</strong> Každý nález má místo na stránce a důkaz. Z toho se dá odhadnout pracnost a nacenit konkrétní krok, ne obecný „balíček optimalizace“.</li>
+<li><strong>Doplňte, co automat neumí.</strong> Znalost oboru, konkurence, interních procesů klienta a jeho rozpočtu. Tady je hodnota agentury.</li>
+<li><strong>Zopakujte měření po realizaci.</strong> Nový report po změnách ukáže, co se zlepšilo. Pro klienta je to nejsilnější argument pro pokračování spolupráce.</li>
+</ol>
+<h2>Kde jsou hranice automatického auditu</h2>
+<p>Úplná upřímnost se agentuře vyplatí víc než přehnané sliby, protože za výsledek před klientem ručí ona:</p>
+<ul>
+<li>report hodnotí web jako celek, ne každou z tisíců produktových stránek velkého e-shopu zvlášť,</li>
+<li>nenahrazuje uživatelské testování ani rozhovory se zákazníky,</li>
+<li>nevidí do Google Analytics ani Search Console klienta, měří to, co je veřejně dostupné,</li>
+<li>přístupnost měří automaticky; ovládání celého nákupu klávesnicí nebo srozumitelnost chybových hlášek je potřeba otestovat ručně,</li>
+<li>neimplementuje: říká, co opravit a v jakém pořadí, samotné úpravy dělá agentura nebo vývojář.</li>
+</ul>
+<h2>Kolik to stojí a jak to nacenit klientovi</h2>
+<p>Jeden report stojí 4 980 Kč, bez předplatného a bez skrytých položek. Samotný SEO audit od agentury se v Česku podle velikosti webu běžně pohybuje v desítkách tisíc korun a pokrývá jen jednu z oblastí. Agentura tedy může report použít dvěma způsoby: jako interní podklad, ze kterého sestaví vlastní doporučení, nebo jako součást placené úvodní analýzy pro klienta. Srovnání rozsahu a ceny je v průvodci <a href="/audit-webu-agentura-nastroje-nebo-sigel/">Agentura, nástroje, nebo SIGEL</a>.</p>
+<p>Pokud potřebujete reporty pro více klientů pravidelně, napište na <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a> a domluvíme podmínky opakované spolupráce i formu výstupu.</p>
+<h2>Časté otázky</h2>
+<div class="faq-list">
+<details><summary>Můžeme report předat klientovi? <span>+</span></summary><p>Ano, report je určený k tomu, aby se podle něj rozhodovalo. Formu výstupu pro opakovanou spolupráci s agenturou domlouváme individuálně.</p></details>
+<details><summary>Potřebujete přístup do Search Console nebo Analytics klienta? <span>+</span></summary><p>Ne. Report měří veřejně dostupná data o webu. Stačí URL a kontext v poznámce k objednávce.</p></details>
+<details><summary>Jak rychle report dostaneme? <span>+</span></summary><p>Zpravidla do 24 hodin v pracovních dnech od připsání platby. Před schůzkou s klientem je proto dobré objednat s rezervou jednoho pracovního dne.</p></details>
+<details><summary>Hodí se audit i pro weby, které jsme sami postavili? <span>+</span></summary><p>Ano. Externí kontrola před předáním nebo po spuštění odhalí slepá místa, která tým po měsících práce na projektu přestane vidět.</p></details>
+</div>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">4 980 Kč</div><p class="order-sub">PDF report s kontrolou kvality pro konkrétní URL. Technika, SEO, UX, přístupnost, komunikace, důvěra, AI vyhledávání (GEO) a prioritní roadmapa. Dodání zpravidla do 24 hodin v pracovních dnech od připsání platby.</p><div class="order-tags"><span>Komplexní audit webu</span><span>24 h dodání</span><span>Kontrola kvality</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/#order">Přejít k objednávce</a></div></div></section>
+{% endblock %}

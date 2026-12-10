@@ -1,0 +1,160 @@
+---
+url: /web-neprinasi-poptavky/
+lang: cs
+title: 'Web nepřináší poptávky? Diagnostika ve 4 krocích | SIGEL'
+description: 'Proč web nepřináší poptávky: chybí návštěvnost, chodí špatní lidé, nikdo neodešle formulář, nebo poptávky nedorazí? Jak zjistit, kde se ztrácejí.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /web-neprinasi-poptavky/
+  sk: /sk/web-neprinasa-dopyty/
+og_type: article
+og_title: 'Web nepřináší poptávky? Diagnostika ve 4 krocích | SIGEL'
+og_description: 'Proč web nepřináší poptávky: chybí návštěvnost, chodí špatní lidé, nikdo neodešle formulář, nebo poptávky nedorazí? Jak zjistit, kde se ztrácejí.'
+og_image_alt: 'SIGEL Web Intelligence — Web nepřináší poptávky: kde přesně se ztrácejí'
+twitter_title: 'Web nepřináší poptávky? Diagnostika ve 4 krocích | SIGEL'
+twitter_description: 'Proč web nepřináší poptávky: chybí návštěvnost, chodí špatní lidé, nikdo neodešle formulář, nebo poptávky nedorazí? Jak zjistit, kde se ztrácejí.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "IČO",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Praha",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/web-neprinasi-poptavky/#webpage",
+      "url": "https://sigel-industries.com/web-neprinasi-poptavky/",
+      "name": "Web nepřináší poptávky? Diagnostika ve 4 krocích | SIGEL",
+      "description": "Proč web nepřináší poptávky: chybí návštěvnost, chodí špatní lidé, nikdo neodešle formulář, nebo poptávky nedorazí? Jak zjistit, kde se ztrácejí.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "cs"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/web-neprinasi-poptavky/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Web nepřináší poptávky: kde přesně se ztrácejí",
+          "item": "https://sigel-industries.com/web-neprinasi-poptavky/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}Web bez poptávek{% endblock %}
+{% block guide_title %}Web nepřináší poptávky: kde přesně se ztrácejí{% endblock %}
+{% block guide_lead %}„Web nic nepřináší“ může znamenat čtyři úplně odlišné problémy a každý se řeší jinak. Než začnete měnit design nebo platit kampaň, zjistěte, ve kterém kroku se poptávky ztrácejí.{% endblock %}
+{% block guide_body %}
+<p>Když web nepřináší poptávky, první reakce bývá redesign nebo víc peněz do reklamy. Obojí je drahé a obojí často míjí cíl, protože problém je jinde. Poptávka musí projít čtyřmi kroky: člověk musí web najít, musí to být ten správný člověk, musí se rozhodnout napsat a jeho zpráva musí dorazit. Stačí, aby selhal jeden z nich.</p>
+<h2>Krok 1: Chodí na web vůbec někdo?</h2>
+<p>Začněte čísly, ne dojmy. V Google Analytics nebo jiném měření zjistěte, kolik lidí za měsíc web navštíví, a v Google Search Console, kolikrát se web zobrazil ve vyhledávání a kolikrát na něj někdo klikl.</p>
+<ul>
+<li><strong>Málo zobrazení ve vyhledávání:</strong> Google web nezná nebo ho nepovažuje za relevantní. Zkontrolujte indexaci, sitemapu, <code>robots.txt</code> a jestli stránky nemají <code>noindex</code>.</li>
+<li><strong>Hodně zobrazení, málo kliknutí:</strong> web se ukazuje, ale nikoho neláká. Typicky na nízkých pozicích nebo s nadpisy a popisy, které neříkají nic konkrétního.</li>
+<li><strong>Návštěvnost klesla náhle:</strong> hledejte změnu. Nový web bez přesměrování starých adres, smazané stránky, výpadek měření po změně cookie lišty.</li>
+</ul>
+<p>Pokud na web nikdo nechodí, problém není v textech ani designu. Je ve viditelnosti a řeší se SEO, obsahem nebo placenou návštěvností.</p>
+<h2>Krok 2: Chodí ti správní lidé?</h2>
+<p>Návštěvnost může být vysoká a přitom k ničemu. Podívejte se, na jaké dotazy web ve vyhledávání vychází a odkud lidé přicházejí. Typické chyby:</p>
+<ul>
+<li>web se zobrazuje na informační dotazy („co je…“, „jak na…“) a chodí na něj studenti a kutilové, ne zákazníci,</li>
+<li>reklama cílí příliš široce nebo slibuje něco jiného, než web nabízí,</li>
+<li>návštěvnost je z jiné země nebo z jiného segmentu, než pro který firma pracuje,</li>
+<li>chybí stránky pro konkrétní služby, a tak lidé, kteří hledají přesně vaši službu, končí u konkurence.</li>
+</ul>
+<p>Řešením nejsou obecné úpravy webu, ale stránky a kampaně, které odpovídají tomu, co hledá skutečný zákazník.</p>
+<h2>Krok 3: Rozhodnou se napsat?</h2>
+<p>Správný člověk je na webu, ale poptávku neodešle. Tady leží nejčastější problémy, které podrobně rozebírá průvodce <a href="/proc-web-nekonvertuje/">Proč web nekonvertuje</a>. Ve zkratce:</p>
+<ul>
+<li>není hned jasné, co firma nabízí a pro koho,</li>
+<li>chybí důkazy: reference, konkrétní čísla, lidé za firmou, kontaktní údaje,</li>
+<li>výzva k akci neodpovídá tomu, jak daleko je návštěvník v rozhodování,</li>
+<li>na mobilu je cesta k poptávce horší než na desktopu,</li>
+<li>formulář chce příliš mnoho údajů nebo nefunguje.</li>
+</ul>
+<p>Vyplatí se zkusit to sami: otevřete web na mobilu, najděte službu, kterou chcete prodat, a pošlete si poptávku. Stopněte si čas a zapište každé místo, kde jste zaváhali.</p>
+<h2>Krok 4: Dorazí poptávka, kam má?</h2>
+<p>Tenhle krok firmy přehlížejí nejčastěji, a přitom je nejlevnější na opravu. Zákazník formulář odešle, ale zpráva se nikdy nedostane k obchodníkovi. Příčiny bývají technické:</p>
+<ul>
+<li><strong>notifikace z formuláře padají do spamu</strong>, protože doména nemá správně nastavené SPF, DKIM a DMARC (podrobně v průvodci <a href="/spf-dkim-dmarc/">SPF, DKIM a DMARC</a>),</li>
+<li>formulář odesílá na adresu, kterou už nikdo nečte, například bývalého zaměstnance,</li>
+<li>plugin formuláře přestal fungovat po aktualizaci a zprávy se nikam neukládají,</li>
+<li>ochrana proti spamu blokuje i skutečné lidi,</li>
+<li>chybí potvrzení pro zákazníka, a tak neví, jestli zpráva odešla, a odejde ke konkurenci.</li>
+</ul>
+<p>Test trvá pět minut: pošlete poptávku přes vlastní formulář z osobního e-mailu a sledujte, kdy a kam dorazí. Opakujte to po každé aktualizaci webu.</p>
+<h2>Jak to ověřit bez odhadů</h2>
+<p>Kroky 1 a 2 ukáže Search Console a analytika, pokud jsou správně nastavené. Kroky 3 a 4 vyžadují pohled zvenku. Externí audit webu změří, co uvidí návštěvník, a doplní věci, které se zevnitř nevidí: rychlost na mobilu, nefunkční odkazy a výzvy k akci, srozumitelnost nabídky, důkazy důvěry a nastavení e-mailové domény.</p>
+<p>SIGEL Web Intelligence to dělá v jednom reportu pro konkrétní URL: technika, SEO, UX, přístupnost, komunikace nabídky, důvěra a bezpečnostní signály včetně SPF, DKIM a DMARC. Nálezy jsou seřazené v roadmapě podle dopadu a náročnosti, takže víte, kterým krokem začít. Co všechno audit pokrývá, popisuje průvodce <a href="/audit-webu/">Komplexní audit webu</a>.</p>
+<h2>Co udělat jako první</h2>
+<ol>
+<li>ověřit, že poptávky z formuláře opravdu dorazí (krok 4),</li>
+<li>v Search Console zjistit, jestli a na co se web zobrazuje (kroky 1 a 2),</li>
+<li>projít cestu k poptávce na mobilu očima nového zákazníka (krok 3),</li>
+<li>opravit nejlevnější a nejzávažnější problém dřív, než se pustíte do redesignu nebo kampaně,</li>
+<li>po změně měřit znovu a porovnat.</li>
+</ol>
+<h2>Časté otázky</h2>
+<div class="faq-list">
+<details><summary>Pomůže redesign, když web nepřináší poptávky? <span>+</span></summary><p>Jen pokud je problém v kroku 3 a jde o celkovou strukturu webu. Když chybí návštěvnost nebo poptávky nedorazí kvůli technice, nový design nepomůže. Proto se vyplatí nejdřív zjistit, kde se poptávky ztrácejí.</p></details>
+<details><summary>Kolik poptávek by měl web přinášet? <span>+</span></summary><p>Obecné číslo neexistuje, záleží na oboru, ceně služby a návštěvnosti. Důležitější je trend a poměr poptávek k relevantním návštěvám. Pokud klesá, něco se změnilo.</p></details>
+<details><summary>Jak poznám, že poptávky padají do spamu? <span>+</span></summary><p>Pošlete si testovací poptávku z Gmailu a ze Seznamu a zkontrolujte, jestli dorazila do doručené pošty. Zkontrolujte také DMARC záznam domény a zda služba, která formulář odesílá, je v SPF.</p></details>
+</div>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">4 980 Kč</div><p class="order-sub">PDF report s kontrolou kvality pro konkrétní URL. Technika, SEO, UX, přístupnost, komunikace, důvěra, AI vyhledávání (GEO) a prioritní roadmapa. Dodání zpravidla do 24 hodin v pracovních dnech od připsání platby.</p><div class="order-tags"><span>Komplexní audit webu</span><span>24 h dodání</span><span>Kontrola kvality</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/#order">Přejít k objednávce</a></div></div></section>
+{% endblock %}

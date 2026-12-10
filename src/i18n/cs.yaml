@@ -70,6 +70,12 @@ chrome:
     - GEO a AI vyhledávání
   - - /archetypy-znacky-a-zakazniku/
     - Archetypy značky a zákazníků
+  - - /audit-webu-pro-agentury/
+    - Audit webu pro agentury
+  - - /web-neprinasi-poptavky/
+    - Web nepřináší poptávky
+  - - /checklist-pred-redesignem/
+    - Checklist před redesignem
   nav_products:
   - - /cenik/
     - Ceník
@@ -255,6 +261,9 @@ guide:
     /spf-dkim-dmarc/: Bezpečnost
     /geo-ai-vyhledavani/: AI vyhledávání
     /archetypy-znacky-a-zakazniku/: Značka
+    /audit-webu-pro-agentury/: Agentury
+    /web-neprinasi-poptavky/: Konverze
+    /checklist-pred-redesignem/: Redesign
   author_label: Autor
   author_role: Zakladatel Sigel s.r.o.
   facts:
@@ -299,6 +308,15 @@ guide:
   - - /archetypy-znacky-a-zakazniku/
     - Archetypy značky a zákazníků
     - 'Dvanáct archetypů značky, deset zákaznických typů a proč web prodává hůř, když spolu nesedí.'
+  - - /audit-webu-pro-agentury/
+    - Audit webu pro agentury
+    - 'Jak audit použít při získání klienta, před redesignem i kampaní, co report obsahuje a kde jsou jeho hranice.'
+  - - /web-neprinasi-poptavky/
+    - Web nepřináší poptávky
+    - 'Čtyři místa, kde se poptávky ztrácejí: návštěvnost, špatní lidé, nikdo nenapíše, nebo zpráva nedorazí.'
+  - - /checklist-pred-redesignem/
+    - Checklist před redesignem
+    - '40 bodů, které ověřit před redesignem: data, SEO a přesměrování, obsah, konverze, technika a spuštění.'
 home_compare:
   tag: Srovnání
   h2:

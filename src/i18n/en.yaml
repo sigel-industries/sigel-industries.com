@@ -70,6 +70,10 @@ chrome:
     - SPF, DKIM and DMARC
   - - /en/website-accessibility-eaa/
     - European Accessibility Act
+  - - /en/website-audit-for-agencies/
+    - Website audit for agencies
+  - - /en/website-redesign-checklist/
+    - Website redesign checklist
   nav_products:
   - - /en/pricing/
     - Pricing
@@ -256,6 +260,8 @@ guide:
     /en/brand-and-customer-archetypes/: Brand
     /en/spf-dkim-dmarc/: Security
     /en/website-accessibility-eaa/: Legislation
+    /en/website-audit-for-agencies/: Agencies
+    /en/website-redesign-checklist/: Redesign
   author_label: Author
   author_role: Founder of Sigel s.r.o.
   facts:
@@ -300,6 +306,12 @@ guide:
   - - /en/website-accessibility-eaa/
     - European Accessibility Act
     - 'Who the EAA covers since June 2025, the microenterprise exemption, what a website must meet and how to check it.'
+  - - /en/website-audit-for-agencies/
+    - Website audit for agencies
+    - 'How to use an audit to win clients, brief a redesign and protect a campaign, what the report covers and its limits.'
+  - - /en/website-redesign-checklist/
+    - Website redesign checklist
+    - '40 points to check before a redesign: data, SEO and redirects, content, conversion, tech and launch.'
 home_compare:
   tag: Comparison
   h2:

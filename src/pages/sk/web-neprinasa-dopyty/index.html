@@ -1,0 +1,160 @@
+---
+url: /sk/web-neprinasa-dopyty/
+lang: sk
+title: 'Web neprináša dopyty? Diagnostika v 4 krokoch | SIGEL'
+description: 'Prečo web neprináša dopyty: chýba návštevnosť, chodia nesprávni ľudia, nikto neodošle formulár, alebo dopyty nedorazia? Ako zistiť, kde sa strácajú.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /web-neprinasi-poptavky/
+  sk: /sk/web-neprinasa-dopyty/
+og_type: article
+og_title: 'Web neprináša dopyty? Diagnostika v 4 krokoch | SIGEL'
+og_description: 'Prečo web neprináša dopyty: chýba návštevnosť, chodia nesprávni ľudia, nikto neodošle formulár, alebo dopyty nedorazia? Ako zistiť, kde sa strácajú.'
+og_image_alt: 'SIGEL Web Intelligence — Web neprináša dopyty: kde presne sa strácajú'
+twitter_title: 'Web neprináša dopyty? Diagnostika v 4 krokoch | SIGEL'
+twitter_description: 'Prečo web neprináša dopyty: chýba návštevnosť, chodia nesprávni ľudia, nikto neodošle formulár, alebo dopyty nedorazia? Ako zistiť, kde sa strácajú.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "IČO",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Praha",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/sk/web-neprinasa-dopyty/#webpage",
+      "url": "https://sigel-industries.com/sk/web-neprinasa-dopyty/",
+      "name": "Web neprináša dopyty? Diagnostika v 4 krokoch | SIGEL",
+      "description": "Prečo web neprináša dopyty: chýba návštevnosť, chodia nesprávni ľudia, nikto neodošle formulár, alebo dopyty nedorazia? Ako zistiť, kde sa strácajú.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "sk"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/sk/web-neprinasa-dopyty/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/sk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Web neprináša dopyty: kde presne sa strácajú",
+          "item": "https://sigel-industries.com/sk/web-neprinasa-dopyty/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}Web bez dopytov{% endblock %}
+{% block guide_title %}Web neprináša dopyty: kde presne sa strácajú{% endblock %}
+{% block guide_lead %}„Web nič neprináša“ môže znamenať štyri úplne odlišné problémy a každý sa rieši inak. Skôr než začnete meniť dizajn alebo platiť kampaň, zistite, v ktorom kroku sa dopyty strácajú.{% endblock %}
+{% block guide_body %}
+<p>Keď web neprináša dopyty, prvá reakcia býva redizajn alebo viac peňazí do reklamy. Oboje je drahé a oboje často mieri vedľa, pretože problém je inde. Dopyt musí prejsť štyrmi krokmi: človek musí web nájsť, musí to byť ten správny človek, musí sa rozhodnúť napísať a jeho správa musí doraziť. Stačí, aby zlyhal jeden z nich.</p>
+<h2>Krok 1: Chodí na web vôbec niekto?</h2>
+<p>Začnite číslami, nie dojmami. V Google Analytics alebo inom meraní zistite, koľko ľudí za mesiac web navštívi, a v Google Search Console, koľkokrát sa web zobrazil vo vyhľadávaní a koľkokrát naň niekto klikol.</p>
+<ul>
+<li><strong>Málo zobrazení vo vyhľadávaní:</strong> Google web nepozná alebo ho nepovažuje za relevantný. Skontrolujte indexáciu, sitemapu, <code>robots.txt</code> a či stránky nemajú <code>noindex</code>.</li>
+<li><strong>Veľa zobrazení, málo kliknutí:</strong> web sa ukazuje, ale nikoho neláka. Typicky na nízkych pozíciách alebo s nadpismi a popismi, ktoré nehovoria nič konkrétne.</li>
+<li><strong>Návštevnosť náhle klesla:</strong> hľadajte zmenu. Nový web bez presmerovania starých adries, zmazané stránky, výpadok merania po zmene cookie lišty.</li>
+</ul>
+<p>Ak na web nikto nechodí, problém nie je v textoch ani dizajne. Je vo viditeľnosti a rieši sa SEO, obsahom alebo platenou návštevnosťou.</p>
+<h2>Krok 2: Chodia správni ľudia?</h2>
+<p>Návštevnosť môže byť vysoká a pritom zbytočná. Pozrite sa, na aké dopyty web vo vyhľadávaní vychádza a odkiaľ ľudia prichádzajú. Typické chyby:</p>
+<ul>
+<li>web sa zobrazuje na informačné otázky („čo je…“, „ako na…“) a chodia naň študenti a kutili, nie zákazníci,</li>
+<li>reklama cieli príliš široko alebo sľubuje niečo iné, než web ponúka,</li>
+<li>návštevnosť je z inej krajiny alebo z iného segmentu, než pre ktorý firma pracuje,</li>
+<li>chýbajú stránky pre konkrétne služby, a tak ľudia, ktorí hľadajú presne vašu službu, končia u konkurencie.</li>
+</ul>
+<p>Riešením nie sú všeobecné úpravy webu, ale stránky a kampane, ktoré zodpovedajú tomu, čo hľadá skutočný zákazník.</p>
+<h2>Krok 3: Rozhodnú sa napísať?</h2>
+<p>Správny človek je na webe, ale dopyt neodošle. Tu ležia najčastejšie problémy, ktoré podrobne rozoberá sprievodca <a href="/sk/preco-web-nekonvertuje/">Prečo web nekonvertuje</a>. V skratke:</p>
+<ul>
+<li>nie je hneď jasné, čo firma ponúka a pre koho,</li>
+<li>chýbajú dôkazy: referencie, konkrétne čísla, ľudia za firmou, kontaktné údaje,</li>
+<li>výzva na akciu nezodpovedá tomu, ako ďaleko je návštevník v rozhodovaní,</li>
+<li>na mobile je cesta k dopytu horšia než na desktope,</li>
+<li>formulár chce príliš veľa údajov alebo nefunguje.</li>
+</ul>
+<p>Oplatí sa to vyskúšať sami: otvorte web na mobile, nájdite službu, ktorú chcete predať, a pošlite si dopyt. Stopnite si čas a zapíšte každé miesto, kde ste zaváhali.</p>
+<h2>Krok 4: Dorazí dopyt, kam má?</h2>
+<p>Tento krok firmy prehliadajú najčastejšie, a pritom je najlacnejší na opravu. Zákazník formulár odošle, ale správa sa nikdy nedostane k obchodníkovi. Príčiny bývajú technické:</p>
+<ul>
+<li><strong>notifikácie z formulára padajú do spamu</strong>, pretože doména nemá správne nastavené SPF, DKIM a DMARC (podrobne v sprievodcovi <a href="/sk/spf-dkim-dmarc/">SPF, DKIM a DMARC</a>),</li>
+<li>formulár odosiela na adresu, ktorú už nikto nečíta, napríklad bývalého zamestnanca,</li>
+<li>plugin formulára prestal fungovať po aktualizácii a správy sa nikam neukladajú,</li>
+<li>ochrana proti spamu blokuje aj skutočných ľudí,</li>
+<li>chýba potvrdenie pre zákazníka, a tak nevie, či správa odišla, a odíde ku konkurencii.</li>
+</ul>
+<p>Test trvá päť minút: pošlite dopyt cez vlastný formulár z osobného e-mailu a sledujte, kedy a kam dorazí. Opakujte to po každej aktualizácii webu.</p>
+<h2>Ako to overiť bez odhadov</h2>
+<p>Kroky 1 a 2 ukáže Search Console a analytika, ak sú správne nastavené. Kroky 3 a 4 vyžadujú pohľad zvonku. Externý audit webu zmeria, čo uvidí návštevník, a doplní veci, ktoré zvnútra nevidno: rýchlosť na mobile, nefunkčné odkazy a výzvy na akciu, zrozumiteľnosť ponuky, dôkazy dôvery a nastavenie e-mailovej domény.</p>
+<p>SIGEL Web Intelligence to robí v jednom reporte pre konkrétnu URL: technika, SEO, UX, prístupnosť, komunikácia ponuky, dôvera a bezpečnostné signály vrátane SPF, DKIM a DMARC. Nálezy sú zoradené v roadmape podľa dopadu a náročnosti, takže viete, ktorým krokom začať. Čo všetko audit pokrýva, opisuje sprievodca <a href="/sk/audit-webu/">Komplexný audit webu</a>.</p>
+<h2>Čo urobiť ako prvé</h2>
+<ol>
+<li>overiť, že dopyty z formulára naozaj dorazia (krok 4),</li>
+<li>v Search Console zistiť, či a na čo sa web zobrazuje (kroky 1 a 2),</li>
+<li>prejsť cestu k dopytu na mobile očami nového zákazníka (krok 3),</li>
+<li>opraviť najlacnejší a najzávažnejší problém skôr, než sa pustíte do redizajnu alebo kampane,</li>
+<li>po zmene merať znova a porovnať.</li>
+</ol>
+<h2>Časté otázky</h2>
+<div class="faq-list">
+<details><summary>Pomôže redizajn, keď web neprináša dopyty? <span>+</span></summary><p>Len ak je problém v kroku 3 a ide o celkovú štruktúru webu. Keď chýba návštevnosť alebo dopyty nedorazia pre techniku, nový dizajn nepomôže. Preto sa oplatí najprv zistiť, kde sa dopyty strácajú.</p></details>
+<details><summary>Koľko dopytov by mal web prinášať? <span>+</span></summary><p>Všeobecné číslo neexistuje, závisí od odboru, ceny služby a návštevnosti. Dôležitejší je trend a pomer dopytov k relevantným návštevám. Ak klesá, niečo sa zmenilo.</p></details>
+<details><summary>Ako zistím, že dopyty padajú do spamu? <span>+</span></summary><p>Pošlite si testovací dopyt z Gmailu a z inej schránky a skontrolujte, či dorazil do doručenej pošty. Skontrolujte aj DMARC záznam domény a či služba, ktorá formulár odosiela, je v SPF.</p></details>
+</div>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">199 €</div><p class="order-sub">PDF report s kontrolou kvality pre konkrétnu URL. Technika, SEO, UX, prístupnosť, komunikácia, dôvera, AI vyhľadávanie (GEO) a prioritná roadmapa. Dodanie spravidla do 24 hodín počas pracovných dní od potvrdenia platby.</p><div class="order-tags"><span>Komplexný audit webu</span><span>Dodanie do 24 h</span><span>Kontrola kvality</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/sk/#order">Prejsť k objednávke</a></div></div></section>
+{% endblock %}
