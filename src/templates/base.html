@@ -109,14 +109,14 @@
 {%- for anchor, label in c.footer.service_links %}<a href="{{ '' if is_home else c.home }}#{{ anchor }}">{{ label }}</a>{% endfor %}
 {%- for href, label in c.nav_products | default([]) %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
 </div>
-<div class="footer-col"><span><a class="footer-col-head" href="{{ c.guides_url }}">{{ c.footer.guides }}</a></span>
+<div class="footer-col footer-col-guides"><span><a class="footer-col-head" href="{{ c.guides_url }}">{{ c.footer.guides }}</a></span>
 {%- for href, label in c.guides %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
 </div>
 <div class="footer-col"><span>{{ c.footer.documents }}</span><a href="{{ c.terms[0] }}">{{ c.terms[1] }}</a><a href="{{ c.privacy[0] }}">{{ c.privacy[1] }}</a><button class="footer-link-btn" data-cookie-settings="" type="button">{{ c.cookie.settings }}</button>{% if site.demo_report %}<a data-track="demo" href="{{ c.demo[0] }}" rel="noopener" target="_blank">{{ c.demo[1] }}</a>{% endif %}
-{%- for l in site.langs if l != lang %}<a hreflang="{{ l }}" href="{{ lang_href(l) }}">{{ site.lang_names[l] }}</a>{% endfor %}
 </div>
 </div>
-<div class="wrap footer-bottom"><span>© {{ year }} SIGEL INDUSTRIES</span><span>{{ c.footer.bottom }}</span></div>
+<div class="wrap footer-bottom"><span>© {{ year }} SIGEL INDUSTRIES</span><span>{{ c.footer.bottom }}</span><div aria-label="{{ c.lang_aria }}" class="footer-langs">
+{%- for l in site.langs %}<a{% if l == lang %} aria-current="page" class="active"{% endif %} hreflang="{{ l }}" href="{{ lang_href(l) }}" title="{{ site.lang_names[l] }}">{{ site.lang_labels[l] }}</a>{% endfor %}</div></div>
 </footer>
 <div class="cookie-bar" hidden="" id="cookieBar">
 <div>

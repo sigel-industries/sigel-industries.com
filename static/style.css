@@ -1860,3 +1860,19 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 .guide-byline .guide-read:first-child::before, .guide-byline .guide-topic + .guide-read::before { content: none; }
 .guide-byline .guide-topic + .guide-read { margin-left: 2px; }
 .guides-intro { max-width: 72ch; margin: 0 0 30px; color: var(--ink-2); font-size: 16px; line-height: 1.75; }
+
+/* footer consistency: column heads all look the same, languages live in the bottom bar */
+.footer-col span .footer-col-head { display: inline; min-height: 0; margin: 0; color: inherit; font: inherit; }
+.footer-col span .footer-col-head::after { content: " →"; }
+.footer-col span .footer-col-head:hover { color: var(--ink); }
+.footer-langs { display: flex; gap: 4px; margin-left: auto; }
+.footer-langs a { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink-3); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .06em; text-decoration: none; }
+.footer-langs a:hover { color: var(--ink); border-color: var(--ink-3); }
+.footer-langs a.active { color: var(--cold); border-color: currentColor; }
+@media (max-width: 760px) {
+  .footer-col span .footer-col-head { display: inline; min-height: 0; font-size: inherit; }
+  .footer-col span { color: var(--ink-3); font-size: 12.5px; margin-bottom: 4px; }
+  .footer-langs { margin-left: 0; order: -1; margin-bottom: 6px; }
+  .footer-langs a { min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 760px) { .footer-col-guides { grid-template-columns: 1fr; } .footer-col-guides a { min-height: 40px; } }
