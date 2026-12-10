@@ -1178,6 +1178,7 @@ home_hero:
     - 'Archetyp: der Weise'
     - die Website spricht Techniker an, entscheidet aber der Inhaber
 guides_index:
+  intro: 'Jeder Leitfaden stützt sich auf das, was sich von außen überprüfen lässt: Messungen, öffentliche Daten und offizielle Dokumentation, keine Eindrücke. Beginnen Sie mit dem umfassenden Audit, wenn Sie das Gesamtbild wollen. Bei einem konkreten Problem gehen Sie direkt zum Thema: zu wenige Anfragen, ein geplantes Redesign oder Sichtbarkeit in KI-Antworten. Jeder Leitfaden endet damit, was der SIGEL-Report davon prüft. So wissen Sie, was Sie selbst prüfen können und wann ein Audit sinnvoll ist.'
   count: Leitfäden
   start: Hier starten
   crumb: Leitfäden

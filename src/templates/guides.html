@@ -37,6 +37,7 @@
 {%- set n = t.guide.cards | length %}
 {%- set feat_cls = ' is-featured-tall' if n % 3 == 0 else '' %}
 {%- set last_wide = (n % 3 == 1) %}
+<p class="guides-intro reveal">{{ G.intro }}</p>
 <div class="use-grid use-grid-expanded guides-grid">
 {%- for href, title, text in t.guide.cards %}
 {%- set topic = (t.guide.topics or {}).get(href) %}

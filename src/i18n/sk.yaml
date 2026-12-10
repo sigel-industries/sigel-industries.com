@@ -1188,6 +1188,7 @@ home_hero:
     - 'Archetyp: Mudrc'
     - web hovorí k technikom, rozhoduje majiteľ
 guides_index:
+  intro: 'Každý sprievodca stojí na tom, čo sa dá na webe overiť zvonku: merania, verejné dáta a oficiálna dokumentácia, nie dojmy. Začnite komplexným auditom, ak chcete celkový obraz. Ak riešite konkrétny problém, choďte rovno na tému: málo dopytov, plánovaný redizajn, viditeľnosť v AI odpovediach alebo zabezpečenie domény. Každý návod končí tým, čo z neho kontroluje report SIGEL, takže viete, čo si zvládnete overiť sami a kedy dáva zmysel audit.'
   count: sprievodcov
   start: Odporúčame začať
   crumb: Sprievodcovia

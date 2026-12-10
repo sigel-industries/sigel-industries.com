@@ -160,7 +160,8 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html, encoding='utf-8')
 
-    write_sitemap(site, pages)
+    lastmods = write_sitemap(site, pages)
+    add_article_schema(site, pages, lastmods)
     check_links()
     print(f'built {len(pages)} pages -> {OUT.relative_to(ROOT)}')
 
@@ -211,6 +212,51 @@ def write_sitemap(site, pages):
     (OUT / 'seo-state.json').write_text(json.dumps(state, indent=0, sort_keys=True), encoding='utf-8')
     (ROOT / 'indexnow-urls.txt').write_text(''.join(u + '\n' for u in changed), encoding='utf-8')
     print(f'sitemap: {len(rows)} urls, {len(changed)} changed since last deploy')
+    return {url: v['lastmod'] for url, v in state.items()}
+
+
+def git_first_date(path):
+    """Day the source file first entered the repo (needs full history: fetch-depth 0 in CI)."""
+    import subprocess
+    try:
+        out = subprocess.run(['git', 'log', '--diff-filter=A', '--follow', '--format=%cs', '--', str(path)],
+                             cwd=ROOT, capture_output=True, text=True, timeout=20).stdout.split()
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out[-1] if out else None
+
+
+def add_article_schema(site, pages, lastmods):
+    """Article JSON-LD (author, publisher, dates) for every guide that does not declare one itself.
+    dateModified = the sitemap lastmod, so both always say the same thing."""
+    count = 0
+    for path, meta, _ in pages:
+        dest = out_path(meta['url'])
+        html = dest.read_text(encoding='utf-8')
+        head = html[:html.find('</head>')]
+        if 'class="guide-article"' not in html or '"Article"' in head.replace(' ', ''):
+            continue
+        h1 = re.search(r'<h1[^>]*>(.*?)</h1>', html, re.S)
+        headline = re.sub(r'\s+', ' ', TAG_RE.sub('', h1.group(1))).strip() if h1 else meta['title']
+        url = site['origin'] + meta['url']
+        data = {
+            '@context': 'https://schema.org', '@type': 'Article', '@id': url + '#article',
+            'headline': headline, 'description': meta['description'], 'inLanguage': meta['lang'],
+            'mainEntityOfPage': url,
+            'author': {'@type': 'Person', 'name': 'Daniel Hajduk', 'url': 'https://www.linkedin.com/in/daniel-hajduk-/'},
+            'publisher': {'@id': 'https://sigel-industries.com/#organization'},
+            'image': site['origin'] + f"/assets/og/sigel-og-{meta['lang']}.jpg" if (OUT / f"assets/og/sigel-og-{meta['lang']}.jpg").exists() else None,
+        }
+        published = git_first_date(path)
+        if published:
+            data['datePublished'] = published
+        if meta['url'] in lastmods:
+            data['dateModified'] = lastmods[meta['url']]
+        data = {k: v for k, v in data.items() if v}
+        tag = json.dumps(data, ensure_ascii=False)
+        dest.write_text(html.replace('</head>', f'<script type="application/ld+json">{tag}</script>\n</head>', 1), encoding='utf-8')
+        count += 1
+    print(f'article schema added to {count} guides')
 
 
 def check_links():

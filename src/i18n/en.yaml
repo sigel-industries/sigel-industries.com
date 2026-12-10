@@ -1176,6 +1176,7 @@ home_hero:
     - 'Archetype: Sage'
     - the site talks to engineers, the owner decides
 guides_index:
+  intro: 'Every guide is built on what can be verified from the outside: measurements, public data and official documentation, not impressions. Start with the comprehensive audit if you want the full picture. If you have a specific problem, go straight to the topic: too few enquiries, a planned redesign or visibility in AI answers. Each guide ends with what the SIGEL report checks, so you know what you can verify yourself and when an audit makes sense.'
   count: guides
   start: Start here
   crumb: Guides
