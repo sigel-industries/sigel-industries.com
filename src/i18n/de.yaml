@@ -244,6 +244,16 @@ contact:
   error: Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie uns an
   required: Dieses Feld ist erforderlich.
 guide:
+  topics:
+    /de/website-audit/: Audit
+    /de/warum-website-nicht-konvertiert/: Conversion
+    /de/website-audit-vor-redesign/: Redesign
+    /de/seo-audit-vs-website-audit/: SEO
+    /de/website-audit-agentur-tools-oder-sigel/: Vergleich
+    /de/geo-ki-suche/: KI-Suche
+    /de/marken-und-kundenarchetypen/: Marke
+  author_label: Autor
+  author_role: Gründer der Sigel s.r.o.
   facts:
   - - '11'
     - Bereiche in einem Report
@@ -1168,6 +1178,8 @@ home_hero:
     - 'Archetyp: der Weise'
     - die Website spricht Techniker an, entscheidet aber der Inhaber
 guides_index:
+  count: Leitfäden
+  start: Hier starten
   crumb: Leitfäden
   h1: 'Leitfäden: was auf einer Website Geld kostet und wie Sie es herausfinden'
   lead: 'Praktische Anleitungen zu den Situationen, in denen Unternehmen ein Audit suchen. Ohne Marketing-Mythen, mit dem, was sich prüfen lässt, und mit Schritten, die Sie selbst gehen können.'

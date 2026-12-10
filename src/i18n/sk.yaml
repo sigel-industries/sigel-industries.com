@@ -246,6 +246,18 @@ contact:
   error: Správu sa nepodarilo odoslať. Napíšte nám prosím na
   required: Toto pole je povinné.
 guide:
+  topics:
+    /sk/audit-webu/: Audit
+    /sk/preco-web-nekonvertuje/: Konverzie
+    /sk/audit-webu-pred-redizajnom/: Redizajn
+    /sk/seo-audit-vs-komplexny-audit-webu/: SEO
+    /sk/audit-webu-agentura-nastroje-alebo-sigel/: Porovnanie
+    /sk/pristupnost-e-shopu-zakon/: Legislatíva
+    /sk/spf-dkim-dmarc/: Bezpečnosť
+    /sk/geo-ai-vyhledavani/: AI vyhľadávanie
+    /sk/archetypy-znacky-a-zakaznikov/: Značka
+  author_label: Autor
+  author_role: Zakladateľ Sigel s.r.o.
   facts:
   - - '11'
     - oblastí v jednom reporte
@@ -1176,6 +1188,8 @@ home_hero:
     - 'Archetyp: Mudrc'
     - web hovorí k technikom, rozhoduje majiteľ
 guides_index:
+  count: sprievodcov
+  start: Odporúčame začať
   crumb: Sprievodcovia
   h1: 'Sprievodcovia: čo na webe stojí peniaze a ako to zistiť'
   lead: 'Praktické návody k situáciám, kvôli ktorým firmy audit riešia. Bez marketingových mýtov, s tým, čo sa dá overiť, a s postupom, ktorý zvládnete sami.'

@@ -8,8 +8,13 @@
 <div class="wrap guide-hero-grid">
 <div class="guide-hero-copy">
 <p class="eyebrow guide-crumb reveal"><a href="{{ t.chrome.home }}">SIGEL</a> / {% block guide_crumb %}{% endblock %}</p>
+{%- set topic = (g.topics or {}).get(page.url) %}
 <h1 class="reveal">{% block guide_title %}{% endblock %}</h1>
 <p class="guide-lead reveal">{% block guide_lead %}{% endblock %}</p>
+<div class="guide-byline reveal">
+{%- if topic %}<span class="guide-topic">{{ topic }}</span>{% endif %}
+<span class="guide-read">{{ body | reading_minutes }} {{ g.reading }}</span>
+</div>
 <div class="hero-buttons reveal">
 <button class="btn btn-primary" data-order-open="" data-track="guide-hero" type="button">{{ g.order }}</button>
 {% if site.demo_report %}<a class="btn btn-ghost" data-track="guide-hero" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ g.demo }}</a>{% endif %}
@@ -61,11 +66,12 @@
 <p class="tag">{{ g.related_tag }}</p>
 <h2>{{ g.related_title }}</h2>
 </div>
-<div class="guide-list">
-{%- for href, title, text in g.cards if href != page.url %}
-<a class="guide-row reveal" href="{{ href }}"><strong>{{ title }}</strong><span class="guide-row-text">{{ text }}</span><span aria-hidden="true" class="guide-row-go">↗</span></a>
+<div class="guide-cards">
+{%- for href, title, text in (g.cards | rejectattr(0, "equalto", page.url) | list)[:3] %}
+<a class="guide-card reveal" href="{{ href }}">{%- if (g.topics or {}).get(href) %}<span class="guide-topic">{{ g.topics[href] }}</span>{% endif %}<strong>{{ title }}</strong><span class="guide-card-text">{{ text }}</span><span aria-hidden="true" class="guide-row-go">↗</span></a>
 {%- endfor %}
 </div>
+<p class="guide-all reveal"><a class="btn btn-ghost" href="{{ t.chrome.guides_url }}">{{ t.chrome.nav_guide }} · {{ g.cards | length }}</a></p>
 </div>
 </section>
 {% block guide_after %}{% endblock %}

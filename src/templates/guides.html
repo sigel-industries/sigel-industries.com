@@ -26,13 +26,21 @@
 <p class="eyebrow guide-crumb reveal"><a href="{{ t.chrome.home }}">SIGEL</a> / {{ G.crumb }}</p>
 <h1 class="reveal">{{ G.h1 }}</h1>
 <p class="guide-lead reveal">{{ G.lead }}</p>
+<div class="guide-byline reveal">
+<span class="guide-read">{{ t.guide.cards | length }} {{ G.count }}</span>
+</div>
 </div>
 </section>
 <section class="section guides-list">
 <div class="wrap">
+{#- featured card spans 2 columns; layout chosen so the 3-column grid ends without holes -#}
+{%- set n = t.guide.cards | length %}
+{%- set feat_cls = ' is-featured-tall' if n % 3 == 0 else '' %}
+{%- set last_wide = (n % 3 == 1) %}
 <div class="use-grid use-grid-expanded guides-grid">
 {%- for href, title, text in t.guide.cards %}
-<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><span class="guides-num">{{ '%02d' % loop.index }}</span><h2><a href="{{ href }}">{{ title }}</a></h2><p>{{ text }}</p><a aria-hidden="true" class="card-more" href="{{ href }}" tabindex="-1">{{ t.guide.more }}</a></article>
+{%- set topic = (t.guide.topics or {}).get(href) %}
+<article class="use-card guides-card{{ (' is-featured' ~ feat_cls) if loop.first }}{{ ' is-wide' if loop.last and last_wide }} reveal"><div class="guides-card-top"><span class="guides-num" aria-hidden="true">{{ '%02d' % loop.index }}</span>{%- if loop.first %}<span class="guide-topic is-start">{{ G.start }}</span>{% elif topic %}<span class="guide-topic">{{ topic }}</span>{% endif %}</div><h2><a href="{{ href }}">{{ title }}</a></h2><p>{{ text }}</p><span aria-hidden="true" class="card-more">{{ t.guide.more }}</span></article>
 {%- endfor %}
 </div>
 </div>

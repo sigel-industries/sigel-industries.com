@@ -242,6 +242,16 @@ contact:
   error: The message could not be sent. Please write to us at
   required: This field is required.
 guide:
+  topics:
+    /en/website-audit/: Audit
+    /en/why-website-not-converting/: Conversion
+    /en/website-audit-before-redesign/: Redesign
+    /en/seo-audit-vs-website-audit/: SEO
+    /en/website-audit-agency-tools-or-sigel/: Comparison
+    /en/geo-ai-search/: AI search
+    /en/brand-and-customer-archetypes/: Brand
+  author_label: Author
+  author_role: Founder of Sigel s.r.o.
   facts:
   - - '11'
     - areas in one report
@@ -1166,6 +1176,8 @@ home_hero:
     - 'Archetype: Sage'
     - the site talks to engineers, the owner decides
 guides_index:
+  count: guides
+  start: Start here
   crumb: Guides
   h1: 'Guides: what costs money on a website and how to find out'
   lead: 'Practical guides to the situations that make companies look for an audit. No marketing myths, only what can be verified, and steps you can take yourself.'

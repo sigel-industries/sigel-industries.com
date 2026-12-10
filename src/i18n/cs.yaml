@@ -245,6 +245,18 @@ contact:
   error: Zprávu se nepodařilo odeslat. Napište nám prosím na
   required: Toto pole je povinné.
 guide:
+  topics:
+    /audit-webu/: Audit
+    /proc-web-nekonvertuje/: Konverze
+    /audit-webu-pred-redesignem/: Redesign
+    /seo-audit-vs-komplexni-audit-webu/: SEO
+    /audit-webu-agentura-nastroje-nebo-sigel/: Srovnání
+    /pristupnost-e-shopu-zakon/: Legislativa
+    /spf-dkim-dmarc/: Bezpečnost
+    /geo-ai-vyhledavani/: AI vyhledávání
+    /archetypy-znacky-a-zakazniku/: Značka
+  author_label: Autor
+  author_role: Zakladatel Sigel s.r.o.
   facts:
   - - '11'
     - oblastí v jednom reportu
@@ -1188,6 +1200,8 @@ home_hero:
     - 'Archetyp: Mudrc'
     - web mluví k technikům, rozhoduje majitel
 guides_index:
+  count: průvodců
+  start: Doporučujeme začít
   crumb: Průvodci
   h1: 'Průvodci: co na webu stojí peníze a jak to zjistit'
   lead: 'Praktické návody k situacím, kvůli kterým firmy audit řeší. Bez marketingových mýtů, s tím, co se dá ověřit, a s postupem, který zvládnete sami.'
