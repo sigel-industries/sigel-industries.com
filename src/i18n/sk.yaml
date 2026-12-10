@@ -12,7 +12,8 @@ chrome:
     - Report
   - - srovnani
     - Prečo SIGEL
-  nav_guide: Audit webu
+  nav_guide: Sprievodcovia
+  guides_url: /sk/sprievodcovia/
   nav_order: Objednávka
   footer:
     tagline: Komplexný audit webu a business intelligence pre techniku, UX, komunikáciu, dôveru a obchodné priority.
@@ -1174,3 +1175,9 @@ home_hero:
   - - i
     - 'Archetyp: Mudrc'
     - web hovorí k technikom, rozhoduje majiteľ
+guides_index:
+  crumb: Sprievodcovia
+  h1: 'Sprievodcovia: čo na webe stojí peniaze a ako to zistiť'
+  lead: 'Praktické návody k situáciám, kvôli ktorým firmy audit riešia. Bez marketingových mýtov, s tým, čo sa dá overiť, a s postupom, ktorý zvládnete sami.'
+  price: 199 €
+  order_sub: 'Chcete to mať zmerané na vlastnom webe? PDF report pre konkrétnu URL, technika, SEO, UX, komunikácia, dôvera a prioritná roadmapa. Dodanie spravidla do 24 hodín od potvrdenia platby.'

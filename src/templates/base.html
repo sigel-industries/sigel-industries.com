@@ -63,7 +63,7 @@
 {%- for anchor, label in c.nav %}
 <a href="{{ '' if is_home else c.home }}#{{ anchor }}">{{ label }}</a>
 {%- endfor %}
-<a{% if page.url == c.guides[0][0] %} aria-current="page"{% endif %} href="{{ c.guides[0][0] }}">{{ c.nav_guide }}</a>
+<a{% if page.url == c.guides_url or kind == "guide" %} aria-current="page"{% endif %} href="{{ c.guides_url }}">{{ c.nav_guide }}</a>
 {%- for href, label in c.nav_products | default([]) %}
 <a{% if page.url == href %} aria-current="page"{% endif %} class="nav-product" href="{{ href }}">{{ label }}</a>
 {%- endfor %}
@@ -107,7 +107,7 @@
 {%- for anchor, label in c.footer.service_links %}<a href="{{ '' if is_home else c.home }}#{{ anchor }}">{{ label }}</a>{% endfor %}
 {%- for href, label in c.nav_products | default([]) %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
 </div>
-<div class="footer-col"><span>{{ c.footer.guides }}</span>
+<div class="footer-col"><span><a class="footer-col-head" href="{{ c.guides_url }}">{{ c.footer.guides }}</a></span>
 {%- for href, label in c.guides %}<a href="{{ href }}">{{ label }}</a>{% endfor %}
 </div>
 <div class="footer-col"><span>{{ c.footer.documents }}</span><a href="{{ c.terms[0] }}">{{ c.terms[1] }}</a><a href="{{ c.privacy[0] }}">{{ c.privacy[1] }}</a><button class="footer-link-btn" data-cookie-settings="" type="button">{{ c.cookie.settings }}</button>{% if site.demo_report %}<a data-track="demo" href="{{ c.demo[0] }}" rel="noopener" target="_blank">{{ c.demo[1] }}</a>{% endif %}

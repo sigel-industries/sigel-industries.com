@@ -1,0 +1,41 @@
+{#- Guides index; copy in i18n `guides_index`, cards from `guide.cards` (same list as the homepage section) -#}
+{% extends "base.html" %}
+{% block jsonld %}{%- set G = t.guides_index %}{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "{{ site.origin }}{{ page.url }}#webpage",
+  "url": "{{ site.origin }}{{ page.url }}",
+  "name": "{{ page.title }}",
+  "description": "{{ page.description }}",
+  "inLanguage": "{{ lang }}",
+  "isPartOf": { "@id": "https://sigel-industries.com/#website" },
+  "publisher": { "@id": "https://sigel-industries.com/#organization" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+{%- for href, title, text in t.guide.cards %}
+      { "@type": "ListItem", "position": {{ loop.index }}, "name": "{{ title }}", "url": "{{ site.origin }}{{ href }}" }{{ "," if not loop.last }}
+{%- endfor %}
+    ]
+  }
+}{% endblock %}
+{% block main %}
+{%- set G = t.guides_index %}
+<section class="page-shell guides-hero">
+<div class="wrap">
+<p class="eyebrow guide-crumb reveal"><a href="{{ t.chrome.home }}">SIGEL</a> / {{ G.crumb }}</p>
+<h1 class="reveal">{{ G.h1 }}</h1>
+<p class="guide-lead reveal">{{ G.lead }}</p>
+</div>
+</section>
+<section class="section guides-list">
+<div class="wrap">
+<div class="use-grid use-grid-expanded guides-grid">
+{%- for href, title, text in t.guide.cards %}
+<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><span class="guides-num">{{ '%02d' % loop.index }}</span><h2><a href="{{ href }}">{{ title }}</a></h2><p>{{ text }}</p><a aria-hidden="true" class="card-more" href="{{ href }}" tabindex="-1">{{ t.guide.more }}</a></article>
+{%- endfor %}
+</div>
+</div>
+</section>
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">{{ G.price }}</div><p class="order-sub">{{ G.order_sub }}</p><button class="btn btn-primary" data-order-open="" data-track="guides-index" type="button">{{ t.guide.order }}</button></div></div></section>
+{% endblock %}

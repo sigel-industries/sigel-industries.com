@@ -12,7 +12,8 @@ chrome:
     - Report
   - - srovnani
     - Warum SIGEL
-  nav_guide: Website-Audit
+  nav_guide: Leitfäden
+  guides_url: /de/leitfaeden/
   nav_order: Bestellen
   footer:
     tagline: Umfassendes Website-Audit und Business Intelligence für Technik, UX, Kommunikation, Vertrauen und geschäftliche Prioritäten.
@@ -1166,3 +1167,9 @@ home_hero:
   - - i
     - 'Archetyp: der Weise'
     - die Website spricht Techniker an, entscheidet aber der Inhaber
+guides_index:
+  crumb: Leitfäden
+  h1: 'Leitfäden: was auf einer Website Geld kostet und wie Sie es herausfinden'
+  lead: 'Praktische Anleitungen zu den Situationen, in denen Unternehmen ein Audit suchen. Ohne Marketing-Mythen, mit dem, was sich prüfen lässt, und mit Schritten, die Sie selbst gehen können.'
+  price: 199 €
+  order_sub: 'Möchten Sie es an Ihrer eigenen Website messen? Ein PDF-Report für eine konkrete URL: Technik, SEO, UX, Kommunikation, Vertrauen und eine priorisierte Roadmap. Lieferung in der Regel innerhalb von 24 Stunden nach Zahlungseingang.'
