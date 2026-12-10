@@ -1876,3 +1876,9 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .footer-langs a { min-width: 44px; min-height: 44px; }
 }
 @media (max-width: 760px) { .footer-col-guides { grid-template-columns: 1fr; } .footer-col-guides a { min-height: 40px; } }
+/* whole-card links: a transform on the link would make it the containing block of the
+   ::after overlay and shrink the tap area to the arrow (iOS applies :hover on first tap) */
+.sec-guides .use-card .card-more:hover { transform: none; }
+@media (hover: none) {
+  .card-more:hover, .use-card:hover, .problem-card:hover { transform: none; }
+}
