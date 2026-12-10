@@ -1,0 +1,147 @@
+---
+url: /sk/geo-ai-vyhledavani/
+lang: sk
+title: 'GEO bez mýtov: čo z vášho webu AI naozaj prečíta | SIGEL'
+description: 'GEO a AI vyhľadávanie bez marketingových mýtov: čo hovorí Google, čo rozhoduje o tom, či vás AI môže citovať a ako to skontrolovať zvonku.'
+robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+alternates:
+  cs: /geo-ai-vyhledavani/
+  sk: /sk/geo-ai-vyhledavani/
+og_type: article
+og_title: 'GEO bez mýtov: čo z vášho webu AI naozaj prečíta | SIGEL'
+og_description: 'GEO a AI vyhľadávanie bez marketingových mýtov: čo hovorí Google, čo rozhoduje o tom, či vás AI môže citovať a ako to skontrolovať zvonku.'
+og_image_alt: 'SIGEL Web Intelligence — GEO bez mýtov: čo z vášho webu AI naozaj prečíta'
+twitter_title: 'GEO bez mýtov: čo z vášho webu AI naozaj prečíta | SIGEL'
+twitter_description: 'GEO a AI vyhľadávanie bez marketingových mýtov: čo hovorí Google, čo rozhoduje o tom, či vás AI môže citovať a ako to skontrolovať zvonku.'
+---
+{% extends "guide.html" %}
+{% block jsonld %}{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sigel-industries.com/#organization",
+      "name": "SIGEL Industries",
+      "legalName": "Sigel, s.r.o.",
+      "url": "https://sigel-industries.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://sigel-industries.com/sigel-mark-256.png",
+        "width": 256,
+        "height": 256
+      },
+      "image": "https://sigel-industries.com/assets/hero/sigel-monolith-desktop.webp",
+      "email": "info@sigel-industries.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "IČO",
+        "value": "17428432"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Roháčova 1637/88",
+        "addressLocality": "Praha",
+        "postalCode": "130 00",
+        "addressCountry": "CZ"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sigel-industries.com/#website",
+      "url": "https://sigel-industries.com/",
+      "name": "SIGEL Industries",
+      "alternateName": "SIGEL Web Intelligence",
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": [
+        "cs",
+        "sk",
+        "en",
+        "de"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://sigel-industries.com/sk/geo-ai-vyhledavani/#webpage",
+      "url": "https://sigel-industries.com/sk/geo-ai-vyhledavani/",
+      "name": "GEO bez mýtov: čo z vášho webu AI naozaj prečíta | SIGEL",
+      "description": "GEO a AI vyhľadávanie bez marketingových mýtov: čo hovorí Google, čo rozhoduje o tom, či vás AI môže citovať a ako to skontrolovať zvonku.",
+      "isPartOf": {
+        "@id": "https://sigel-industries.com/#website"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "inLanguage": "sk"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://sigel-industries.com/sk/geo-ai-vyhledavani/#article",
+      "headline": "GEO bez mýtov: čo z vášho webu AI naozaj prečíta",
+      "description": "GEO a AI vyhľadávanie bez marketingových mýtov: čo hovorí Google, čo rozhoduje o tom, či vás AI môže citovať a ako to skontrolovať zvonku.",
+      "inLanguage": "sk",
+      "mainEntityOfPage": {
+        "@id": "https://sigel-industries.com/sk/geo-ai-vyhledavani/#webpage"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Daniel Hajduk",
+        "url": "https://www.linkedin.com/in/daniel-hajduk-/"
+      },
+      "publisher": {
+        "@id": "https://sigel-industries.com/#organization"
+      },
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://sigel-industries.com/sk/geo-ai-vyhledavani/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "SIGEL Industries",
+          "item": "https://sigel-industries.com/sk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GEO bez mýtov: čo z vášho webu AI naozaj prečíta",
+          "item": "https://sigel-industries.com/sk/geo-ai-vyhledavani/"
+        }
+      ]
+    }
+  ]
+}{% endblock %}
+{% block guide_crumb %}AI vyhľadávanie (GEO){% endblock %}
+{% block guide_title %}GEO bez mýtov: čo z vášho webu AI naozaj prečíta{% endblock %}
+{% block guide_lead %}AI odpovede Googlu, ChatGPT aj Perplexity čerpajú z bežného webu. Špeciálne značky ani „AI súbory“ nerozhodujú. Rozhoduje, či sa AI k obsahu dostane, či mu rozumie a či má čo citovať. Čo platí a čo sú mýty.{% endblock %}
+{% block guide_body %}
+<p>GEO (Generative Engine Optimization) je nový názov pre snahu, aby web citovali AI odpovede: AI prehľady a AI režim vo Vyhľadávaní Google, ChatGPT, Perplexity alebo Copilot. Okolo skratky rýchlo vyrástol trh s nástrojmi, „AI optimalizáciou“ a novými typmi súborov. Skôr než do niečoho z toho dáte peniaze, oplatí sa vedieť, čo k tomu hovorí ten, kto AI vyhľadávanie prevádzkuje najväčšie.</p>
+<h2>Čo Google hovorí na rovinu</h2>
+<p>Google v decembri 2026 aktualizoval dokumentáciu k AI funkciám vyhľadávania. Zhrnutie je strohé a praktické:</p>
+<ul>
+<li>AI prehľady a AI režim stoja na rovnakých systémoch hodnotenia a kvality ako bežné vyhľadávanie. GEO je pre Google stále SEO.</li>
+<li>Štruktúrované dáta pre AI vyhľadávanie nutné nie sú a žiadne špeciálne značky schema.org pre AI neexistujú. Zmysel majú naďalej pre rozšírené výsledky.</li>
+<li>Súbory typu <code>llms.txt</code>, „AI textové súbory“ ani Markdown verzie stránok nepotrebujete. Vyhľadávanie Google ich ignoruje.</li>
+<li>Obsah netreba sekať na malé kúsky ani písať „pre AI“. Ideálna dĺžka stránky neexistuje.</li>
+</ul>
+<p>Platí to pre Google. ChatGPT, Perplexity a ďalší svoje pravidlá takto podrobne nezverejňujú, ale aj ich roboty čítajú verejný web, ktorý sa dá prechádzať. Kto vám predáva GEO ako samostatnú disciplínu s vlastnými značkami, predáva hlavne skratku.</p>
+<h2>Tri brány, ktorými web musí prejsť</h2>
+<p>Náš výklad, nie oficiálna metodika: aby vás AI mohla citovať, web musí prejsť tromi bránami. Každá sa dá skontrolovať zvonku, bez prístupu do administrácie.</p>
+<h3>1. Dostane sa AI k obsahu?</h3>
+<p>Stránka musí byť indexovateľná a dostupná pre roboty. Skontrolujte <code>robots.txt</code>: okrem Googlebota majú vlastné roboty aj OpenAI (<code>GPTBot</code>, <code>OAI-SearchBot</code>), Perplexity (<code>PerplexityBot</code>) a Anthropic (<code>ClaudeBot</code>). Častejšia ako pravidlo v robots.txt je však tichá blokácia: ochrana proti botom na hostingu alebo v CDN odmietne každého, kto nevyzerá ako prehliadač. Druhá pasca je JavaScript. Ak sa text stránky vykreslí až skriptom, robot, ktorý skripty nespúšťa, uvidí prázdnu stránku.</p>
+<h3>2. Rozumie, kto ste a čo ponúkate?</h3>
+<p>AI potrebuje jednoznačnú firmu a jednoznačnú ponuku. Názov, IČO, adresa a kontakt majú byť na webe čitateľne a všade rovnako. Hlavný nadpis a titulok stránky majú pomenovať, čo predávate, nie iba slogan. Štruktúrované dáta o organizácii tu pomáhajú ako strojovo čitateľná vizitka, ale len keď zodpovedajú tomu, čo je vidieť na stránke.</p>
+<h3>3. Má čo citovať?</h3>
+<p>AI odpoveď je poskladaná z tvrdení. Citovať sa dá „obhliadka nehnuteľnosti do 48 hodín, provízia 3 %, Bratislava a okolie“. Citovať sa nedá „sme lídri na trhu s individuálnym prístupom“. Konkrétne ceny, lehoty, rozsah, miesto a odpovede na otázky, ktoré zákazníci naozaj kladú, sú materiál, z ktorého sa odpoveď skladá. Prázdne frázy nie sú.</p>
+<h2>Čo GEO nie je</h2>
+<p>Žiadna kontrola zvonku nezaručí, že vás AI bude citovať. Odpovede sa líšia podľa otázky, modelu aj používateľa. Skutočnú viditeľnosť v AI funkciách Googlu ukazuje Search Console. Pri ostatných AI asistentoch sa dá zistiť iba testovaním konkrétnych otázok. Audit vie zmerať pripravenosť: či web nepadá na prvej, druhej alebo tretej bráne.</p>
+<h2>Čo z toho kontroluje SIGEL</h2>
+<p>Report SIGEL Web Intelligence má sekciu AI vyhľadávanie (GEO) s orientačným checklistom: jeden jasný H1, meta description, údaje o organizácii v štruktúrovaných dátach, FAQ dáta a kompletný Open Graph. Ďalšie signály z troch brán merajú iné časti reportu: dostupnosť <code>robots.txt</code> a sitemap, či je text čitateľný zo statického HTML bez JavaScriptu, typy štruktúrovaných dát, údaje o prevádzkovateľovi, konkrétnosť ponuky a všeobecné frázy. Report výslovne nehovorí, či vás AI cituje. Meria, či jej v tom web nebráni, a nálezy radí do prioritnej roadmapy spolu s technikou, UX a komunikáciou.</p>
+{% endblock %}
+{% block guide_after %}
+<section class="section" id="order"><div class="section-divider"></div><div class="wrap"><div class="order-box reveal"><p class="tag centered">SIGEL Web Intelligence</p><div class="order-price">199 €</div><p class="order-sub">PDF report s kontrolou kvality pre konkrétnu URL. Technika, SEO, UX, prístupnosť, komunikácia, dôvera a prioritná roadmapa. Dodanie spravidla do 24 hodín počas pracovných dní od potvrdenia platby.</p><div class="order-tags"><span>Komplexný audit webu</span><span>Dodanie do 24 h</span><span>Kontrola kvality</span></div><a class="btn btn-primary" data-order-open="" data-track="guide" href="/sk/#order">Prejsť k objednávke</a></div></div></section>
+{% endblock %}

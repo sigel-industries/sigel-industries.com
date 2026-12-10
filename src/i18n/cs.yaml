@@ -63,6 +63,8 @@ chrome:
     - Přístupnost e-shopu
   - - /spf-dkim-dmarc/
     - SPF, DKIM a DMARC
+  - - /geo-ai-vyhledavani/
+    - GEO a AI vyhledávání
   nav_products:
   - - /cenik/
     - Ceník
@@ -274,6 +276,9 @@ guide:
   - - /spf-dkim-dmarc/
     - SPF, DKIM a DMARC
     - 'Proč může kdokoli posílat e-maily vaším jménem, jak to ověřit a jak doménu zabezpečit.'
+  - - /geo-ai-vyhledavani/
+    - GEO a AI vyhledávání
+    - 'Co o citacích v AI odpovědích rozhoduje, co jsou mýty a jak to zkontrolovat zvenku.'
 home_compare:
   tag: Srovnání
   h2:
