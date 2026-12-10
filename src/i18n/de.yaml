@@ -284,7 +284,7 @@ home_compare:
   h2:
   - Wo andere Audits aufhören,
   - macht SIGEL weiter.
-  lead: Fünf Bereiche, in denen sich Audits am stärksten unterscheiden.
+  lead: Fünf Bereiche, in denen sich Audits am stärksten unterscheiden. Der vollständige Vergleich umfasst elf.
   cols_short:
   - Gratis
   - SEO
@@ -295,7 +295,7 @@ home_compare:
   - SEO-Audit
   - Agentur
   - SIGEL
-  cta: Report bestellen
+  cta: Vollständiger Vergleich
   cta_href: /de/website-audit-agentur-tools-oder-sigel/
   legend:
   - abgedeckt

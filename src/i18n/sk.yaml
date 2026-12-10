@@ -292,7 +292,7 @@ home_compare:
   h2:
   - Kde iné audity končia,
   - SIGEL pokračuje.
-  lead: Päť oblastí, v ktorých sa audity najviac líšia.
+  lead: Päť oblastí, v ktorých sa audity najviac líšia. Celé porovnanie má jedenásť.
   cols_short:
   - Zadarmo
   - SEO
@@ -303,7 +303,7 @@ home_compare:
   - SEO audit
   - Agentúra
   - SIGEL
-  cta: Objednať report
+  cta: Celé porovnanie
   cta_href: /sk/audit-webu-agentura-nastroje-alebo-sigel/
   legend:
   - pokryté

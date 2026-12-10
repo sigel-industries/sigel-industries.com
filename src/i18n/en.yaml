@@ -282,7 +282,7 @@ home_compare:
   h2:
   - Where other audits stop,
   - SIGEL keeps going.
-  lead: Five areas where audits differ the most.
+  lead: Five areas where audits differ the most. The full comparison covers eleven.
   cols_short:
   - Free
   - SEO
@@ -293,7 +293,7 @@ home_compare:
   - SEO audit
   - Agency
   - SIGEL
-  cta: Order the report
+  cta: Full comparison
   cta_href: /en/website-audit-agency-tools-or-sigel/
   legend:
   - covered
