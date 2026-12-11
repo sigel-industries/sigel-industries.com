@@ -629,7 +629,7 @@ pricing:
   h1: Der ganze Report zu einem Preis.
   lead: Der vollständige Web-Intelligence-Report für eine URL für 199 €. Keine Pakete, Aufpreise oder Monatsgebühren. Öffnen Sie eine beliebige Position des Belegs und sehen Sie, was genau enthalten ist.
   cta_hero: Report für 199 € bestellen
-  demo: Beispielreport, 28 Seiten
+  demo: Beispielreport, 26 Seiten
   promise:
   - - In der Regel innerhalb von 24 Std.
     - ' an Werktagen nach Zahlungseingang'
@@ -714,7 +714,7 @@ pricing:
   ag_links:
   - Was enthalten ist
   - Vergleich mit Agentur und Tools
-  - Beispielreport, 28 Seiten
+  - Beispielreport, 26 Seiten
 compare:
   crumb: Vergleich
   h1: Wie viele der 11 Bereiche deckt Ihr Audit wirklich ab?
@@ -1179,7 +1179,7 @@ home_hero:
   - Erkennen Sie, was Ihre Website
   - bremst
   - — und was Sie zuerst ändern sollten.
-  demo: 'Zuerst den Beispielreport ansehen (PDF, 28 Seiten)'
+  demo: 'Zuerst den Beispielreport ansehen (PDF, 26 Seiten)'
   sub: Ein Audit, das Messdaten mit geschäftlicher Interpretation verbindet und sagt, was zuerst zu beheben ist. Eine URL, 11 Bereiche, Report in 24 Stunden.
   url_label: Adresse Ihrer Website
   url_ph: ihrefirma.de

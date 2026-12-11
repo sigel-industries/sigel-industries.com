@@ -627,7 +627,7 @@ pricing:
   h1: The whole report, one price.
   lead: The complete Web Intelligence report for one URL for €199. No packages, add-ons or monthly fees. Open any line of the receipt to see exactly what it contains.
   cta_hero: Order the report for €199
-  demo: Sample report, 25 pages
+  demo: Sample report, 24 pages
   promise:
   - - Usually within 24 h
     - ' on business days after payment'
@@ -712,7 +712,7 @@ pricing:
   ag_links:
   - What's included
   - Comparison with agencies and tools
-  - Sample report, 25 pages
+  - Sample report, 24 pages
 compare:
   crumb: Comparison
   h1: How many of the 11 areas does your audit really cover?
@@ -1177,7 +1177,7 @@ home_hero:
   - See what holds your website
   - back
   - — and what to change first.
-  demo: 'See a sample report first (PDF, 25 pages)'
+  demo: 'See a sample report first (PDF, 24 pages)'
   sub: An audit that joins measured data with business interpretation and tells you what to fix first. One URL, 11 areas, report within 24 hours.
   url_label: Your website address
   url_ph: yourcompany.com
