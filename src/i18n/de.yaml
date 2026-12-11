@@ -39,8 +39,8 @@ chrome:
   - /de/datenschutz.html
   - Datenschutzerklärung
   demo:
-  - /docs/demo-report-en.pdf
-  - Beispielreport (EN)
+  - /docs/demo-report-de.pdf
+  - Beispielreport
   cookie:
     settings: Cookie-Einstellungen
     text: Wir verwenden Analytics zur Verbesserung der Website. Keine Werbe-Cookies.
@@ -627,7 +627,7 @@ pricing:
   h1: Der ganze Report zu einem Preis.
   lead: Der vollständige Web-Intelligence-Report für eine URL für 199 €. Keine Pakete, Aufpreise oder Monatsgebühren. Öffnen Sie eine beliebige Position des Belegs und sehen Sie, was genau enthalten ist.
   cta_hero: Report für 199 € bestellen
-  demo: Beispielreport (EN), 21 Seiten
+  demo: Beispielreport, 28 Seiten
   promise:
   - - In der Regel innerhalb von 24 Std.
     - ' an Werktagen nach Zahlungseingang'
@@ -712,7 +712,7 @@ pricing:
   ag_links:
   - Was enthalten ist
   - Vergleich mit Agentur und Tools
-  - Beispielreport (EN), 21 Seiten
+  - Beispielreport, 28 Seiten
 compare:
   crumb: Vergleich
   h1: Wie viele der 11 Bereiche deckt Ihr Audit wirklich ab?

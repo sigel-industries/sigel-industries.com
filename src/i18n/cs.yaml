@@ -630,7 +630,7 @@ pricing:
   h1: Celý report za jednu cenu.
   lead: Celý Web Intelligence report pro jednu URL za 4 980 Kč. Bez balíčků, příplatků a měsíčních poplatků. Rozklikněte kteroukoli položku dokladu a uvidíte, co přesně obsahuje.
   cta_hero: Objednat report za 4 980 Kč
-  demo: Ukázkový report, 21 stran
+  demo: Ukázkový report, 24 stran
   promise:
   - - Zpravidla do 24 h
     - ' v pracovní dny po připsání platby'
@@ -728,7 +728,7 @@ pricing:
   ag_links:
   - Co je v ceně
   - Srovnání s agenturou a nástroji
-  - Ukázkový report, 21 stran
+  - Ukázkový report, 24 stran
 compare:
   crumb: Srovnání
   h1: Kolik z 11 oblastí váš audit opravdu pokryje?
