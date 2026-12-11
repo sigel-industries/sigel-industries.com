@@ -1195,7 +1195,8 @@ home_hero:
   - Zjistěte, co váš web
   - brzdí
   - — a co změnit jako první.
-  demo: 'Nejdřív si prohlédněte ukázkový report (PDF, 24 stran)'
+  demo: 'Prohlédnout ukázkový report'
+  demo_meta: 'PDF · 24 stran'
   sub: Audit, který spojí měřená data s obchodním výkladem a řekne, co opravit jako první. Jedna URL, 11 oblastí, report do 24 hodin.
   url_label: Adresa vašeho webu
   url_ph: vasefirma.cz

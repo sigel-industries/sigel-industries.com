@@ -1183,7 +1183,8 @@ home_hero:
   - Zistite, čo váš web
   - brzdí
   - — a čo zmeniť ako prvé.
-  demo: 'Najprv si pozrite ukážkový report (PDF, 24 strán)'
+  demo: 'Pozrieť ukážkový report'
+  demo_meta: 'PDF · 24 strán'
   sub: Audit, ktorý spojí namerané dáta s obchodným výkladom a povie, čo opraviť ako prvé. Jedna URL, 11 oblastí, report do 24 hodín.
   url_label: Adresa vášho webu
   url_ph: vasafirma.sk

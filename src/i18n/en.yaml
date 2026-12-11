@@ -1177,7 +1177,8 @@ home_hero:
   - See what holds your website
   - back
   - — and what to change first.
-  demo: 'See a sample report first (PDF, 24 pages)'
+  demo: 'View sample report'
+  demo_meta: 'PDF · 24 pages'
   sub: An audit that joins measured data with business interpretation and tells you what to fix first. One URL, 11 areas, report within 24 hours.
   url_label: Your website address
   url_ph: yourcompany.com

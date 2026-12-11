@@ -1179,7 +1179,8 @@ home_hero:
   - Erkennen Sie, was Ihre Website
   - bremst
   - — und was Sie zuerst ändern sollten.
-  demo: 'Zuerst den Beispielreport ansehen (PDF, 26 Seiten)'
+  demo: 'Beispielreport ansehen'
+  demo_meta: 'PDF · 26 Seiten'
   sub: Ein Audit, das Messdaten mit geschäftlicher Interpretation verbindet und sagt, was zuerst zu beheben ist. Eine URL, 11 Bereiche, Report in 24 Stunden.
   url_label: Adresse Ihrer Website
   url_ph: ihrefirma.de

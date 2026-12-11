@@ -24,7 +24,7 @@
 <button class="btn btn-primary" type="submit">{{ H.url_btn }}</button>
 </form>
 {%- if site.demo_report %}
-<a class="hero-demo reveal" data-track="hero-demo" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ H.demo }} <span aria-hidden="true">→</span></a>
+<a class="hero-demo reveal" data-track="hero-demo" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ H.demo }} <small>{{ H.demo_meta }}</small> <span aria-hidden="true">→</span></a>
 {%- endif %}
 <ul aria-label="{{ H.meta_aria }}" class="hero-facts reveal">
 {%- for value, label in t.home_meta %}<li><b>{{ value }}</b> {{ label }}</li>{%- endfor %}
