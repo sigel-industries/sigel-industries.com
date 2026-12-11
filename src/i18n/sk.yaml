@@ -16,7 +16,7 @@ chrome:
   guides_url: /sk/sprievodcovia/
   nav_order: Objednávka
   footer:
-    tagline: Komplexný audit webu a business intelligence pre techniku, UX, komunikáciu, dôveru a obchodné priority.
+    tagline: Komplexný audit webu a Web Intelligence pre techniku, UX, komunikáciu, dôveru a obchodné priority.
     company: Sigel, s.r.o. · IČO 17428432 · Roháčova 1637/88, 130 00 Praha 3
     register: Zapísaná v obchodnom registri vedenom Mestským súdom v Prahe, oddiel C, vložka 371173.
     service: Služba
@@ -1009,7 +1009,7 @@ modal:
   use-web-audit:
     kicker: Dostupné
     title: Web Intelligence Report
-    lead: 'Základný produkt SIGEL: business intelligence pre jeden konkrétny web pred reklamou, redizajnom alebo obchodným rozhodnutím.'
+    lead: 'Základný produkt SIGEL: Web Intelligence report pre jeden konkrétny web pred reklamou, redizajnom alebo obchodným rozhodnutím.'
     items:
     - - Obsahuje
       - Desktopové a mobilné Lighthouse metriky, Core Web Vitals, odkazy a CTA, prístupnosť, komunikáciu ponuky, pripravenosť na AI vyhľadávanie (GEO), archetypový playbook, bezpečnostné signály (HTTPS, TLS, SPF/DKIM/DMARC), roadmapu a evidence dáta.
@@ -1178,7 +1178,7 @@ home_problems:
     why: Chýbajúce ochrany nie sú katastrofa, ale ukazujú, ako starostlivo je web spravovaný.
     checks: HSTS · CSP · framing · atribúty cookies
 home_hero:
-  eyebrow: Komplexný audit webu · business intelligence pre web
+  eyebrow: Komplexný audit webu pre firmy a agentúry · Web Intelligence
   h1:
   - Zistite, čo váš web
   - brzdí

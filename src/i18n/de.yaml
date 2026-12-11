@@ -16,7 +16,7 @@ chrome:
   guides_url: /de/leitfaeden/
   nav_order: Bestellen
   footer:
-    tagline: Umfassendes Website-Audit und Business Intelligence für Technik, UX, Kommunikation, Vertrauen und geschäftliche Prioritäten.
+    tagline: Umfassendes Website-Audit und Web Intelligence für Technik, UX, Kommunikation, Vertrauen und geschäftliche Prioritäten.
     company: Sigel, s.r.o. · Unternehmens-ID 17428432 · Roháčova 1637/88, 130 00 Prag 3, Tschechien
     register: Eingetragen im Handelsregister beim Stadtgericht Prag, Abschnitt C, Einlage 371173.
     service: Leistung
@@ -31,7 +31,7 @@ chrome:
       - Beispielreport
     - - order
       - Bestellen
-    bottom: Website Business Intelligence vor dem nächsten Budgeteinsatz.
+    bottom: Web Intelligence vor dem nächsten Budgeteinsatz.
   terms:
   - /de/agb.html
   - AGB
@@ -1005,7 +1005,7 @@ modal:
   use-web-audit:
     kicker: Verfügbar
     title: Web-Intelligence-Report
-    lead: 'Das Kernprodukt von SIGEL: Business Intelligence für eine konkrete Website vor Werbung, Redesign oder einer Geschäftsentscheidung.'
+    lead: 'Das Kernprodukt von SIGEL: ein Web-Intelligence-Report für eine konkrete Website vor Werbung, Redesign oder einer Geschäftsentscheidung.'
     items:
     - - Enthält
       - Lighthouse-Metriken für Desktop und Mobilgeräte, Core Web Vitals, Links und CTAs, Barrierefreiheit, Angebotskommunikation, Bereitschaft für KI-Suche (GEO), Archetypen-Playbook, Sicherheitssignale (HTTPS, TLS, SPF/DKIM/DMARC), Roadmap und Evidenzdaten.
@@ -1174,7 +1174,7 @@ home_problems:
     why: Fehlende Schutzmechanismen sind keine Katastrophe, zeigen aber, wie sorgfältig die Website gepflegt wird.
     checks: HSTS · CSP · Framing · Cookie-Attribute
 home_hero:
-  eyebrow: Umfassendes Website-Audit · Business Intelligence für Websites
+  eyebrow: Website-Audit für Unternehmen und Agenturen · Web Intelligence
   h1:
   - Erkennen Sie, was Ihre Website
   - bremst
