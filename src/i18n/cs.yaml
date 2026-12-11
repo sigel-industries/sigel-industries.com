@@ -1190,9 +1190,9 @@ home_problems:
 home_hero:
   eyebrow: Komplexní audit webu · business intelligence pro web
   h1:
-  - Zjistěte, co váš web
+  - 'Audit webu pro firmy: co váš web'
   - brzdí
-  - — a co změnit jako první.
+  - a co změnit jako první.
   sub: Audit, který spojí měřená data s obchodním výkladem a řekne, co opravit jako první. Jedna URL, 11 oblastí, report do 24 hodin.
   url_label: Adresa vašeho webu
   url_ph: vasefirma.cz

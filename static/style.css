@@ -1882,3 +1882,15 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 @media (hover: none) {
   .card-more:hover, .use-card:hover, .problem-card:hover { transform: none; }
 }
+
+/* tap targets: 44 px minimum on touch screens (own audit sigel_030) */
+.hero-url-field:focus-within { outline: 2px solid var(--cold); outline-offset: 3px; }
+.hero-url-field input:focus-visible { outline: none; }
+@media (max-width: 760px) {
+  .brand { min-height: 44px; }
+  .card-more { min-height: 44px; }
+  .faq-nav a { min-height: 44px; }
+  .sec-guides .use-card .card-more { min-width: 44px; justify-content: center; }
+  .footer-col-guides a { min-height: 44px; }
+  .footer-col span .footer-col-head { display: inline-flex; align-items: center; min-height: 44px; }
+}

@@ -1178,9 +1178,9 @@ home_problems:
 home_hero:
   eyebrow: Komplexný audit webu · business intelligence pre web
   h1:
-  - Zistite, čo váš web
+  - 'Audit webu pre firmy: čo váš web'
   - brzdí
-  - — a čo zmeniť ako prvé.
+  - a čo zmeniť ako prvé.
   sub: Audit, ktorý spojí namerané dáta s obchodným výkladom a povie, čo opraviť ako prvé. Jedna URL, 11 oblastí, report do 24 hodín.
   url_label: Adresa vášho webu
   url_ph: vasafirma.sk
