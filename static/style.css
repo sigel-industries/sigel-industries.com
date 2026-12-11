@@ -1918,3 +1918,4 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .hero-demo { flex-wrap: wrap; row-gap: 2px; }
   .hero-demo small { order: 3; flex-basis: 100%; font-size: 12.5px; }
 }
+.sigel-order-consult { margin: 8px 0 0; font-size: 13.5px; color: var(--cold); }
