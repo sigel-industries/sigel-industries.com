@@ -86,7 +86,7 @@ chrome:
 order:
   eyebrow: SIGEL Web Intelligence
   title: Objednávka Web Intelligence reportu
-  consult: 'V ceně je i 30minutová online konzultace k reportu v češtině nebo slovenštině.'
+  consult: 'V ceně je i 30minutová online konzultace k reportu.'
   demoNote: 'Nejste si jistí, co dostanete?'
   demoLink: 'Prohlédněte si ukázkový report (PDF).'
   lead: Vyplňte údaje pro objednávku. Před odesláním ještě uvidíte souhrn ke kontrole.
@@ -671,7 +671,7 @@ pricing:
       - - Důkazní appendix
         - Crawl, robots, sitemap, metadata, doména a infrastruktura (stáří domény, certifikát, hosting), kontakty a sociální profily a registr důkazů s časem měření.
       - - Konzultace k reportu
-        - '30 minut online s autorem reportu: výklad nálezů a co řešit první. Na vyžádání do 14 dnů od dodání, pro reporty v češtině a slovenštině.'
+        - '30 minut online s autorem reportu: výklad nálezů a co řešit první. Na vyžádání do 14 dnů od dodání.'
   review:
   - Kontrola kvality
   - Každý report před odesláním projde automatickou kontrolou úplnosti, jazyka a souladu priorit.
