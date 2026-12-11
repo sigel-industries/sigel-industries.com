@@ -84,6 +84,8 @@ chrome:
 order:
   eyebrow: SIGEL Web Intelligence
   title: Web Intelligence Report Order
+  demoNote: 'Not sure what you will get?'
+  demoLink: 'See a sample report (PDF).'
   lead: Fill in the order details. You will see a summary before submitting.
   priceLabel: Price
   websiteLabel: Website URL to analyse
@@ -1172,9 +1174,10 @@ home_problems:
 home_hero:
   eyebrow: Comprehensive website audit · business intelligence for websites
   h1:
-  - 'Website audit for businesses: what holds your site'
+  - See what holds your website
   - back
-  - and what to fix first.
+  - — and what to change first.
+  demo: 'See a sample report first (PDF, 25 pages)'
   sub: An audit that joins measured data with business interpretation and tells you what to fix first. One URL, 11 areas, report within 24 hours.
   url_label: Your website address
   url_ph: yourcompany.com

@@ -21,6 +21,9 @@
 <p class="sigel-order-eyebrow">{{ o.eyebrow }}</p>
 <h2 id="orderTitle">{{ o.title }}</h2>
 <p>{{ o.lead }}</p>
+{%- if site.demo_report %}
+<p class="sigel-order-demo">{{ o.demoNote }} <a data-track="order-demo" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ o.demoLink }}</a></p>
+{%- endif %}
 </div>
 <div class="sigel-order-pricebar">
 <span>{{ o.priceLabel }}</span>

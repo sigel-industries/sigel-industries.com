@@ -84,6 +84,8 @@ chrome:
 order:
   eyebrow: SIGEL Web Intelligence
   title: Web-Intelligence-Report bestellen
+  demoNote: 'Nicht sicher, was Sie erhalten?'
+  demoLink: 'Sehen Sie sich den Beispielreport an (PDF).'
   lead: Füllen Sie die Bestelldaten aus. Vor dem Absenden sehen Sie eine Zusammenfassung.
   priceLabel: Preis
   websiteLabel: Zu analysierende Website-URL
@@ -1174,9 +1176,10 @@ home_problems:
 home_hero:
   eyebrow: Umfassendes Website-Audit · Business Intelligence für Websites
   h1:
-  - 'Website-Audit für Firmen: was Ihre Website'
+  - Erkennen Sie, was Ihre Website
   - bremst
-  - und was Sie zuerst ändern.
+  - — und was Sie zuerst ändern sollten.
+  demo: 'Zuerst den Beispielreport ansehen (PDF, 28 Seiten)'
   sub: Ein Audit, das Messdaten mit geschäftlicher Interpretation verbindet und sagt, was zuerst zu beheben ist. Eine URL, 11 Bereiche, Report in 24 Stunden.
   url_label: Adresse Ihrer Website
   url_ph: ihrefirma.de

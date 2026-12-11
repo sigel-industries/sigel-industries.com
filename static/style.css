@@ -1894,3 +1894,15 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .footer-col-guides a { min-height: 44px; }
   .footer-col span .footer-col-head { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* hero: eyebrow is part of the H1 (names the offer), demo link under the URL field */
+.hero-h1 .hero-eyebrow { display: flex; width: fit-content; margin-bottom: 24px; font-size: 14px; line-height: 1.4; letter-spacing: .005em; }
+.hero-h1-main { display: block; }
+.hero-demo { display: inline-block; padding: 12px 0; line-height: 1.45; margin: 0 0 0 20px; color: var(--cold); font-size: 14px; text-decoration: underline; text-decoration-color: rgba(77,223,200,.35); text-underline-offset: 4px; }
+.hero-demo:hover { text-decoration-color: currentColor; }
+.sigel-order-demo { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-3); }
+.sigel-order-demo a { color: var(--cold); }
+@media (max-width: 760px) {
+  .hero-h1 .hero-eyebrow { margin-bottom: 16px; font-size: 13px; }
+  .hero-demo { margin-left: 4px; font-size: 13.5px; }
+}

@@ -86,6 +86,8 @@ chrome:
 order:
   eyebrow: SIGEL Web Intelligence
   title: Objednávka Web Intelligence reportu
+  demoNote: 'Nejste si jistí, co dostanete?'
+  demoLink: 'Prohlédněte si ukázkový report (PDF).'
   lead: Vyplňte údaje pro objednávku. Před odesláním ještě uvidíte souhrn ke kontrole.
   priceLabel: Cena
   websiteLabel: URL webu k analýze
@@ -1190,9 +1192,10 @@ home_problems:
 home_hero:
   eyebrow: Komplexní audit webu · business intelligence pro web
   h1:
-  - 'Audit webu pro firmy: co váš web'
+  - Zjistěte, co váš web
   - brzdí
-  - a co změnit jako první.
+  - — a co změnit jako první.
+  demo: 'Nejdřív si prohlédněte ukázkový report (PDF, 24 stran)'
   sub: Audit, který spojí měřená data s obchodním výkladem a řekne, co opravit jako první. Jedna URL, 11 oblastí, report do 24 hodin.
   url_label: Adresa vašeho webu
   url_ph: vasefirma.cz
