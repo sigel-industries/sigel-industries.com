@@ -29,7 +29,7 @@ SRC = ROOT / 'src'
 OUT = ROOT / '_site'
 FRONT_MATTER_KEYS = {
     'url', 'lang', 'title', 'description', 'robots', 'alternates', 'og_type', 'og_title',
-    'og_description', 'og_image_alt', 'twitter_title', 'twitter_description', 'hero_preload',
+    'og_description', 'og_image', 'og_image_alt', 'twitter_title', 'twitter_description', 'hero_preload',
 }
 
 
@@ -142,6 +142,8 @@ def case_pages(i18n, studies):
             d = s[lang]
             meta = {'url': d['url'], 'lang': lang, 'title': d['seo_title'], 'description': d['description'],
                     'alternates': {l: s[l]['url'] for l in CASE_LANGS}, 'og_type': 'article', 'og_image_alt': d['title']}
+            if s.get('og_image'):
+                meta['og_image'] = s['og_image']
             if s['status'] == 'draft':
                 meta['robots'] = 'noindex, nofollow'
             entries.append((s['_path'], meta, '{% extends "case_study.html" %}'))

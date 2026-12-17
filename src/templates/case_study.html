@@ -2,9 +2,12 @@
 {% extends "base.html" %}
 {% block jsonld %}{%- set d = study[lang] %}{
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "Report",
   "@id": "{{ site.origin }}{{ page.url }}#article",
-  "headline": {{ d.title | tojson }},
+  "headline": {{ (d.get('headline') or d.title) | tojson }},
+{%- if d.get('keywords') %}
+  "keywords": {{ d.keywords | join(', ') | tojson }},
+{%- endif %}
   "description": {{ page.description | tojson }},
   "inLanguage": "{{ lang }}",
   "mainEntityOfPage": "{{ site.origin }}{{ page.url }}",
@@ -30,7 +33,12 @@
 <div class="wrap">
 <p class="eyebrow guide-crumb reveal"><a href="{{ t.chrome.home }}">SIGEL</a> / <a href="{{ K.url }}">{{ K.crumb }}</a> / {{ d.client }}</p>
 <div class="case-hero-tags reveal"><span class="case-type">{{ K.types[study.type] }}</span><span class="case-seg">{{ d.segment }}</span></div>
+{%- if d.get('headline') %}
+<h1 class="reveal case-h1-seo">{{ d.headline }}</h1>
+<p class="case-sub reveal">{{ d.title }}</p>
+{%- else %}
 <h1 class="reveal">{{ d.title }}</h1>
+{%- endif %}
 <p class="guide-lead reveal">{{ d.summary }}</p>
 <dl class="case-facts reveal">
 <div><dt>{{ L.client }}</dt><dd>{{ d.client }}</dd></div>
@@ -74,6 +82,7 @@
 {%- if d.get('done') %}<li><a href="#postup">{{ L.done }}</a></li>{% endif %}
 {%- if d.get('result') or study.get('compare') %}<li><a href="#vysledek">{{ L.result }}</a></li>{% endif %}
 {%- if d.get('quote') %}<li><a href="#klient">{{ L.quote }}</a></li>{% endif %}
+{%- if d.get('faq') %}<li><a href="#faq">{{ L.faq }}</a></li>{% endif %}
 </ol>
 </nav>
 <div class="case-content">
@@ -121,6 +130,18 @@
 <blockquote><p>{{ d.quote.text }}</p></blockquote>
 <figcaption><strong>{{ d.quote.name }}</strong><span>{{ d.quote.role }}</span></figcaption>
 </figure>
+{%- endif %}
+{%- if d.get('faq') %}
+<section class="case-sec case-faq reveal" id="faq"><h2>{{ L.faq }}</h2>
+<div class="faq-list">
+{%- for q, a in d.faq %}
+<details>
+<summary>{{ q }} <span>+</span></summary>
+<p>{{ a }}</p>
+</details>
+{%- endfor %}
+</div>
+</section>
 {%- endif %}
 {%- if study.pages | length > 1 %}
 <section class="case-gallery reveal" aria-label="{{ L.gallery }}">

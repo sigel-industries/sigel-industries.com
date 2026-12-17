@@ -1261,6 +1261,7 @@ cases:
     done: Co se udělalo
     result: Výsledek
     quote: Slovo klienta
+    faq: Časté otázky ke studii
   meta:
     client: Klient
     site: Web

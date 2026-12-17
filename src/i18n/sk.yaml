@@ -1249,6 +1249,7 @@ cases:
     done: Čo sa urobilo
     result: Výsledok
     quote: Slovo klienta
+    faq: Časté otázky k štúdii
   meta:
     client: Klient
     site: Web

@@ -124,6 +124,7 @@ twitter_description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli p
 <p>E-mail vznikl v době, kdy se nikdo neptal, jestli je odesílatel tím, za koho se vydává. Adresu v poli „Od“ může do zprávy napsat kdokoli. SPF, DKIM a DMARC jsou tři záznamy v DNS vaší domény, které příjemcům řeknou, které servery smějí za vaši doménu posílat poštu a co dělat se zprávou, která to nesplní.</p>
 <h2>Proč to firmu zajímá</h2>
 <p>Nejčastější scénář není technický útok, ale obyčejný podvod: zákazník dostane „vaši“ fakturu s jiným číslem účtu nebo kolega „váš“ e-mail s žádostí o platbu. Bez ochrany taková zpráva projde a nese vaši značku. Druhý dopad je doručitelnost: velcí poskytovatelé pošty dnes zprávy bez ověření častěji posílají do spamu a Google i Yahoo od roku 2024 vyžadují SPF, DKIM a DMARC po odesílatelích s velkým objemem pošty.</p>
+<p>Jak to vypadá v praxi: ve <a href="/pripadove-studie/weby-realitniho-trhu-2026/">studii webů realitních kanceláří</a> nemá záznam DMARC 46 % domén.</p>
 <h2>SPF: seznam povolených serverů</h2>
 <p>SPF (Sender Policy Framework) je TXT záznam, který vyjmenuje servery oprávněné posílat poštu za doménu. Vypadá například takto:</p>
 <pre><code>v=spf1 include:_spf.google.com include:spf.vas-newsletter.cz -all</code></pre>
