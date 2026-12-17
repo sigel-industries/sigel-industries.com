@@ -2016,7 +2016,7 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 .case-hero { position: relative; overflow: hidden; isolation: isolate; padding-bottom: 20px; }
 .case-hero::before { content: ""; position: absolute; z-index: -1; left: -12%; top: 10%; width: min(1000px, 80vw); height: 70%; border-radius: 40% 60% 55% 45% / 55% 40% 60% 45%; background: radial-gradient(circle at 35% 45%, rgba(77,223,200,.22), rgba(31,42,107,.3) 45%, rgba(58,31,122,.2) 62%, transparent 74%); filter: blur(12px); }
 .case-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 16px; }
-.case-hero h1 { max-width: 17ch; margin-bottom: 20px; text-shadow: 0 4px 40px rgba(0,0,0,.35); }
+.case-hero h1 { max-width: 20ch; font-size: clamp(2.6rem, 5vw, 4.6rem); margin-bottom: 20px; text-shadow: 0 4px 40px rgba(0,0,0,.35); }
 .case-facts { display: flex; flex-wrap: wrap; gap: 10px 36px; padding: 18px 0; margin-bottom: 28px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
 .case-facts dt { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .case-facts dd { margin-top: 3px; font-size: 15px; color: var(--ink); }
@@ -2238,8 +2238,23 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 760px) { .hw-grid { gap: 3px; } .home-case-actions .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .hw-grid i, .hcb-track i { transition: none; opacity: 1; transform: none; } .home-waffle.visible .hw-grid i.is-hit { animation: none; } }
 .case-sec .case-steps { margin: 18px 0 20px; }
-.case-hero h1.case-h1-seo { max-width: 20ch; font-size: clamp(2.6rem, 5vw, 4.6rem); margin-bottom: 14px; }
+.case-hero h1.case-h1-seo { margin-bottom: 14px; }
 .case-sub { margin: 0 0 18px; max-width: 30ch; font-family: "Fraunces", serif; font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.2; color: var(--warm-2); }
 .case-faq .faq-list { max-width: 860px; }
 .offer-price.is-custom { font-size: 14px; font-family: "Space Grotesk", sans-serif; color: var(--ink-2); }
 .offer-row p a { color: var(--cold); text-underline-offset: 3px; }
+
+/* hub: once cards stack, the featured one uses the same type scale as the rest */
+@media (max-width: 1000px) {
+  .case-card.is-feature h2 { font-size: clamp(1.5rem, 2.1vw, 1.9rem); }
+  .case-card.is-feature .case-metrics dd { font-size: 30px; }
+  .case-card.is-feature .case-shot { height: 230px; }
+  .case-card.is-feature .case-card-body { padding: 6px 26px 26px; }
+}
+@media (max-width: 760px) {
+  .case-card.is-feature .case-metrics dd, .case-metrics dd { font-size: 26px; }
+  .case-card.is-feature .case-metrics dd.is-long, .case-metrics dd.is-long { font-size: 22px; }
+  .case-card.is-feature .case-shot { height: 190px; }
+  .case-card.is-feature .case-card-body { padding: 4px 20px 22px; }
+}
+@media (max-width: 1000px) { .case-card.is-feature .case-metrics div:nth-child(n+3) { display: none; } .case-card.is-feature .case-card-quote { display: none; } }

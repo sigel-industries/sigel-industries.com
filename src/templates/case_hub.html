@@ -64,7 +64,7 @@
 {%- set d = s[lang] %}
 {%- set feat = loop.first %}
 <article class="case-card{{ ' is-feature' if feat }} type-{{ s.type }} reveal" data-case-type="{{ s.type }}">
-{%- set shot = (s.get('figure') or s.cover) if feat else s.cover %}
+{%- set shot = s.get('figure') or s.cover %}
 <div aria-hidden="true" class="case-shot"><div class="case-shot-page"><img alt="" decoding="async" height="{{ img_size(shot)[1] }}" loading="lazy" src="{{ shot }}" width="{{ img_size(shot)[0] }}"/>
 {%- if feat %}{% for f in d.findings %}{% if f.get('pin') %}<span class="case-pin sev-{{ f.sev }}" style="left:{{ f.pin[0] }}%;top:{{ f.pin[1] }}%">{{ loop.index }}</span>{% endif %}{% endfor %}{% endif %}
 </div></div>
