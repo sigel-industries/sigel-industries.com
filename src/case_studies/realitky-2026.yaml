@@ -39,6 +39,7 @@ cs:
     situation: Co jsme měřili
     done: Kde začít
     result: Jak si stojíte proti konkurenci
+    meaning: Co to znamená pro vaši realitku
   title: 'Čtyři základy splnily jen 2 ze 151 realitek.'
   summary: 'Rychlost na mobilu, viditelná výzva k akci, jasné místo působení a reference. Každá věc zvlášť je obyčejná, všechny čtyři na jednom webu skoro nikdo nemá.'
   downloads:
@@ -72,8 +73,37 @@ cs:
     - sev: ok
       title: Základy trh zvládá
       text: 'Šifrované spojení má 100 % webů, kontakt na dvě kliknutí 99 %, IČO nebo obchodní jméno 93 %.'
+  meaning:
+    lead: 'Čísla z trhu nejsou známka pro trh, ale měřítko pro jednu konkrétní kancelář. Co z nich plyne, když si do studie dosadíte svůj web:'
+    ladder:
+      total: 174
+      marks: [[83, 116], [88, 63]]
+      span: '+5 bodů = o 53 míst výš'
+      ends: ['174. místo', '1. místo']
+      note: 'Pořadí 174 webů realitního trhu podle Audit skóre. Mezi 83 a 88 body se tlačí 66 z nich (38 %).'
+    items:
+      - num: '53 míst'
+        title: Prostředek není bezpečí
+        text: 'Běžný web má 86 bodů a většina trhu je kolem. Kdo má 83 bodů, je na 116. místě. Kdo má 88, je na 63.'
+        you: 'Pět bodů vás posune o desítky míst. Stejně snadno vás přeskočí konkurent, který opraví pár věcí. V takhle hustém středu nerozhoduje, na kterém místě jste, ale jak malá mezera vás dělí od těch nad vámi.'
+      - num: '6 %'
+        title: Rychlý mobil je vzácnost
+        text: 'Hlavní obsah do 2,5 s ukáže na mobilu jen 6 % webů. Běžný web potřebuje 7,3 s, třetina víc než 10 s.'
+        you: 'Kdo se dostane pod 2,5 s, patří na mobilu mezi 6 % nejrychlejších. Člověk, který si mezi inzeráty otvírá weby kanceláří, to pozná dřív, než cokoli přečte.'
+      - num: '61 %'
+        title: Většina nechá klienta hledat, jak se ozvat
+        text: 'Výzvu k akci hned na první pohled má 39 % realitních webů. Zbylých 61 % ji neukáže hned.'
+        you: 'Tlačítko „Chci prodat“ nebo „Ocenit nemovitost“ na první obrazovce mobilu je jedna z nejlevnějších věcí, kterou se od většiny trhu odlišíte.'
+      - num: '2× častěji'
+        title: Nejlepší pětinu dělají drobnosti
+        text: 'Pětina webů s nejvyšším skóre má častěji hlavní adresu stránky (canonical, 91 % proti 44 %), úplný náhled při sdílení (71 % proti 29 %) a právě jeden hlavní nadpis (89 % proti 49 %).'
+        you: 'Na tohle není potřeba nový web, stačí úprava stávajícího. Samo o sobě vás to mezi nejlepší neposune, je to souvislost, ne záruka. Jenže nejlepší weby to mají skoro všechny.'
+      - num: '2 ze 43'
+        title: Dobré skóre ještě neprodává
+        text: 'Audit skóre 90 a víc má 43 realitek. Všechny čtyři základy z nich splnily jen dvě.'
+        you: 'Skóre měří techniku. Jestli klient z webu pozná, co děláte, kde a proč zrovna vy, je druhá půlka. Proto audit čte i text webu, nejen čísla z měření rychlosti.'
   done: '<ol class="case-steps"><li><strong>Řekněte hned, co děláte a kde.</strong> Službu a město do nadpisu úvodní stránky.</li><li><strong>Zrychlete první obrazovku na mobilu.</strong> Cíl je do 2,5 s.</li><li><strong>Dejte výzvu k akci nahoru.</strong> „Chci prodat“ nebo „Zavolejte mi“ na první obrazovku mobilu.</li><li><strong>Zkontrolujte čitelnost.</strong> Co v telefonu luštíte, nechte ztmavit nebo zvětšit.</li><li><strong>Nastavte DMARC.</strong> Nejdřív v režimu sledování (p=none).</li><li><strong>Zapněte HSTS.</strong> Až když všechno běží přes HTTPS.</li></ol>'
-  result: '<p>Studie je postavená tak, abyste do ní mohli dosadit svůj web a hned vidět, kde stojíte proti konkurenci:</p><ol class="case-steps"><li><strong>Rychlost na mobilu.</strong> Změřte úvodní stránku v PageSpeed Insights. Běžný web realitky ukáže hlavní obsah za 7,3 s. Do 2,5 s se vejde jen 6 % webů, nad 10 s je 30 %.</li><li><strong>Audit skóre.</strong> Běžný web má 86 bodů, 90 a víc má nejlepších 30 %. Weby jsou si blízko: 83 bodů je 116. místo ze 174, 88 bodů už 63. místo.</li><li><strong>Čtyři základy.</strong> Rychlý mobil, výzva k akci hned vidět, místo působení v hlavním sdělení a reference. Všechny čtyři má 2 ze 151 realitek.</li><li><strong>Technika a komunikace.</strong> Dobré v obojím je jen 32 % webů. Stačí být dobrý v obojím a jste v první třetině trhu.</li><li><strong>Bezpečnost e-mailu.</strong> DMARC má 54 % domén, vynucené šifrování (HSTS) 23 % webů.</li></ol><p>Audit jednoho webu počítá Audit skóre stejně jako tahle studie. Po auditu proto přesně víte, kde mezi 174 weby realitního trhu stojíte a co vás dělí od lepších.</p>'
+  result: '<p>Studie je postavená tak, abyste do ní mohli dosadit svůj web a hned vidět, kde stojíte proti konkurenci:</p><ol class="case-steps"><li><strong>Rychlost na mobilu.</strong> Změřte úvodní stránku v PageSpeed Insights. Běžný web realitky ukáže hlavní obsah za 7,3 s. Do 2,5 s se vejde jen 6 % webů, nad 10 s je 30 %.</li><li><strong>Audit skóre.</strong> Běžný web má 86 bodů, 90 a víc má nejlepších 30 %.</li><li><strong>Čtyři základy.</strong> Rychlý mobil, výzva k akci hned vidět, místo působení v hlavním sdělení a reference. Všechny čtyři má 2 ze 151 realitek.</li><li><strong>Technika a komunikace.</strong> Dobré v obojím je jen 32 % webů. Stačí být dobrý v obojím a jste v první třetině trhu.</li><li><strong>Bezpečnost e-mailu.</strong> DMARC má 54 % domén, vynucené šifrování (HSTS) 23 % webů.</li></ol><p>Audit jednoho webu počítá Audit skóre stejně jako tahle studie. Po auditu proto přesně víte, kde mezi 174 weby realitního trhu stojíte a co vás dělí od lepších.</p>'
   home:
     eyebrow: Případová studie · Weby realitního trhu 2026
     h2: ['Čtyři základy splnily', 'jen 2 ze 151', 'realitních webů.']
@@ -113,6 +143,7 @@ sk:
     situation: Čo sme merali
     done: Kde začať
     result: Ako si stojíte proti konkurencii
+    meaning: Čo to znamená pre vašu realitku
   title: 'Štyri základy splnili iba 2 zo 151 realitiek.'
   summary: 'Rýchlosť na mobile, viditeľná výzva na akciu, jasné miesto pôsobenia a referencie. Každá vec zvlášť je obyčajná, všetky štyri na jednom webe skoro nikto nemá.'
   downloads:
@@ -146,8 +177,37 @@ sk:
     - sev: ok
       title: Základy trh zvláda
       text: 'Šifrované spojenie má 100 % webov, kontakt na dve kliknutia 99 %, IČO alebo obchodné meno 93 %.'
+  meaning:
+    lead: 'Čísla z trhu nie sú známka pre trh, ale meradlo pre jednu konkrétnu kanceláriu. Čo z nich vyplýva, keď si do štúdie dosadíte svoj web:'
+    ladder:
+      total: 174
+      marks: [[83, 116], [88, 63]]
+      span: '+5 bodov = o 53 miest vyššie'
+      ends: ['174. miesto', '1. miesto']
+      note: 'Poradie 174 webov realitného trhu podľa Audit skóre. Medzi 83 a 88 bodmi sa tlačí 66 z nich (38 %).'
+    items:
+      - num: '53 miest'
+        title: Stred nie je bezpečie
+        text: 'Bežný web má 86 bodov a väčšina trhu je okolo. Kto má 83 bodov, je na 116. mieste. Kto má 88, je na 63.'
+        you: 'Päť bodov vás posunie o desiatky miest. Rovnako ľahko vás preskočí konkurent, ktorý opraví pár vecí. V takto hustom strede nerozhoduje, na ktorom mieste ste, ale aká malá medzera vás delí od tých nad vami.'
+      - num: '6 %'
+        title: Rýchly mobil je vzácnosť
+        text: 'Hlavný obsah do 2,5 s ukáže na mobile iba 6 % webov. Bežný web potrebuje 7,3 s, tretina viac než 10 s.'
+        you: 'Kto sa dostane pod 2,5 s, patrí na mobile medzi 6 % najrýchlejších. Človek, ktorý si medzi inzerátmi otvára weby kancelárií, to spozná skôr, než čokoľvek prečíta.'
+      - num: '61 %'
+        title: Väčšina nechá klienta hľadať, ako sa ozvať
+        text: 'Výzvu na akciu hneď na prvý pohľad má 39 % realitných webov. Zvyšných 61 % ju neukáže hneď.'
+        you: 'Tlačidlo „Chcem predať“ alebo „Oceniť nehnuteľnosť“ na prvej obrazovke mobilu je jedna z najlacnejších vecí, ktorou sa od väčšiny trhu odlíšite.'
+      - num: '2× častejšie'
+        title: Najlepšiu pätinu robia drobnosti
+        text: 'Pätina webov s najvyšším skóre má častejšie hlavnú adresu stránky (canonical, 91 % proti 44 %), úplný náhľad pri zdieľaní (71 % proti 29 %) a práve jeden hlavný nadpis (89 % proti 49 %).'
+        you: 'Na toto netreba nový web, stačí úprava súčasného. Samo osebe vás to medzi najlepšie neposunie, je to súvislosť, nie záruka. Lenže najlepšie weby to majú skoro všetky.'
+      - num: '2 zo 43'
+        title: Dobré skóre ešte nepredáva
+        text: 'Audit skóre 90 a viac má 43 realitiek. Všetky štyri základy z nich splnili iba dve.'
+        you: 'Skóre meria techniku. Či klient z webu spozná, čo robíte, kde a prečo práve vy, je druhá polovica. Preto audit číta aj text webu, nielen čísla z merania rýchlosti.'
   done: '<ol class="case-steps"><li><strong>Povedzte hneď, čo robíte a kde.</strong> Službu a mesto do nadpisu úvodnej stránky.</li><li><strong>Zrýchlite prvú obrazovku na mobile.</strong> Cieľ je do 2,5 s.</li><li><strong>Dajte výzvu na akciu hore.</strong> „Chcem predať“ alebo „Zavolajte mi“ na prvú obrazovku mobilu.</li><li><strong>Skontrolujte čitateľnosť.</strong> Čo v telefóne lúštite, nechajte stmaviť alebo zväčšiť.</li><li><strong>Nastavte DMARC.</strong> Najprv v režime sledovania (p=none).</li><li><strong>Zapnite HSTS.</strong> Až keď všetko beží cez HTTPS.</li></ol>'
-  result: '<p>Štúdia je postavená tak, aby ste do nej mohli dosadiť svoj web a hneď vidieť, kde stojíte proti konkurencii:</p><ol class="case-steps"><li><strong>Rýchlosť na mobile.</strong> Zmerajte úvodnú stránku v PageSpeed Insights. Bežný web realitky ukáže hlavný obsah za 7,3 s. Do 2,5 s sa zmestí iba 6 % webov, nad 10 s je 30 %.</li><li><strong>Audit skóre.</strong> Bežný web má 86 bodov, 90 a viac má najlepších 30 %. Weby sú si blízko: 83 bodov je 116. miesto zo 174, 88 bodov už 63. miesto.</li><li><strong>Štyri základy.</strong> Rýchly mobil, výzva na akciu hneď viditeľná, miesto pôsobenia v hlavnom posolstve a referencie. Všetky štyri má 2 zo 151 realitiek.</li><li><strong>Technika a komunikácia.</strong> Dobré v oboch je iba 32 % webov. Stačí byť dobrý v oboch a ste v prvej tretine trhu.</li><li><strong>Bezpečnosť e-mailu.</strong> DMARC má 54 % domén, vynútené šifrovanie (HSTS) 23 % webov.</li></ol><p>Audit jedného webu počíta Audit skóre rovnako ako táto štúdia. Po audite preto presne viete, kde medzi 174 webmi realitného trhu stojíte a čo vás delí od lepších.</p>'
+  result: '<p>Štúdia je postavená tak, aby ste do nej mohli dosadiť svoj web a hneď vidieť, kde stojíte proti konkurencii:</p><ol class="case-steps"><li><strong>Rýchlosť na mobile.</strong> Zmerajte úvodnú stránku v PageSpeed Insights. Bežný web realitky ukáže hlavný obsah za 7,3 s. Do 2,5 s sa zmestí iba 6 % webov, nad 10 s je 30 %.</li><li><strong>Audit skóre.</strong> Bežný web má 86 bodov, 90 a viac má najlepších 30 %.</li><li><strong>Štyri základy.</strong> Rýchly mobil, výzva na akciu hneď viditeľná, miesto pôsobenia v hlavnom posolstve a referencie. Všetky štyri má 2 zo 151 realitiek.</li><li><strong>Technika a komunikácia.</strong> Dobré v oboch je iba 32 % webov. Stačí byť dobrý v oboch a ste v prvej tretine trhu.</li><li><strong>Bezpečnosť e-mailu.</strong> DMARC má 54 % domén, vynútené šifrovanie (HSTS) 23 % webov.</li></ol><p>Audit jedného webu počíta Audit skóre rovnako ako táto štúdia. Po audite preto presne viete, kde medzi 174 webmi realitného trhu stojíte a čo vás delí od lepších.</p>'
   home:
     eyebrow: Prípadová štúdia · Weby realitného trhu 2026
     h2: ['Štyri základy splnili', 'iba 2 zo 151', 'realitných webov.']

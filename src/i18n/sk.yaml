@@ -1263,6 +1263,7 @@ cases:
     quote: Slovo klienta
     faq: Časté otázky k štúdii
     related: Súvisiaci sprievodcovia
+    meaning: Čo to pre vás znamená
   meta:
     client: Klient
     site: Web
@@ -1276,6 +1277,8 @@ cases:
   before: Pred
   after: Po
   home_all: Všetky prípadové štúdie
+  home_case_tag: Prípadová štúdia
+  meaning_you: 'Pre vás:'
   home_dl: Stiahnuť štúdiu
   home_read: Čítať celú štúdiu
   lb_close: Zavrieť galériu

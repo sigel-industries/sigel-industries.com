@@ -1054,3 +1054,41 @@
     x0 = null;
   });
 })();
+
+// Homepage case studies: tabs, arrows, swipe (native scroll-snap)
+document.querySelectorAll('[data-hc]').forEach((root) => {
+  const track = root.querySelector('.hc-track');
+  const slides = Array.from(track.children);
+  const tabs = Array.from(root.querySelectorAll('[data-hc-go]'));
+  const arrows = Array.from(root.querySelectorAll('[data-hc-step]'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+  const sync = () => {
+    tabs.forEach((t, i) => t.setAttribute('aria-selected', i === cur ? 'true' : 'false'));
+    arrows.forEach((a) => { const s = +a.dataset.hcStep; a.disabled = (s < 0 && cur === 0) || (s > 0 && cur === slides.length - 1); });
+    const tab = tabs[cur];
+    if (tab) tab.parentElement.scrollTo({ left: tab.offsetLeft - 4, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const go = (i) => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: slides[cur].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    sync();
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => go(+t.dataset.hcGo)));
+  arrows.forEach((a) => a.addEventListener('click', () => go(cur + +a.dataset.hcStep)));
+  root.addEventListener('keydown', (e) => {
+    if (!e.target.closest('.hc-tabs, .hc-arrows')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); tabs[cur] && tabs[cur].focus(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); tabs[cur] && tabs[cur].focus(); }
+  });
+  let settle = 0;
+  track.addEventListener('scroll', () => {
+    clearTimeout(settle);
+    settle = setTimeout(() => {
+      const x = track.scrollLeft;
+      let best = 0;
+      slides.forEach((s, i) => { if (Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x)) best = i; });
+      if (best !== cur) { cur = best; sync(); }
+    }, 90);
+  }, { passive: true });
+});

@@ -1,10 +1,32 @@
-{#- Homepage proof block: the newest published study that defines a `home` teaser (CZ/SK only) -#}
-{%- set feat = namespace(s=none) %}
-{%- if t.get('cases') %}{% for s in cases %}{% if feat.s is none and s.status == 'published' and s[lang].get('home') %}{% set feat.s = s %}{% endif %}{% endfor %}{% endif %}
-{%- if feat.s %}
-{%- set s = feat.s %}{% set d = s[lang] %}{% set H = d.home %}{% set K = t.cases %}
-<section class="section sec-cases" id="{{ 'pripadove-studie' }}">
-<div class="wrap home-case">
+{#- Homepage proof block (CZ/SK only): the newest published study with a `home` teaser leads,
+    the other published studies follow as swipeable slides. -#}
+{%- set hc = namespace(lead=none, rest=[]) %}
+{%- if t.get('cases') %}
+{%- for s in cases %}{% if hc.lead is none and s.status == 'published' and s[lang].get('home') %}{% set hc.lead = s %}{% endif %}{% endfor %}
+{%- for s in cases %}{% if s.status == 'published' and s is not sameas hc.lead %}{% set hc.rest = hc.rest + [s] %}{% endif %}{% endfor %}
+{%- endif %}
+{%- if hc.lead %}
+{%- set K = t.cases %}
+{%- set slides = [hc.lead] + hc.rest %}
+<section class="section sec-cases" id="pripadove-studie"{% if slides | length > 1 %} data-hc=""{% endif %}>
+<div class="wrap">
+{%- if slides | length > 1 %}
+<div class="hc-nav reveal">
+<div class="hc-tabs" role="tablist" aria-label="{{ K.crumb }}">
+{%- for s in slides %}
+<button aria-controls="hc-{{ s.slug }}" aria-selected="{{ 'true' if loop.first else 'false' }}" class="hc-tab" data-hc-go="{{ loop.index0 }}" role="tab" type="button"><b>{{ s[lang].client }}</b><small>{{ K.types[s.type] }}</small></button>
+{%- endfor %}
+</div>
+<div class="hc-arrows">
+<button aria-label="{{ K.lb_prev }}" class="hc-arrow" data-hc-step="-1" disabled="" type="button">‹</button>
+<button aria-label="{{ K.lb_next }}" class="hc-arrow" data-hc-step="1" type="button">›</button>
+</div>
+</div>
+{%- endif %}
+<div class="hc-track">
+{%- for s in slides %}{% set d = s[lang] %}
+{%- if loop.first %}{% set H = d.home %}
+<div class="hc-slide home-case" id="hc-{{ s.slug }}" role="tabpanel">
 <div class="home-case-copy">
 <p class="tag cold reveal">{{ H.eyebrow }}</p>
 <h2 class="reveal">{{ H.h2[0] }} <em>{{ H.h2[1] }}</em> {{ H.h2[2] }}</h2>
@@ -18,7 +40,6 @@
 <a class="btn btn-primary" data-track="home-case" href="{{ d.url }}">{{ K.home_read }}</a>
 {%- if d.get('downloads') %}<a class="home-case-dl" data-track="home-case-download" download="" href="{{ d.downloads[0][1] }}">{{ K.home_dl }} <small>{{ d.downloads[0][2] }}</small></a>{% endif %}
 </div>
-<a class="home-case-all reveal" href="{{ K.url }}">{{ K.home_all }} <span aria-hidden="true">→</span></a>
 </div>
 {%- if s.get('waffle') %}
 {%- set total, hit, unknown = s.waffle %}
@@ -30,6 +51,29 @@
 <figcaption class="hw-legend"><span class="is-hit">{{ hit }} {{ H.legend[0] }}</span><span>{{ total - hit - unknown }} {{ H.legend[1] }}</span>{% if unknown %}<span class="is-unknown">{{ unknown }} {{ H.legend[2] }}</span>{% endif %}</figcaption>
 </figure>
 {%- endif %}
+</div>
+{%- else %}
+{%- set fig = s.get('figure') or s.cover %}
+<div class="hc-slide home-case is-study" id="hc-{{ s.slug }}" role="tabpanel">
+<div class="home-case-copy">
+<p class="tag cold">{{ K.home_case_tag }} · {{ d.client }}</p>
+<h2 class="hc-title">{{ d.title }}</h2>
+<p class="home-case-lead">{{ d.summary }}</p>
+<dl class="hc-metrics">
+{%- for label, value, note in d.metrics[:2] %}
+<div><dt>{{ label }}</dt><dd class="{{ 'is-long' if value | length > 5 }}">{{ value }}</dd></div>
+{%- endfor %}
+</dl>
+<div class="home-case-actions">
+<a class="btn btn-primary" data-track="home-case" href="{{ d.url }}">{{ K.home_read }}</a>
+</div>
+</div>
+<a aria-hidden="true" class="hc-shot" href="{{ d.url }}" tabindex="-1"><img alt="" decoding="async" height="{{ img_size(fig)[1] }}" loading="lazy" src="{{ fig }}" width="{{ img_size(fig)[0] }}"/></a>
+</div>
+{%- endif %}
+{%- endfor %}
+</div>
+<a class="home-case-all" href="{{ K.url }}">{{ K.home_all }} <span aria-hidden="true">→</span></a>
 </div>
 </section>
 {%- endif %}

@@ -79,6 +79,7 @@
 <ol>
 {%- if d.get('situation') %}<li><a href="#situace">{{ L.situation }}</a></li>{% endif %}
 <li><a href="#nalezy">{{ L.findings }}</a></li>
+{%- if d.get('meaning') %}<li><a href="#vyznam">{{ L.meaning }}</a></li>{% endif %}
 {%- if d.get('done') %}<li><a href="#postup">{{ L.done }}</a></li>{% endif %}
 {%- if d.get('result') or study.get('compare') %}<li><a href="#vysledek">{{ L.result }}</a></li>{% endif %}
 {%- if d.get('quote') %}<li><a href="#klient">{{ L.quote }}</a></li>{% endif %}
@@ -106,6 +107,29 @@
 </ol>
 </div>
 </section>
+{%- if d.get('meaning') %}{% set ns.step = ns.step + 1 %}{% set M = d.meaning %}
+<section class="case-sec case-meaning" id="vyznam"><span class="case-step reveal">{{ '%02d' % ns.step }}</span><h2 class="reveal">{{ L.meaning }}</h2>
+{%- if M.get('lead') %}<p class="reveal">{{ M.lead }}</p>{% endif %}
+{%- if M.get('ladder') %}{% set R = M.ladder %}{% set span = R.total - 1 %}
+{%- set a = (R.total - R.marks[0][1]) / span * 100 %}{% set b = (R.total - R.marks[1][1]) / span * 100 %}
+<figure class="case-ladder reveal" style="--a:{{ '%.1f' % a }}%;--b:{{ '%.1f' % b }}%">
+<div aria-hidden="true" class="cl-scale">
+<span class="cl-mark is-a"><b>{{ R.marks[0][1] }}.</b><small>{{ R.marks[0][0] }} b.</small></span>
+<span class="cl-mark is-b"><b>{{ R.marks[1][1] }}.</b><small>{{ R.marks[1][0] }} b.</small></span>
+<div class="cl-track"><i class="cl-gap"></i></div>
+<span class="cl-span">{{ R.span }}</span>
+<div class="cl-ends"><span>{{ R.ends[0] }}</span><span>{{ R.ends[1] }}</span></div>
+</div>
+<figcaption>{{ R.note }}</figcaption>
+</figure>
+{%- endif %}
+<ol class="case-meaning-list">
+{%- for m in M['items'] %}
+<li class="reveal"><span class="cm-num">{{ m.num }}</span><div><h3>{{ m.title }}</h3><p class="cm-fact">{{ m.text }}</p><p class="cm-you"><strong>{{ K.meaning_you }}</strong> {{ m.you }}</p></div></li>
+{%- endfor %}
+</ol>
+</section>
+{%- endif %}
 {%- if d.get('done') %}{% set ns.step = ns.step + 1 %}
 <section class="case-sec reveal" id="postup"><span class="case-step">{{ '%02d' % ns.step }}</span><h2>{{ L.done }}</h2>{{ prose(d.done) }}</section>
 {%- endif %}
