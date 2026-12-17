@@ -1111,38 +1111,64 @@
   });
 })();
 
-// Homepage case studies: tabs, arrows and swipe. The rail moves by whole slides (transform),
-// so the position is exact on every browser and the block takes the height of the visible study.
+// Homepage case studies: tabs, arrows and swipe, endless in both directions.
+// The rail moves by whole slides (transform), so the position is exact on every browser.
+// A copy of the last study sits before the first and a copy of the first after the last:
+// after sliding onto a copy, the rail jumps without animation to the real study.
 document.querySelectorAll('[data-hc]').forEach((root) => {
   const track = root.querySelector('.hc-track');
   const rail = root.querySelector('.hc-rail');
-  const slides = Array.from(rail.children);
+  const real = Array.from(rail.children);
+  const n = real.length;
   const tabs = Array.from(root.querySelectorAll('[data-hc-go]'));
   const arrows = Array.from(root.querySelectorAll('[data-hc-step]'));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0;
-  const fit = () => { track.style.height = slides[cur].offsetHeight + 'px'; };
-  const place = (dx = 0) => { rail.style.transform = `translate3d(calc(${-cur * 100}% + ${dx}px), 0, 0)`; };
-  const go = (i) => {
-    cur = Math.max(0, Math.min(slides.length - 1, i));
-    place(); fit();
-    slides.forEach((s, n) => { s.toggleAttribute('inert', n !== cur); s.setAttribute('aria-hidden', n === cur ? 'false' : 'true'); });
-    tabs.forEach((t, n) => t.setAttribute('aria-selected', n === cur ? 'true' : 'false'));
-    arrows.forEach((a) => { const s = +a.dataset.hcStep; a.disabled = (s < 0 && cur === 0) || (s > 0 && cur === slides.length - 1); });
-    const tab = tabs[cur];
-    if (tab) tab.parentElement.scrollTo({ left: tab.offsetLeft - 4, behavior: reduce ? 'auto' : 'smooth' });
+  const copy = (el) => {
+    const c = el.cloneNode(true);
+    c.removeAttribute('id'); c.removeAttribute('role'); c.setAttribute('aria-hidden', 'true'); c.inert = true;
+    c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
+    c.querySelectorAll('.reveal').forEach((x) => x.classList.add('visible'));
+    return c;
   };
-  tabs.forEach((t) => t.addEventListener('click', () => go(+t.dataset.hcGo)));
-  arrows.forEach((a) => a.addEventListener('click', () => go(cur + +a.dataset.hcStep)));
+  rail.insertBefore(copy(real[n - 1]), real[0]);
+  rail.appendChild(copy(real[0]));
+  const all = Array.from(rail.children); // [copy of last, ...real, copy of first]
+  let pos = 1; // index in `all`
+  const cur = () => (pos - 1 + n) % n; // index of the real study shown
+  const fit = () => { track.style.height = all[pos].offsetHeight + 'px'; };
+  const place = (dx = 0) => { rail.style.transform = `translate3d(calc(${-pos * 100}% + ${dx}px), 0, 0)`; };
+  const jump = (p) => { rail.classList.add('is-dragging'); pos = p; place(); void rail.offsetWidth; rail.classList.remove('is-dragging'); };
+  const sync = () => {
+    const c = cur();
+    real.forEach((s, i) => { s.inert = i !== c; s.setAttribute('aria-hidden', i === c ? 'false' : 'true'); });
+    tabs.forEach((t, i) => t.setAttribute('aria-selected', i === c ? 'true' : 'false'));
+    const tab = tabs[c];
+    if (tab) tab.parentElement.scrollTo({ left: tab.offsetLeft - 4, behavior: reduce ? 'auto' : 'smooth' });
+    fit();
+  };
+  const to = (p) => {
+    if (p < 0 || p > n + 1) return;
+    pos = p; place(); sync();
+    if (reduce) settle();
+  };
+  // After the slide animation: standing on a copy means jump to the real study.
+  const settle = () => { if (pos === 0) jump(n); else if (pos === n + 1) jump(1); };
+  rail.addEventListener('transitionend', (e) => { if (e.target === rail && e.propertyName === 'transform') settle(); });
+  const step = (d) => { settle(); to(pos + d); };
+  tabs.forEach((t) => t.addEventListener('click', () => { settle(); to(+t.dataset.hcGo + 1); }));
+  arrows.forEach((a) => { a.disabled = false; a.addEventListener('click', () => step(+a.dataset.hcStep)); });
   root.addEventListener('keydown', (e) => {
     if (!e.target.closest('.hc-tabs, .hc-arrows')) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); tabs[cur] && tabs[cur].focus(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); tabs[cur] && tabs[cur].focus(); }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1);
+      if (e.target.closest('.hc-tabs') && tabs[cur()]) tabs[cur()].focus();
+    }
   });
   // Swipe: horizontal drags move the rail, vertical ones scroll the page (touch-action: pan-y).
   let x0 = 0, y0 = 0, dx = 0, t0 = 0, drag = null;
   rail.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse') return;
+    settle();
     x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); drag = 'pending';
   });
   rail.addEventListener('pointermove', (e) => {
@@ -1154,21 +1180,19 @@ document.querySelectorAll('[data-hc]').forEach((root) => {
       drag = 'x'; rail.classList.add('is-dragging');
       try { rail.setPointerCapture(e.pointerId); } catch (err) { /* pointer already released */ }
     }
-    const edge = (cur === 0 && mx > 0) || (cur === slides.length - 1 && mx < 0);
-    dx = edge ? mx / 3 : mx;
-    place(dx);
+    dx = mx; place(dx);
   });
   const end = () => {
     if (drag !== 'x') { drag = null; return; }
     drag = null; rail.classList.remove('is-dragging');
     const fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
     const far = Math.abs(dx) > track.offsetWidth * 0.2;
-    go((fast || far) && dx !== 0 ? cur + (dx < 0 ? 1 : -1) : cur);
+    to((fast || far) && dx !== 0 ? pos + (dx < 0 ? 1 : -1) : pos);
   };
   rail.addEventListener('pointerup', end);
   rail.addEventListener('pointercancel', end);
   // A swipe must not also open the study link under the finger.
   rail.addEventListener('click', (e) => { if (Math.abs(dx) > 8) { e.preventDefault(); e.stopPropagation(); dx = 0; } }, true);
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); slides.forEach((s) => ro.observe(s)); }
-  go(0);
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); all.forEach((s) => ro.observe(s)); }
+  jump(1); sync();
 });

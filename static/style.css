@@ -1048,9 +1048,9 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 .pr-scale-band { position: absolute; top: 48px; height: 14px; border-radius: 0 7px 7px 0; background: linear-gradient(90deg, rgba(255,140,71,.55), rgba(255,140,71,.12)); }
 .pr-scale-band span { position: absolute; left: 14px; top: 24px; color: var(--ink-2); font-size: 12.5px; white-space: nowrap; }
 .pr-scale-band b { margin-right: 6px; color: var(--warm-2); font-weight: 600; }
-.pr-scale-mark { position: absolute; top: -6px; transform: translateX(-50%); padding-bottom: 46px; color: var(--ink-2); font-size: 12.5px; text-align: center; white-space: nowrap; }
+.pr-scale-mark { position: absolute; top: -6px; transform: translateX(-8px); padding-bottom: 46px; color: var(--ink-2); font-size: 12.5px; text-align: left; white-space: nowrap; }
 .pr-scale-mark b { display: block; color: var(--cold); font-family: "Fraunces", serif; font-size: 22px; font-weight: 500; }
-.pr-scale-mark::after { content: ""; position: absolute; left: 50%; bottom: 25px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--cold); box-shadow: 0 0 0 6px rgba(77,223,200,.15), 0 0 24px rgba(77,223,200,.6); }
+.pr-scale-mark::after { content: ""; position: absolute; left: 0; bottom: 25px; width: 16px; height: 16px; border-radius: 50%; background: var(--cold); box-shadow: 0 0 0 6px rgba(77,223,200,.15), 0 0 24px rgba(77,223,200,.6); }
 .pr-scale-axis { position: relative; height: 20px; margin-top: 4px; color: var(--ink-3); font-family: "JetBrains Mono", monospace; font-size: 12px; }
 .pr-scale-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 .pr-scale-axis span:first-child { transform: none; }
