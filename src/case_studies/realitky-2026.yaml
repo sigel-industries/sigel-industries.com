@@ -12,16 +12,17 @@ og_image: /assets/case/realitky-2026/og.jpg
 pages: [/assets/case/realitky-2026/p1.webp, /assets/case/realitky-2026/p2.webp, /assets/case/realitky-2026/p3.webp, /assets/case/realitky-2026/p4.webp, /assets/case/realitky-2026/p5.webp, /assets/case/realitky-2026/p6.webp, /assets/case/realitky-2026/p7.webp]
 cs:
   url: /pripadove-studie/weby-realitniho-trhu-2026/
-  seo_title: 'Weby realitních kanceláří v ČR 2026: studie 181 webů | SIGEL'
-  description: 'Jak dopadly weby realitních kanceláří v ČR? Změřili jsme 181 webů: 4 základy splnily jen 2 ze 151 realitek, na mobilu web naskočí za 7,3 s. Studie zdarma.'
-  headline: 'Weby realitních kanceláří v ČR 2026: studie 181 webů'
-  keywords: [weby realitních kanceláří, web realitní kanceláře, realitní trh 2026, studie webů, rychlost webu na mobilu, benchmark realitek]
+  seo_title: 'Weby realitních kanceláří 2026: srovnání konkurence | SIGEL'
+  description: 'Srovnání 181 webů realitních kanceláří v ČR: jak si stojíte proti konkurenci. 4 základy splnily jen 2 ze 151 realitek, mobil 7,3 s. Studie zdarma (PDF).'
+  headline: 'Weby realitních kanceláří v ČR 2026: srovnání 181 webů'
+  keywords: [weby realitních kanceláří, srovnání webů realitních kanceláří, konkurence realitních kanceláří, web realitní kanceláře, realitní trh 2026, studie webů, rychlost webu na mobilu, benchmark realitek]
   faq:
     - ['Jak rychle se načítají weby realitních kanceláří na mobilu?', 'Běžný web realitního trhu ukáže hlavní obsah na počítači za 1,7 s, na mobilu až za 7,3 s. Do 2,5 s, které Google považuje za dobrý výsledek, se na mobilu vejde jen 6 % webů a 30 % potřebuje víc než 10 s.']
     - ['Kolik realitních kanceláří má web, který splňuje základy?', 'Všechny čtyři základy splnily jen 2 ze 151 realitních webů: hlavní obsah na mobilu do 4 s (17 % webů), výzva k akci hned vidět (39 %), místo působení v hlavním sdělení (66 %) a reference (68 %).']
     - ['Jaké chyby mají weby realitek nejčastěji?', 'Pomalé zobrazení na mobilu (96 % webů), malé dotykové cíle (95 %), obrázky ve starém formátu (72 %), přístupnost podle Lighthouse pod 90 bodů (70 %) a nízký kontrast textu (69 %).']
     - ['Mají weby realitek ochranu proti podvrženým e-mailům?', 'Záznam DMARC nemá 46 % domén realitního trhu a vynucené šifrování (HSTS) chybí na 77 % webů. Šifrované spojení (HTTPS) má 100 % ověřených webů.']
     - ['Jak jste weby vybírali a měřili?', 'Prověřili jsme 259 adres realitních kanceláří, makléřů, portálů a příbuzných oborů a 11.–13. 12. 2026 změřili 181 webů, z toho 151 realitek. Stejným auditem SIGEL Web Intelligence, jaký dostává klient: Lighthouse na počítači i mobilu, technika, SEO, bezpečnost, přístupnost a orientační čtení textu.']
+    - ['Jak je na tom můj web proti konkurenci?', 'Dosaďte si čísla svého webu: běžný web realitky má Audit skóre 86 a na mobilu ukáže hlavní obsah za 7,3 s. Skóre 90 a víc má nejlepších 30 % webů, mobil do 2,5 s jen 6 %. Audit jednoho webu počítá skóre stejně jako studie, takže ukáže přesné místo mezi 174 weby.']
     - ['Je ve studii i moje realitní kancelář?', 'Veřejné vydání neuvádí jména firem ani webů. Stejný audit si můžete objednat pro svůj web a uvidíte, co přesně opravit a v jakém pořadí.']
     - ['Je studie zdarma?', 'Ano. Celá studie (68 stran) i sedmistránkový výtah jsou ke stažení jako PDF bez registrace.']
   client: Realitní trh v ČR
@@ -37,6 +38,7 @@ cs:
     date: Měřeno
     situation: Co jsme měřili
     done: Kde začít
+    result: Jak si stojíte proti konkurenci
   title: 'Čtyři základy splnily jen 2 ze 151 realitek.'
   summary: 'Rychlost na mobilu, viditelná výzva k akci, jasné místo působení a reference. Každá věc zvlášť je obyčejná, všechny čtyři na jednom webu skoro nikdo nemá.'
   downloads:
@@ -71,7 +73,7 @@ cs:
       title: Základy trh zvládá
       text: 'Šifrované spojení má 100 % webů, kontakt na dvě kliknutí 99 %, IČO nebo obchodní jméno 93 %.'
   done: '<ol class="case-steps"><li><strong>Řekněte hned, co děláte a kde.</strong> Službu a město do nadpisu úvodní stránky.</li><li><strong>Zrychlete první obrazovku na mobilu.</strong> Cíl je do 2,5 s.</li><li><strong>Dejte výzvu k akci nahoru.</strong> „Chci prodat“ nebo „Zavolejte mi“ na první obrazovku mobilu.</li><li><strong>Zkontrolujte čitelnost.</strong> Co v telefonu luštíte, nechte ztmavit nebo zvětšit.</li><li><strong>Nastavte DMARC.</strong> Nejdřív v režimu sledování (p=none).</li><li><strong>Zapněte HSTS.</strong> Až když všechno běží přes HTTPS.</li></ol>'
-  result: ''
+  result: '<p>Studie je postavená tak, abyste do ní mohli dosadit svůj web a hned vidět, kde stojíte proti konkurenci:</p><ol class="case-steps"><li><strong>Rychlost na mobilu.</strong> Změřte úvodní stránku v PageSpeed Insights. Běžný web realitky ukáže hlavní obsah za 7,3 s. Do 2,5 s se vejde jen 6 % webů, nad 10 s je 30 %.</li><li><strong>Audit skóre.</strong> Běžný web má 86 bodů, 90 a víc má nejlepších 30 %. Weby jsou si blízko: 83 bodů je 116. místo ze 174, 88 bodů už 63. místo.</li><li><strong>Čtyři základy.</strong> Rychlý mobil, výzva k akci hned vidět, místo působení v hlavním sdělení a reference. Všechny čtyři má 2 ze 151 realitek.</li><li><strong>Technika a komunikace.</strong> Dobré v obojím je jen 32 % webů. Stačí být dobrý v obojím a jste v první třetině trhu.</li><li><strong>Bezpečnost e-mailu.</strong> DMARC má 54 % domén, vynucené šifrování (HSTS) 23 % webů.</li></ol><p>Audit jednoho webu počítá Audit skóre stejně jako tahle studie. Po auditu proto přesně víte, kde mezi 174 weby realitního trhu stojíte a co vás dělí od lepších.</p>'
   home:
     eyebrow: Případová studie · Weby realitního trhu 2026
     h2: ['Čtyři základy splnily', 'jen 2 ze 151', 'realitních webů.']
@@ -84,16 +86,17 @@ cs:
     legend: ['splnily vše', 'aspoň jedna věc nevyšla', 'nedalo se ověřit']
 sk:
   url: /sk/pripadove-studie/weby-realitneho-trhu-2026/
-  seo_title: 'Weby realitných kancelárií v ČR 2026: štúdia 181 webov | SIGEL'
-  description: 'Ako dopadli weby realitných kancelárií v ČR? Zmerali sme 181 webov: 4 základy splnili iba 2 zo 151 realitiek, na mobile web naskočí za 7,3 s. Štúdia zadarmo.'
-  headline: 'Weby realitných kancelárií v ČR 2026: štúdia 181 webov'
-  keywords: [weby realitných kancelárií, web realitnej kancelárie, realitný trh 2026, štúdia webov, rýchlosť webu na mobile]
+  seo_title: 'Weby realitných kancelárií 2026: porovnanie konkurencie | SIGEL'
+  description: 'Porovnanie 181 webov realitných kancelárií v ČR: ako si stojíte proti konkurencii. 4 základy splnili iba 2 zo 151 realitiek, mobil 7,3 s. Štúdia zadarmo.'
+  headline: 'Weby realitných kancelárií v ČR 2026: porovnanie 181 webov'
+  keywords: [weby realitných kancelárií, porovnanie webov realitných kancelárií, konkurencia realitných kancelárií, web realitnej kancelárie, realitný trh 2026, štúdia webov, rýchlosť webu na mobile]
   faq:
     - ['Ako rýchlo sa načítajú weby realitných kancelárií na mobile?', 'Bežný web realitného trhu ukáže hlavný obsah na počítači za 1,7 s, na mobile až za 7,3 s. Do 2,5 s, ktoré Google považuje za dobrý výsledok, sa na mobile zmestí iba 6 % webov a 30 % potrebuje viac než 10 s.']
     - ['Koľko realitných kancelárií má web, ktorý spĺňa základy?', 'Všetky štyri základy splnili iba 2 zo 151 realitných webov: hlavný obsah na mobile do 4 s (17 % webov), výzva na akciu hneď viditeľná (39 %), miesto pôsobenia v hlavnom posolstve (66 %) a referencie (68 %).']
     - ['Aké chyby majú weby realitiek najčastejšie?', 'Pomalé zobrazenie na mobile (96 % webov), malé dotykové ciele (95 %), obrázky v starom formáte (72 %), prístupnosť podľa Lighthouse pod 90 bodov (70 %) a nízky kontrast textu (69 %).']
     - ['Majú weby realitiek ochranu proti podvrhnutým e-mailom?', 'Záznam DMARC nemá 46 % domén realitného trhu a vynútené šifrovanie (HSTS) chýba na 77 % webov. Šifrované spojenie (HTTPS) má 100 % overených webov.']
     - ['Ako ste weby vyberali a merali?', 'Preverili sme 259 adries realitných kancelárií, maklérov, portálov a príbuzných odborov a 11.–13. 12. 2026 zmerali 181 webov, z toho 151 realitiek. Rovnakým auditom SIGEL Web Intelligence, aký dostáva klient: Lighthouse na počítači aj mobile, technika, SEO, bezpečnosť, prístupnosť a orientačné čítanie textu.']
+    - ['Ako je na tom môj web proti konkurencii?', 'Dosaďte si čísla svojho webu: bežný web realitky má Audit skóre 86 a na mobile ukáže hlavný obsah za 7,3 s. Skóre 90 a viac má najlepších 30 % webov, mobil do 2,5 s iba 6 %. Audit jedného webu počíta skóre rovnako ako štúdia, takže ukáže presné miesto medzi 174 webmi.']
     - ['Je v štúdii aj moja realitná kancelária?', 'Verejné vydanie neuvádza mená firiem ani webov. Rovnaký audit si môžete objednať pre svoj web a uvidíte, čo presne opraviť a v akom poradí.']
     - ['Je štúdia zadarmo?', 'Áno. Celá štúdia (68 strán) aj sedemstranový výťah sú na stiahnutie ako PDF bez registrácie (v češtine).']
   client: Realitný trh v ČR
@@ -109,6 +112,7 @@ sk:
     date: Merané
     situation: Čo sme merali
     done: Kde začať
+    result: Ako si stojíte proti konkurencii
   title: 'Štyri základy splnili iba 2 zo 151 realitiek.'
   summary: 'Rýchlosť na mobile, viditeľná výzva na akciu, jasné miesto pôsobenia a referencie. Každá vec zvlášť je obyčajná, všetky štyri na jednom webe skoro nikto nemá.'
   downloads:
@@ -143,7 +147,7 @@ sk:
       title: Základy trh zvláda
       text: 'Šifrované spojenie má 100 % webov, kontakt na dve kliknutia 99 %, IČO alebo obchodné meno 93 %.'
   done: '<ol class="case-steps"><li><strong>Povedzte hneď, čo robíte a kde.</strong> Službu a mesto do nadpisu úvodnej stránky.</li><li><strong>Zrýchlite prvú obrazovku na mobile.</strong> Cieľ je do 2,5 s.</li><li><strong>Dajte výzvu na akciu hore.</strong> „Chcem predať“ alebo „Zavolajte mi“ na prvú obrazovku mobilu.</li><li><strong>Skontrolujte čitateľnosť.</strong> Čo v telefóne lúštite, nechajte stmaviť alebo zväčšiť.</li><li><strong>Nastavte DMARC.</strong> Najprv v režime sledovania (p=none).</li><li><strong>Zapnite HSTS.</strong> Až keď všetko beží cez HTTPS.</li></ol>'
-  result: ''
+  result: '<p>Štúdia je postavená tak, aby ste do nej mohli dosadiť svoj web a hneď vidieť, kde stojíte proti konkurencii:</p><ol class="case-steps"><li><strong>Rýchlosť na mobile.</strong> Zmerajte úvodnú stránku v PageSpeed Insights. Bežný web realitky ukáže hlavný obsah za 7,3 s. Do 2,5 s sa zmestí iba 6 % webov, nad 10 s je 30 %.</li><li><strong>Audit skóre.</strong> Bežný web má 86 bodov, 90 a viac má najlepších 30 %. Weby sú si blízko: 83 bodov je 116. miesto zo 174, 88 bodov už 63. miesto.</li><li><strong>Štyri základy.</strong> Rýchly mobil, výzva na akciu hneď viditeľná, miesto pôsobenia v hlavnom posolstve a referencie. Všetky štyri má 2 zo 151 realitiek.</li><li><strong>Technika a komunikácia.</strong> Dobré v oboch je iba 32 % webov. Stačí byť dobrý v oboch a ste v prvej tretine trhu.</li><li><strong>Bezpečnosť e-mailu.</strong> DMARC má 54 % domén, vynútené šifrovanie (HSTS) 23 % webov.</li></ol><p>Audit jedného webu počíta Audit skóre rovnako ako táto štúdia. Po audite preto presne viete, kde medzi 174 webmi realitného trhu stojíte a čo vás delí od lepších.</p>'
   home:
     eyebrow: Prípadová štúdia · Weby realitného trhu 2026
     h2: ['Štyri základy splnili', 'iba 2 zo 151', 'realitných webov.']
