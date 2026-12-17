@@ -1274,6 +1274,7 @@ cases:
     result: Výsledek
     quote: Slovo klienta
     faq: Časté otázky ke studii
+    related: Související průvodci
   meta:
     client: Klient
     site: Web

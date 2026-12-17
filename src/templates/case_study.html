@@ -143,6 +143,12 @@
 </div>
 </section>
 {%- endif %}
+{%- if d.get('related') %}
+<section class="case-related reveal" aria-label="{{ L.related }}"><h2>{{ L.related }}</h2>
+<div class="case-related-row">
+{%- for label, href, text in d.related %}<a class="case-related-card" href="{{ href }}"><strong>{{ label }}</strong><span>{{ text }}</span><em aria-hidden="true">→</em></a>{% endfor %}
+</div></section>
+{%- endif %}
 {%- if study.pages | length > 1 %}
 <section class="case-gallery reveal" aria-label="{{ L.gallery }}">
 <h2>{{ L.gallery }}</h2><p>{{ L.gallery_note }}</p>

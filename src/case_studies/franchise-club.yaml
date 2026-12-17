@@ -25,7 +25,10 @@ cs:
     pins_note: Čísla na straně reportu odpovídají nálezům.
   headline: 'Audit webu před redesignem: Franchise Club'
   title: 'Web, který funguje dvacet let. A na mobilu je o 603 px širší než obrazovka.'
-  summary: 'Audit starého webu Franchise Clubu před redesignem. Technicky slušný základ, SEO 100. Na telefonu se ale stránka posouvá do strany a vyhledávače nedostanou ani mapu webu.'
+  summary: 'Ukázka, proč audit patří před redesign: report starého webu Franchise Clubu našel problémy, které nový vzhled sám nevyřeší. Na mobilu, ve vyhledávačích i v tom, co web říká.'
+  related:
+    - ['Průvodce: Audit webu před redesignem', /audit-webu-pred-redesignem/, 'Co má audit před redesignem zjistit a proč ho udělat dřív než návrh.']
+    - ['Checklist před redesignem: 40 bodů', /checklist-pred-redesignem/, 'Co zkontrolovat a připravit, než se začne kreslit nový web.']
   metrics:
     - [Přesah na mobilu, '603 px', Stránka širší než obrazovka]
     - [Dotykové cíle pod 44 px, '63 z 63', Mobil]
@@ -72,7 +75,10 @@ sk:
     pins_note: Čísla na strane reportu zodpovedajú zisteniam.
   headline: 'Audit webu pred redizajnom: Franchise Club'
   title: 'Web, ktorý funguje dvadsať rokov. A na mobile je o 603 px širší než obrazovka.'
-  summary: 'Audit starého webu Franchise Clubu pred redizajnom. Technicky slušný základ, SEO 100. Na telefóne sa ale stránka posúva do strany a vyhľadávače nedostanú ani mapu webu.'
+  summary: 'Ukážka, prečo audit patrí pred redizajn: report starého webu Franchise Clubu našiel problémy, ktoré nový vzhľad sám nevyrieši. Na mobile, vo vyhľadávačoch aj v tom, čo web hovorí.'
+  related:
+    - ['Sprievodca: Audit webu pred redizajnom', /sk/audit-webu-pred-redizajnom/, 'Čo má audit pred redizajnom zistiť a prečo ho urobiť skôr než návrh.']
+    - ['Checklist pred redizajnom: 40 bodov', /sk/checklist-pred-redizajnom/, 'Čo skontrolovať a pripraviť, než sa začne kresliť nový web.']
   metrics:
     - [Presah na mobile, '603 px', Stránka širšia než obrazovka]
     - [Dotykové ciele pod 44 px, '63 z 63', Mobil]

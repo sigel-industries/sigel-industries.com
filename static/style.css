@@ -2265,3 +2265,10 @@ body.lb-open { overflow: hidden; }
   .modal-close { position: sticky; top: 0; float: right; z-index: 3; width: 44px; height: 44px; margin: -4px -4px 0 8px; background: rgba(11,14,24,.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 }
 @media (max-width: 820px) { .modal-grid { gap: 8px; margin: 16px 0 12px; } .modal-grid article { padding: 12px 14px 14px; } .modal-grid strong { margin-bottom: 3px; } }
+.case-related h2 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); margin-bottom: 16px; }
+.case-related-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.case-related-card { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px 48px 20px 22px; border-radius: 16px; border: 1px solid var(--line-2); background: rgba(11,13,20,.7); color: var(--ink); text-decoration: none; transition: border-color .3s, transform .3s var(--ease); }
+.case-related-card:hover { border-color: rgba(77,223,200,.45); transform: translateY(-2px); }
+.case-related-card strong { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.25rem; line-height: 1.2; }
+.case-related-card span { color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
+.case-related-card em { position: absolute; right: 20px; top: 20px; font-style: normal; color: var(--cold); font-size: 20px; }
