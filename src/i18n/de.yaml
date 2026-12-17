@@ -99,7 +99,13 @@ order:
   phoneLabel: Telefon
   reportLangLabel: Reportsprache
   currencyLabel: Bestellwährung
-  noteLabel: Kontext zur Analyse (optional)
+  noteLabel: Anmerkung oder Kontext zur Analyse (optional)
+  couponLabel: Rabattcode (optional)
+  couponPh: z. B. ARK20
+  couponApply: Anwenden
+  couponChecking: Code wird geprüft…
+  couponOk: '{percent} % Rabatt angewendet.'
+  couponBad: Dieser Code ist ungültig.
   termsConsent: Ich bestelle als Unternehmer und stimme den AGB zu.
   privacyConsent: Ich habe die Informationen zum Datenschutz und zur Verarbeitung personenbezogener Daten zur Kenntnis genommen.
   continue: Weiter zur Zusammenfassung
@@ -136,6 +142,7 @@ order:
     reportLanguage: Reportsprache
     price: Preis
     note: Notiz
+    coupon: Rabattcode
   icoRequired: Geben Sie die Unternehmensnummer an.
   b2bNote: Die Leistung richtet sich ausschließlich an Unternehmen (B2B).
   sendEmail: Bestellung per E-Mail senden

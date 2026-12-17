@@ -35,6 +35,30 @@ const NOTIFY_EMAIL = "sigelsro@gmail.com";
  */
 const EXPORT_TOKEN = PropertiesService.getScriptProperties().getProperty("EXPORT_TOKEN") || "";
 
+/**
+ * Discount coupons live in Script Properties (COUPONS), never in the public repo or the website code.
+ * Format: CODE=PERCENT separated by semicolons, e.g.  ARK20=20;PARTNER10=10
+ * The server alone decides the discount: the website only shows a preview.
+ */
+const LIST_PRICES = { CZK: 4980, EUR: 199 };
+
+function couponPercent_(rawCode) {
+  const code = String(rawCode || "").trim().toUpperCase();
+  if (!code) return 0;
+  const table = PropertiesService.getScriptProperties().getProperty("COUPONS") || "";
+  for (const pair of table.split(";")) {
+    const parts = pair.split("=");
+    if (parts.length !== 2) continue;
+    const percent = Number(parts[1].trim());
+    if (parts[0].trim().toUpperCase() === code && percent > 0 && percent < 100) return percent;
+  }
+  return 0;
+}
+
+function discounted_(amount, percent) {
+  return Math.round(amount * (100 - percent) / 100);
+}
+
 /** Non-order requests from the website (e.g. Company Intelligence inquiries) go to their own sheet. */
 const INQUIRY_SHEET_NAME = "SIGEL Inquiries";
 
@@ -68,6 +92,11 @@ const HEADERS = [
   "termsConsent",
   "privacyConsent",
   "source",
+
+  // Discount coupon (added later; appended to existing sheets by ensureHeaders_).
+  "coupon",
+  "discountPercent",
+  "priceBeforeDiscount",
 
   // CRM/import helper columns. Existing rows can stay empty.
   "crmImportedAt",
@@ -200,6 +229,11 @@ function doGet(e) {
 
     if (action === "ares") {
       return json_(aresLookup_(params.ico));
+    }
+
+    if (action === "coupon") {
+      const percent = couponPercent_(params.code);
+      return json_({ ok: true, valid: percent > 0, code: String(params.code || "").trim().toUpperCase(), percent: percent });
     }
 
     if (action === "orders") {
@@ -339,6 +373,15 @@ function normalizeIncomingPayload_(payload) {
     normalized.language = normalized.currency === "EUR" ? "en" : "cs";
   }
 
+  // Price is set here from the list price, so a tampered request cannot change it.
+  const listAmount = LIST_PRICES[normalized.currency] || LIST_PRICES.CZK;
+  const couponCode = String(normalized.coupon || "").trim().toUpperCase();
+  const percent = couponPercent_(couponCode);
+  normalized.coupon = couponCode ? (percent ? couponCode : couponCode + " (neplatný)") : "";
+  normalized.discountPercent = percent || "";
+  normalized.priceBeforeDiscount = percent ? listAmount : "";
+  normalized.price = percent ? discounted_(listAmount, percent) : listAmount;
+
   if (!normalized.reportLanguage) {
     normalized.reportLanguage = normalized.language === "en" ? "EN" : "CZ/SK";
   }
@@ -451,6 +494,9 @@ function normalizeOrderForCrm_(raw, sheetRowNumber) {
     price: raw.price || (currency === "EUR" ? "199" : "4980"),
     priceAmount: priceAmount,
     priceLabel: formatPriceLabel_(priceAmount, currency),
+    coupon: raw.coupon || "",
+    discountPercent: raw.discountPercent || "",
+    priceBeforeDiscount: raw.priceBeforeDiscount || "",
 
     // Notes and consent
     note: raw.note || "",
@@ -558,6 +604,7 @@ function sendNotification_(payload) {
     `Telefon: ${payload.phone || ""}`,
     `Jazyk reportu: ${payload.reportLanguage || ""}`,
     `Cena: ${payload.price || ""} ${payload.currency || ""}`,
+    `Slevový kód: ${payload.coupon ? payload.coupon + (payload.discountPercent ? " (−" + payload.discountPercent + " %, původně " + payload.priceBeforeDiscount + ")" : "") : "—"}`,
     "",
     "Poznámka:",
     payload.note || "—",

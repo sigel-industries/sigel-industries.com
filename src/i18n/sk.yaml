@@ -104,7 +104,13 @@ order:
   phoneLabel: Telefón
   reportLangLabel: Jazyk reportu
   currencyLabel: Mena objednávky
-  noteLabel: Kontext analýzy (voliteľné)
+  noteLabel: Poznámka alebo kontext k analýze (voliteľné)
+  couponLabel: Zľavový kód (voliteľné)
+  couponPh: Napr. ARK20
+  couponApply: Použiť
+  couponChecking: Overujem kód…
+  couponOk: 'Zľava {percent} % je uplatnená.'
+  couponBad: Tento kód neplatí.
   termsConsent: Objednávam ako podnikateľ a súhlasím s obchodnými podmienkami.
   privacyConsent: Beriem na vedomie informácie o spracúvaní osobných údajov.
   continue: Pokračovať na súhrn
@@ -141,6 +147,7 @@ order:
     reportLanguage: Jazyk reportu
     price: Cena
     note: Poznámka
+    coupon: Zľavový kód
   icoRequired: Zadajte IČO firmy.
   b2bNote: Služba je určená firmám a podnikateľom (B2B).
   sendEmail: Poslať objednávku e-mailom

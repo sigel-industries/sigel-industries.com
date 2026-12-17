@@ -513,12 +513,50 @@
   function orderEsc(value) {
     return String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');
   }
-  function orderPrice(currency) { return T.prices?.[currency] || ''; }
+  // Discount coupon: the backend validates the code and computes the final price;
+  // the page only previews it with the same rounding.
+  let orderCoupon = null; // { code, percent }
+  function orderListPrice(currency) { return T.prices?.[currency] || ''; }
+  function orderAmount(label) { return Number(String(label).replace(/[^\d]/g, '')) || 0; }
+  function orderPrice(currency) {
+    const list = orderListPrice(currency);
+    if (!orderCoupon) return list;
+    const amount = Math.round(orderAmount(list) * (100 - orderCoupon.percent) / 100);
+    return list.replace(/\d[\d\s\u00a0.,]*\d|\d/, new Intl.NumberFormat(document.documentElement.lang || 'cs').format(amount));
+  }
   function updateOrderPrice() {
-    const price = orderPrice($('#orderCurrency', orderModal)?.value || T.defaultCurrency);
+    const currency = $('#orderCurrency', orderModal)?.value || T.defaultCurrency;
+    const price = orderPrice(currency);
     const priceEl = $('[data-order-price]', orderModal);
+    const oldEl = $('[data-order-price-old]', orderModal);
     if (priceEl) priceEl.textContent = price;
+    if (oldEl) { oldEl.hidden = !orderCoupon; oldEl.textContent = orderCoupon ? orderListPrice(currency) : ''; }
     if (orderConfirm) orderConfirm.textContent = String(T.submitOrder || '').replace('{price}', price);
+  }
+  async function applyOrderCoupon() {
+    const input = $('#orderCoupon', orderModal);
+    const status = $('[data-coupon-status]', orderModal);
+    const code = String(input?.value || '').trim().toUpperCase();
+    setOrderError('coupon', '');
+    if (!code) { orderCoupon = null; if (status) status.textContent = ''; updateOrderPrice(); return true; }
+    if (orderCoupon && orderCoupon.code === code) return true;
+    if (status) status.textContent = T.couponChecking;
+    let result = null;
+    try {
+      const response = await fetch(`${site.endpoint}?action=coupon&code=${encodeURIComponent(code)}`, { redirect: 'follow' });
+      result = await response.json();
+    } catch (error) { result = null; }
+    if (result?.ok && result.valid && result.percent > 0) {
+      orderCoupon = { code, percent: Number(result.percent) };
+      if (status) status.textContent = String(T.couponOk).replace('{percent}', orderCoupon.percent);
+      track('coupon_applied', { coupon: code });
+    } else {
+      orderCoupon = null;
+      if (status) status.textContent = '';
+      setOrderError('coupon', T.couponBad);
+    }
+    updateOrderPrice();
+    return Boolean(orderCoupon);
   }
   function setOrderStep(step) {
     $$('.sigel-order-view', orderModal).forEach((el) => el.classList.toggle('is-active', el.dataset.view === step));
@@ -594,6 +632,9 @@
       paymentStatus: 'invoice_pending',
       deliveryStatus: 'waiting_for_payment',
       price: orderPrice(currency),
+      priceBeforeDiscount: orderCoupon ? orderListPrice(currency) : '',
+      coupon: orderCoupon ? orderCoupon.code : '',
+      discountPercent: orderCoupon ? orderCoupon.percent : '',
       currency,
       website: normalizeOrderWebsite(data.website || ''),
       company: data.company?.trim() || '',
@@ -629,7 +670,9 @@
       ['website', payload.website], ['company', payload.company], ['ico', payload.ico], ['dic', payload.dic || '—'],
       ['contactPerson', payload.contactPerson || '—'], ['email', payload.email], ['phone', payload.phone || '—'],
       ['billing', payload.billing, true], ['reportLanguage', payload.reportLanguage],
-      ['price', `${payload.price} · ${payload.currency}`], ['note', payload.note || '—', true]
+      ['price', `${payload.price} · ${payload.currency}`],
+      ...(payload.coupon ? [['coupon', `${payload.coupon} (−${payload.discountPercent} %, ${payload.priceBeforeDiscount})`]] : []),
+      ['note', payload.note || '—', true]
     ].map(([key, value, wide]) => ({ label: L[key] || key, value, wide }));
   }
   function renderOrderSummary(payload) {
@@ -739,8 +782,19 @@
     updateOrderPrice();
     $$('[data-order-close]', orderModal).forEach((el) => el.addEventListener('click', closeOrderModal));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && orderModal.classList.contains('is-open')) closeOrderModal(); });
-    orderForm.addEventListener('submit', (event) => {
+    $('[data-coupon-apply]', orderModal)?.addEventListener('click', applyOrderCoupon);
+    $('#orderCoupon', orderModal)?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyOrderCoupon(); } });
+    $('#orderCoupon', orderModal)?.addEventListener('input', (e) => {
+      if (orderCoupon && e.target.value.trim().toUpperCase() !== orderCoupon.code) {
+        orderCoupon = null; updateOrderPrice();
+        const status = $('[data-coupon-status]', orderModal); if (status) status.textContent = '';
+      }
+      setOrderError('coupon', '');
+    });
+    orderForm.addEventListener('submit', async (event) => {
       event.preventDefault();
+      // A typed but not applied code is checked first; an invalid one stops the form instead of being silently dropped.
+      if (!(await applyOrderCoupon()) && $('#orderCoupon', orderModal)?.value.trim()) return;
       const payload = orderPayloadFromForm();
       if (!validateOrderForm(payload)) return;
       pendingOrderPayload = payload;
@@ -762,9 +816,11 @@
         renderOrderDone(payload);
         setOrderStep('done');
         orderForm.reset();
+        orderCoupon = null;
+        const couponStatus = $('[data-coupon-status]', orderModal); if (couponStatus) couponStatus.textContent = '';
         updateOrderPrice();
         pendingOrderPayload = null;
-        track('generate_lead', { currency: payload.currency, value: payload.currency === 'CZK' ? 4980 : 199, lead_source: 'order_form' });
+        track('generate_lead', { currency: payload.currency, value: orderAmount(payload.price), lead_source: 'order_form' });
       } catch (error) {
         console.error('Order not accepted by backend:', error);
         showOrderStatus('bad', T.sendError);

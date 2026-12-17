@@ -2338,3 +2338,10 @@ body.lb-open { overflow: hidden; }
   .home-case.is-study .home-case-copy { order: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .hc-shot { transition: none; } }
+/* order form: discount coupon */
+.sigel-coupon-row { display: flex; gap: 10px; }
+.sigel-coupon-row input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .04em; }
+.sigel-order-form .sigel-coupon-row .btn { flex: 0 0 auto; width: auto; min-height: 44px; padding-inline: 22px; }
+.sigel-order-pricevals { display: inline-flex; align-items: baseline; gap: 12px; }
+.sigel-order-pricevals s { color: var(--ink-3); font-size: .7em; text-decoration-thickness: 1px; }
+[data-coupon-status]:not(:empty) { color: var(--cold); }

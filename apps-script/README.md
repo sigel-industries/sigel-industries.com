@@ -11,6 +11,14 @@ CRM export `?action=orders`), doplnený o:
 
 Web posiela POST s JSON (`Content-Type: text/plain`) a objednávku ukáže ako prijatú iba po odpovedi `{"ok": true}`.
 
+## Zľavové kupóny
+
+Kódy sú iba v **Script Properties**, nie v kóde (repo je verejné):
+`COUPONS` = `ARK20=20` (viac kódov oddeľ bodkočiarkou: `ARK20=20;PARTNER10=10`).
+Web cez `?action=coupon&code=ARK20` zobrazí náhľad zľavy. Výslednú cenu pri objednávke počíta vždy server
+zo základnej ceny (4 980 Kč / 199 €), takže upravený požiadavok cenu nezmení. Neplatný kód sa uloží
+s poznámkou „(neplatný)“ a cena ostane plná. Do hárku pribudnú stĺpce `coupon`, `discountPercent`, `priceBeforeDiscount`.
+
 ## Nasadenie
 
 1. Apps Script projekt → ⚙️ **Project Settings → Script Properties → Add script property**:

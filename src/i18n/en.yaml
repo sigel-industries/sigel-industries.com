@@ -99,7 +99,13 @@ order:
   phoneLabel: Phone
   reportLangLabel: Report language
   currencyLabel: Order currency
-  noteLabel: Analysis context (optional)
+  noteLabel: Note or analysis context (optional)
+  couponLabel: Discount code (optional)
+  couponPh: e.g. ARK20
+  couponApply: Apply
+  couponChecking: Checking the code…
+  couponOk: '{percent} % discount applied.'
+  couponBad: This code is not valid.
   termsConsent: I am ordering as a business and agree with the Terms and Conditions.
   privacyConsent: I acknowledge the information about personal data processing.
   continue: Continue to summary
@@ -136,6 +142,7 @@ order:
     reportLanguage: Report language
     price: Price
     note: Note
+    coupon: Discount code
   icoRequired: Enter the company registration number.
   b2bNote: The service is provided to businesses only (B2B).
   sendEmail: Send order by email

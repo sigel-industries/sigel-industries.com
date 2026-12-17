@@ -30,7 +30,7 @@
 </div>
 <div class="sigel-order-pricebar">
 <span>{{ o.priceLabel }}</span>
-<strong data-order-price="">{{ o.prices[o.defaultCurrency] }}</strong>
+<span class="sigel-order-pricevals"><s data-order-price-old="" hidden=""></s><strong data-order-price="">{{ o.prices[o.defaultCurrency] }}</strong></span>
 </div>
 <p class="sigel-field-hint sigel-b2b-note">{{ o.b2bNote }}</p>
 <form class="sigel-order-form" id="orderForm" novalidate="">
@@ -102,6 +102,15 @@
 <div class="sigel-field">
 <label for="orderNote">{{ o.noteLabel }}</label>
 <textarea id="orderNote" name="note" placeholder="{{ o.ph.note }}" rows="3"></textarea>
+</div>
+<div class="sigel-field">
+<label for="orderCoupon">{{ o.couponLabel }}</label>
+<div class="sigel-coupon-row">
+<input autocapitalize="characters" autocomplete="off" id="orderCoupon" maxlength="32" name="coupon" placeholder="{{ o.couponPh }}" spellcheck="false" type="text"/>
+<button class="btn btn-ghost" data-coupon-apply="" type="button">{{ o.couponApply }}</button>
+</div>
+<p aria-live="polite" class="sigel-field-hint" data-coupon-status=""></p>
+<p class="sigel-field-error" data-error-for="coupon"></p>
 </div>
 <div class="sigel-consent-box">
 <label class="sigel-consent-row">
