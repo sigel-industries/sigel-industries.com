@@ -5,6 +5,7 @@ type: segment
 date: 2026-12-13
 published: 2026-12-16
 sites: 181
+waffle: [151, 2, 1]
 cover: /assets/case/realitky-2026/p1.webp
 figure: /assets/case/realitky-2026/p2.webp
 pages: [/assets/case/realitky-2026/p1.webp, /assets/case/realitky-2026/p2.webp, /assets/case/realitky-2026/p3.webp, /assets/case/realitky-2026/p4.webp, /assets/case/realitky-2026/p5.webp, /assets/case/realitky-2026/p6.webp, /assets/case/realitky-2026/p7.webp]
@@ -60,6 +61,16 @@ cs:
       text: 'Šifrované spojení má 100 % webů, kontakt na dvě kliknutí 99 %, IČO nebo obchodní jméno 93 %.'
   done: '<ol class="case-steps"><li><strong>Řekněte hned, co děláte a kde.</strong> Službu a město do nadpisu úvodní stránky.</li><li><strong>Zrychlete první obrazovku na mobilu.</strong> Cíl je do 2,5 s.</li><li><strong>Dejte výzvu k akci nahoru.</strong> „Chci prodat“ nebo „Zavolejte mi“ na první obrazovku mobilu.</li><li><strong>Zkontrolujte čitelnost.</strong> Co v telefonu luštíte, nechte ztmavit nebo zvětšit.</li><li><strong>Nastavte DMARC.</strong> Nejdřív v režimu sledování (p=none).</li><li><strong>Zapněte HSTS.</strong> Až když všechno běží přes HTTPS.</li></ol>'
   result: ''
+  home:
+    eyebrow: Případová studie · Weby realitního trhu 2026
+    h2: ['Čtyři základy splnily', 'jen 2 ze 151', 'realitních webů.']
+    lead: 'Změřili jsme 181 webů realitního trhu stejným auditem, jaký dostanete vy. Tohle hledá člověk s telefonem v ruce:'
+    bars:
+      - ['Hlavní obsah na mobilu do 4 s', 17]
+      - ['Výzva k akci hned vidět', 39]
+      - ['Je jasné, kde firma působí', 66]
+      - ['Reference nebo realizace', 68]
+    legend: ['splnily vše', 'aspoň jedna věc nevyšla', 'nedalo se ověřit']
 sk:
   url: /sk/pripadove-studie/weby-realitneho-trhu-2026/
   seo_title: 'Weby realitných kancelárií v ČR 2026: štúdia 181 webov | SIGEL'
@@ -112,3 +123,13 @@ sk:
       text: 'Šifrované spojenie má 100 % webov, kontakt na dve kliknutia 99 %, IČO alebo obchodné meno 93 %.'
   done: '<ol class="case-steps"><li><strong>Povedzte hneď, čo robíte a kde.</strong> Službu a mesto do nadpisu úvodnej stránky.</li><li><strong>Zrýchlite prvú obrazovku na mobile.</strong> Cieľ je do 2,5 s.</li><li><strong>Dajte výzvu na akciu hore.</strong> „Chcem predať“ alebo „Zavolajte mi“ na prvú obrazovku mobilu.</li><li><strong>Skontrolujte čitateľnosť.</strong> Čo v telefóne lúštite, nechajte stmaviť alebo zväčšiť.</li><li><strong>Nastavte DMARC.</strong> Najprv v režime sledovania (p=none).</li><li><strong>Zapnite HSTS.</strong> Až keď všetko beží cez HTTPS.</li></ol>'
   result: ''
+  home:
+    eyebrow: Prípadová štúdia · Weby realitného trhu 2026
+    h2: ['Štyri základy splnili', 'iba 2 zo 151', 'realitných webov.']
+    lead: 'Zmerali sme 181 webov realitného trhu rovnakým auditom, aký dostanete vy. Toto hľadá človek s telefónom v ruke:'
+    bars:
+      - ['Hlavný obsah na mobile do 4 s', 17]
+      - ['Výzva na akciu hneď viditeľná', 39]
+      - ['Je jasné, kde firma pôsobí', 66]
+      - ['Referencie alebo realizácie', 68]
+    legend: ['splnili všetko', 'aspoň jedna vec nevyšla', 'nedalo sa overiť']

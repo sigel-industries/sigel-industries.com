@@ -1,0 +1,35 @@
+{#- Homepage proof block: the newest published study that defines a `home` teaser (CZ/SK only) -#}
+{%- set feat = namespace(s=none) %}
+{%- if t.get('cases') %}{% for s in cases %}{% if feat.s is none and s.status == 'published' and s[lang].get('home') %}{% set feat.s = s %}{% endif %}{% endfor %}{% endif %}
+{%- if feat.s %}
+{%- set s = feat.s %}{% set d = s[lang] %}{% set H = d.home %}{% set K = t.cases %}
+<section class="section sec-cases" id="{{ 'pripadove-studie' }}">
+<div class="wrap home-case">
+<div class="home-case-copy">
+<p class="tag cold reveal">{{ H.eyebrow }}</p>
+<h2 class="reveal">{{ H.h2[0] }} <em>{{ H.h2[1] }}</em> {{ H.h2[2] }}</h2>
+<p class="home-case-lead reveal">{{ H.lead }}</p>
+<ul class="home-case-bars reveal">
+{%- for label, pct in H.bars %}
+<li class="{{ 'is-bad' if pct < 50 else ('is-mid' if pct < 80 else 'is-ok') }}" style="--p:{{ pct }}"><span class="hcb-label">{{ label }}</span><span class="hcb-val">{{ pct }} %</span><span aria-hidden="true" class="hcb-track"><i></i></span></li>
+{%- endfor %}
+</ul>
+<div class="home-case-actions reveal">
+<a class="btn btn-primary" data-track="home-case" href="{{ d.url }}">{{ K.home_read }}</a>
+{%- if d.get('downloads') %}<a class="home-case-dl" data-track="home-case-download" download="" href="{{ d.downloads[0][1] }}">{{ K.home_dl }} <small>{{ d.downloads[0][2] }}</small></a>{% endif %}
+</div>
+<a class="home-case-all reveal" href="{{ K.url }}">{{ K.home_all }} <span aria-hidden="true">→</span></a>
+</div>
+{%- if s.get('waffle') %}
+{%- set total, hit, unknown = s.waffle %}
+<figure class="home-waffle reveal" aria-label="{{ H.h2 | join(' ') }}">
+<div aria-hidden="true" class="hw-big"><b>{{ hit }}</b><span>/ {{ total }}</span></div>
+<div aria-hidden="true" class="hw-grid">
+{%- for n in range(total) %}<i class="{{ 'is-hit' if n < hit else ('is-unknown' if n >= total - unknown else '') }}" style="--i:{{ n }}"></i>{% endfor %}
+</div>
+<figcaption class="hw-legend"><span class="is-hit">{{ hit }} {{ H.legend[0] }}</span><span>{{ total - hit - unknown }} {{ H.legend[1] }}</span>{% if unknown %}<span class="is-unknown">{{ unknown }} {{ H.legend[2] }}</span>{% endif %}</figcaption>
+</figure>
+{%- endif %}
+</div>
+</section>
+{%- endif %}

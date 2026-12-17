@@ -1261,6 +1261,9 @@ cases:
   gallery_note: Výrezy zo skutočného PDF reportu, ktorý klient dostal.
   before: Pred
   after: Po
+  home_all: Všetky prípadové štúdie
+  home_dl: Stiahnuť štúdiu
+  home_read: Čítať celú štúdiu
   lb_close: Zavrieť galériu
   lb_prev: Predchádzajúca strana
   lb_next: Ďalšia strana
