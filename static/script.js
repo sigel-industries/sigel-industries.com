@@ -1111,28 +1111,26 @@
   });
 })();
 
-// Homepage case studies: tabs, arrows, swipe (native scroll-snap)
+// Homepage case studies: tabs, arrows and swipe. The rail moves by whole slides (transform),
+// so the position is exact on every browser and the block takes the height of the visible study.
 document.querySelectorAll('[data-hc]').forEach((root) => {
   const track = root.querySelector('.hc-track');
-  const slides = Array.from(track.children);
+  const rail = root.querySelector('.hc-rail');
+  const slides = Array.from(rail.children);
   const tabs = Array.from(root.querySelectorAll('[data-hc-go]'));
   const arrows = Array.from(root.querySelectorAll('[data-hc-step]'));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0;
-  // Track follows the active slide's height, so a short study does not sit above a tall empty gap.
   const fit = () => { track.style.height = slides[cur].offsetHeight + 'px'; };
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); slides.forEach((s) => ro.observe(s)); }
-  const sync = () => {
-    fit();
-    tabs.forEach((t, i) => t.setAttribute('aria-selected', i === cur ? 'true' : 'false'));
+  const place = (dx = 0) => { rail.style.transform = `translate3d(calc(${-cur * 100}% + ${dx}px), 0, 0)`; };
+  const go = (i) => {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    place(); fit();
+    slides.forEach((s, n) => { s.toggleAttribute('inert', n !== cur); s.setAttribute('aria-hidden', n === cur ? 'false' : 'true'); });
+    tabs.forEach((t, n) => t.setAttribute('aria-selected', n === cur ? 'true' : 'false'));
     arrows.forEach((a) => { const s = +a.dataset.hcStep; a.disabled = (s < 0 && cur === 0) || (s > 0 && cur === slides.length - 1); });
     const tab = tabs[cur];
     if (tab) tab.parentElement.scrollTo({ left: tab.offsetLeft - 4, behavior: reduce ? 'auto' : 'smooth' });
-  };
-  const go = (i) => {
-    cur = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollTo({ left: slides[cur].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
-    sync();
   };
   tabs.forEach((t) => t.addEventListener('click', () => go(+t.dataset.hcGo)));
   arrows.forEach((a) => a.addEventListener('click', () => go(cur + +a.dataset.hcStep)));
@@ -1141,14 +1139,36 @@ document.querySelectorAll('[data-hc]').forEach((root) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); tabs[cur] && tabs[cur].focus(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); tabs[cur] && tabs[cur].focus(); }
   });
-  let settle = 0;
-  track.addEventListener('scroll', () => {
-    clearTimeout(settle);
-    settle = setTimeout(() => {
-      const x = track.scrollLeft;
-      let best = 0;
-      slides.forEach((s, i) => { if (Math.abs(s.offsetLeft - x) < Math.abs(slides[best].offsetLeft - x)) best = i; });
-      if (best !== cur) { cur = best; sync(); }
-    }, 90);
-  }, { passive: true });
+  // Swipe: horizontal drags move the rail, vertical ones scroll the page (touch-action: pan-y).
+  let x0 = 0, y0 = 0, dx = 0, t0 = 0, drag = null;
+  rail.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); drag = 'pending';
+  });
+  rail.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const mx = e.clientX - x0, my = e.clientY - y0;
+    if (drag === 'pending') {
+      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+      if (Math.abs(my) > Math.abs(mx)) { drag = null; return; }
+      drag = 'x'; rail.classList.add('is-dragging');
+      try { rail.setPointerCapture(e.pointerId); } catch (err) { /* pointer already released */ }
+    }
+    const edge = (cur === 0 && mx > 0) || (cur === slides.length - 1 && mx < 0);
+    dx = edge ? mx / 3 : mx;
+    place(dx);
+  });
+  const end = () => {
+    if (drag !== 'x') { drag = null; return; }
+    drag = null; rail.classList.remove('is-dragging');
+    const fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
+    const far = Math.abs(dx) > track.offsetWidth * 0.2;
+    go((fast || far) && dx !== 0 ? cur + (dx < 0 ? 1 : -1) : cur);
+  };
+  rail.addEventListener('pointerup', end);
+  rail.addEventListener('pointercancel', end);
+  // A swipe must not also open the study link under the finger.
+  rail.addEventListener('click', (e) => { if (Math.abs(dx) > 8) { e.preventDefault(); e.stopPropagation(); dx = 0; } }, true);
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); slides.forEach((s) => ro.observe(s)); }
+  go(0);
 });

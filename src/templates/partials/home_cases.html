@@ -24,6 +24,7 @@
 </div>
 {%- endif %}
 <div class="hc-track">
+<div class="hc-rail">
 {%- for s in slides %}{% set d = s[lang] %}
 {%- if loop.first %}{% set H = d.home %}
 <div class="hc-slide home-case" id="hc-{{ s.slug }}" role="tabpanel">
@@ -72,6 +73,7 @@
 </div>
 {%- endif %}
 {%- endfor %}
+</div>
 </div>
 <a class="home-case-all" href="{{ K.url }}">{{ K.home_all }} <span aria-hidden="true">→</span></a>
 </div>

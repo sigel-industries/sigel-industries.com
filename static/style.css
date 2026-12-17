@@ -2318,9 +2318,10 @@ body.lb-open { overflow: hidden; }
 .hc-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(11,13,20,.6); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; transition: border-color .25s, opacity .25s; }
 .hc-arrow:hover:not(:disabled) { border-color: var(--cold); }
 .hc-arrow:disabled { opacity: .3; cursor: default; }
-.hc-track { position: relative; display: flex; align-items: flex-start; gap: 40px; transition: height .35s var(--ease); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.hc-track::-webkit-scrollbar { display: none; }
-.hc-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.hc-track { position: relative; overflow: hidden; transition: height .4s var(--ease); }
+.hc-rail { display: flex; touch-action: pan-y; transition: transform .5s var(--ease); will-change: transform; }
+.hc-rail.is-dragging { transition: none; }
+.hc-slide { flex: 0 0 100%; min-width: 0; align-self: flex-start; }
 .sec-cases:not([data-hc]) .hc-track { overflow: visible; }
 .home-case.is-study h2.hc-title { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.08; }
 .hc-metrics { display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 4px 0 30px; }
@@ -2333,11 +2334,10 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 900px) {
   .hc-nav { flex-direction: column; align-items: stretch; }
   .hc-arrows { display: none; }
-  .hc-track { gap: 24px; }
   .hc-shot { max-width: 360px; transform: none; }
   .home-case.is-study .home-case-copy { order: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .hc-shot { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hc-shot, .hc-rail, .hc-track { transition: none; } }
 /* order form: discount coupon */
 .sigel-coupon-row { display: flex; gap: 10px; }
 .sigel-coupon-row input { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .04em; }
