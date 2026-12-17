@@ -104,7 +104,7 @@ order:
   couponApply: Apply
   couponChecking: Checking the code…
   couponOk: '{percent} % discount applied.'
-  couponBad: This code is not valid.
+  couponBad: This code is not valid. Correct it, or clear the field to continue without a discount.
   termsConsent: I am ordering as a business and agree with the Terms and Conditions.
   privacyConsent: I acknowledge the information about personal data processing.
   continue: Continue to summary

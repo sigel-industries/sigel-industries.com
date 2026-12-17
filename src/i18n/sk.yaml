@@ -109,7 +109,7 @@ order:
   couponApply: Použiť
   couponChecking: Overujem kód…
   couponOk: 'Zľava {percent} % je uplatnená.'
-  couponBad: Tento kód neplatí.
+  couponBad: Tento kód neplatí. Opravte ho alebo pole vymažte a pokračujte bez zľavy.
   termsConsent: Objednávam ako podnikateľ a súhlasím s obchodnými podmienkami.
   privacyConsent: Beriem na vedomie informácie o spracúvaní osobných údajov.
   continue: Pokračovať na súhrn

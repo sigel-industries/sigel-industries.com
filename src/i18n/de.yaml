@@ -104,7 +104,7 @@ order:
   couponApply: Anwenden
   couponChecking: Code wird geprüft…
   couponOk: '{percent} % Rabatt angewendet.'
-  couponBad: Dieser Code ist ungültig.
+  couponBad: Dieser Code ist ungültig. Korrigieren Sie ihn oder leeren Sie das Feld, um ohne Rabatt fortzufahren.
   termsConsent: Ich bestelle als Unternehmer und stimme den AGB zu.
   privacyConsent: Ich habe die Informationen zum Datenschutz und zur Verarbeitung personenbezogener Daten zur Kenntnis genommen.
   continue: Weiter zur Zusammenfassung
