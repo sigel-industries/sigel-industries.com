@@ -2,58 +2,103 @@ slug: franchise-club
 status: draft
 order: 3
 type: pred-po
-date: 2026-12-01
+date: 2026-07-27
 sites: 1
-cover: /assets/case/drawetc/p1.webp
-pages: [/assets/case/drawetc/p1.webp, /assets/case/drawetc/p2.webp]
-compare:
-  before: /assets/case/drawetc/p2.webp
-  after: /assets/case/drawetc/p3.webp
+cover: /assets/case/franchise-club/p1.webp
+figure: /assets/case/franchise-club/p8.webp
+hide_date: true
+pages: [/assets/case/franchise-club/p1.webp, /assets/case/franchise-club/p7.webp, /assets/case/franchise-club/p8.webp, /assets/case/franchise-club/p9.webp, /assets/case/franchise-club/p11.webp, /assets/case/franchise-club/p17.webp]
 cs:
   url: /pripadove-studie/franchise-club/
-  seo_title: 'Případová studie Franchise Club: audit před redesignem a po něm | SIGEL'
-  description: '[DOPLNIT]'
+  seo_title: 'Audit webu před redesignem: Franchise Club | SIGEL'
+  description: 'Web Českého institutu pro franchising před redesignem: na mobilu o 603 px širší než obrazovka, bez sitemap a robots.txt. Co audit našel a co z toho bere nový web.'
   client: Franchise Club
   site: ifranchising.cz
   segment: Asociace · B2B
-  title: '[DOPLNIT: nadpis podle hlavního problému]'
-  summary: '[DOPLNIT: jedna věta, co report ukázal a co redesign změnil.]'
+  labels:
+    client: Klient
+    date: Audit
+    situation: Výchozí situace
+    done: Co z toho bere redesign
+    gallery: Strany z reportu
+    gallery_note: Výběr stran z reportu SIGEL Web Intelligence.
+    pins_note: Čísla na straně reportu odpovídají nálezům.
+  title: 'Web, který funguje dvacet let. A na mobilu je o 603 px širší než obrazovka.'
+  summary: 'Audit starého webu Franchise Clubu před redesignem. Technicky slušný základ, SEO 100. Na telefonu se ale stránka posouvá do strany a vyhledávače nedostanou ani mapu webu.'
   metrics:
-    - [Audit skóre, '— → —', Před a po redesignu]
-    - [Kritické nálezy, '— → —', Před a po redesignu]
-  situation: '[DOPLNIT]'
+    - [Přesah na mobilu, '603 px', Stránka širší než obrazovka]
+    - [Dotykové cíle pod 44 px, '63 z 63', Mobil]
+    - [SEO, '100', Lighthouse]
+    - [Nefunkční odkazy na jiné weby, '1', 'z 323 kontrolovaných']
+  situation: 'Franchise Club (Český institut pro franchising, ifranchising.cz) propojuje franchisory, franchisanty a odborníky od roku 2006. Web dlouho sloužil bez větších změn. Před jeho modernizací jsme ho prověřili auditem SIGEL Web Intelligence a report se stal zadáním redesignu.'
   findings:
     - sev: crit
-      title: '[DOPLNIT]'
-      text: '[DOPLNIT]'
-      pin: [30, 26.4]
-  done: '[DOPLNIT: co se v redesignu změnilo podle reportu.]'
-  result: '[DOPLNIT: druhý audit po spuštění nového webu.]'
-  quote:
-    text: '[DOPLNIT: recenze]'
-    name: '[DOPLNIT]'
-    role: Franchise Club
+      title: Na mobilu se stránka posouvá do strany
+      text: 'Úvodní stránka je na mobilu o 603 px širší než obrazovka a 43 klikacích prvků leží mimo viditelnou plochu.'
+      pin: [53, 50.5]
+    - sev: warn
+      title: Odkazy pro prst jsou malé
+      text: 'Všech 63 kontrolovaných dotykových cílů je menších než 44 × 44 px, například menu „aktuality“ 75 × 26 px. Pod doporučenou velikostí je i většina textů.'
+    - sev: warn
+      title: Vyhledávače nedostanou mapu webu
+      text: 'Chybí robots.txt i XML sitemap, úvodní stránka má tři hlavní nadpisy (H1) a žádná strukturovaná data ani náhled pro sdílení.'
+      pin: [6.5, 89]
+    - sev: crit
+      title: Registrace domény brzy končí
+      text: 'Registrace ifranchising.cz končí 26. 1. 2027. Bez prodloužení přestane fungovat web i e-maily. Audit hlídá i to, na co se snadno zapomene.'
+    - sev: warn
+      title: Hlavní sdělení neříká, co klub nabízí
+      text: 'Hlavní nadpis je „PATRONI KLUBU“, hlavní tlačítko chybí a o nabídce mluví 6 z 19 podstránek. Copyright v patičce je z roku 2016.'
+      pin: [93, 81]
+    - sev: ok
+      title: Co funguje
+      text: 'SEO 100 v Lighthouse, rychlé zobrazení na počítači (0,7 s), IČO, adresa, kontakt i roky působení na webu, SPF a DMARC nastavené.'
+  done: '[DOPLNIT: co nový web řeší podle reportu.]'
+  result: '[DOPLNIT: měření nového webu po spuštění na ifranchising.cz.]'
 sk:
   url: /sk/pripadove-studie/franchise-club/
-  seo_title: 'Prípadová štúdia Franchise Club: audit pred redizajnom a po ňom | SIGEL'
-  description: '[DOPLNIŤ]'
+  seo_title: 'Audit webu pred redizajnom: Franchise Club | SIGEL'
+  description: 'Web Českého inštitútu pre franchising pred redizajnom: na mobile o 603 px širší než obrazovka, bez sitemap a robots.txt. Čo audit našiel a čo z toho berie nový web.'
   client: Franchise Club
   site: ifranchising.cz
   segment: Asociácia · B2B
-  title: '[DOPLNIŤ: nadpis podľa hlavného problému]'
-  summary: '[DOPLNIŤ]'
+  labels:
+    client: Klient
+    date: Audit
+    situation: Východisková situácia
+    done: Čo z toho berie redizajn
+    gallery: Strany z reportu
+    gallery_note: Výber strán z reportu SIGEL Web Intelligence (v češtine).
+    pins_note: Čísla na strane reportu zodpovedajú zisteniam.
+  title: 'Web, ktorý funguje dvadsať rokov. A na mobile je o 603 px širší než obrazovka.'
+  summary: 'Audit starého webu Franchise Clubu pred redizajnom. Technicky slušný základ, SEO 100. Na telefóne sa ale stránka posúva do strany a vyhľadávače nedostanú ani mapu webu.'
   metrics:
-    - [Audit skóre, '— → —', Pred a po redizajne]
-    - [Kritické zistenia, '— → —', Pred a po redizajne]
-  situation: '[DOPLNIŤ]'
+    - [Presah na mobile, '603 px', Stránka širšia než obrazovka]
+    - [Dotykové ciele pod 44 px, '63 z 63', Mobil]
+    - [SEO, '100', Lighthouse]
+    - [Nefunkčné odkazy na iné weby, '1', 'z 323 kontrolovaných']
+  situation: 'Franchise Club (Český inštitút pre franchising, ifranchising.cz) prepája franchisorov, franchisantov a odborníkov od roku 2006. Web dlho slúžil bez väčších zmien. Pred jeho modernizáciou sme ho preverili auditom SIGEL Web Intelligence a report sa stal zadaním redizajnu.'
   findings:
     - sev: crit
-      title: '[DOPLNIŤ]'
-      text: '[DOPLNIŤ]'
-      pin: [30, 26.4]
-  done: '[DOPLNIŤ]'
-  result: '[DOPLNIŤ]'
-  quote:
-    text: '[DOPLNIŤ: recenzia]'
-    name: '[DOPLNIŤ]'
-    role: Franchise Club
+      title: Na mobile sa stránka posúva do strany
+      text: 'Úvodná stránka je na mobile o 603 px širšia než obrazovka a 43 klikacích prvkov leží mimo viditeľnú plochu.'
+      pin: [53, 50.5]
+    - sev: warn
+      title: Odkazy pre prst sú malé
+      text: 'Všetkých 63 kontrolovaných dotykových cieľov je menších než 44 × 44 px, napríklad menu „aktuality“ 75 × 26 px. Pod odporúčanou veľkosťou je aj väčšina textov.'
+    - sev: warn
+      title: Vyhľadávače nedostanú mapu webu
+      text: 'Chýba robots.txt aj XML sitemap, úvodná stránka má tri hlavné nadpisy (H1) a žiadne štruktúrované dáta ani náhľad pre zdieľanie.'
+      pin: [6.5, 89]
+    - sev: crit
+      title: Registrácia domény čoskoro končí
+      text: 'Registrácia ifranchising.cz končí 26. 1. 2027. Bez predĺženia prestane fungovať web aj e-maily. Audit stráži aj to, na čo sa ľahko zabudne.'
+    - sev: warn
+      title: Hlavné posolstvo nehovorí, čo klub ponúka
+      text: 'Hlavný nadpis je „PATRONI KLUBU“, hlavné tlačidlo chýba a o ponuke hovorí 6 z 19 podstránok. Copyright v pätičke je z roku 2016.'
+      pin: [93, 81]
+    - sev: ok
+      title: Čo funguje
+      text: 'SEO 100 v Lighthouse, rýchle zobrazenie na počítači (0,7 s), IČO, adresa, kontakt aj roky pôsobenia na webe, SPF a DMARC nastavené.'
+  done: '[DOPLNIŤ: čo nový web rieši podľa reportu.]'
+  result: '[DOPLNIŤ: meranie nového webu po spustení na ifranchising.cz.]'

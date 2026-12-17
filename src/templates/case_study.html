@@ -44,7 +44,7 @@
 <div><dt>{{ L.client }}</dt><dd>{{ d.client }}</dd></div>
 {%- if d.get('site') %}<div><dt>{{ L.site }}</dt><dd>{{ d.site }}</dd></div>{% endif %}
 <div><dt>{{ L.segment }}</dt><dd>{{ d.segment }}</dd></div>
-<div><dt>{{ L.date }}</dt><dd>{{ d.get('measured') or day(study.date) }}</dd></div>
+{%- if not study.get('hide_date') %}<div><dt>{{ L.date }}</dt><dd>{{ d.get('measured') or day(study.date) }}</dd></div>{% endif %}
 
 </dl>
 {%- if d.get('downloads') %}
