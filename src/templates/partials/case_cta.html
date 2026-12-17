@@ -1,0 +1,17 @@
+{%- set K = t.cases %}
+<section class="section cases-cta" id="order"><div class="section-divider"></div><div class="wrap">
+<div class="cases-cta-box reveal">
+<div class="cases-cta-copy">
+<p class="tag cold">SIGEL Web Intelligence</p>
+<h2>{{ K.cta_h[0] }} <em>{{ K.cta_h[1] }}</em></h2>
+<p>{{ K.cta_sub }}</p>
+</div>
+<div class="cases-cta-actions">
+<div class="cases-cta-price">{{ K.cta_price }}</div>
+<button class="btn btn-primary" data-order-open="" data-track="cases" type="button">{{ K.cta_btn }}</button>
+{%- if site.demo_report %}
+<a class="cases-cta-demo" data-track="cases-demo" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ K.cta_demo }} <span aria-hidden="true">→</span></a>
+{%- endif %}
+</div>
+</div>
+</div></section>

@@ -969,3 +969,39 @@
   }
   if (!cookiePending) offerLanguage();
 })();
+
+/* Case studies: type filter, before/after slider, active contents link */
+(() => {
+  const chips = document.querySelectorAll('[data-case-filter]');
+  if (chips.length) {
+    const cards = document.querySelectorAll('[data-case-type]');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const type = chip.dataset.caseFilter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      cards.forEach((card) => {
+        const show = type === 'all' || card.dataset.caseType === type;
+        card.hidden = !show;
+        if (show) card.classList.add('visible');
+      });
+    }));
+  }
+  document.querySelectorAll('.case-compare').forEach((box) => {
+    const range = box.querySelector('.case-compare-range');
+    const set = () => box.style.setProperty('--pos', range.value + '%');
+    range.addEventListener('input', set);
+    set();
+  });
+  const links = [...document.querySelectorAll('.case-toc a')];
+  if (links.length && 'IntersectionObserver' in window) {
+    const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.remove('is-active'));
+        const a = byId.get(e.target.id);
+        if (a) a.classList.add('is-active');
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();

@@ -1,0 +1,89 @@
+{#- Case studies index; copy in i18n `cases`, studies from src/case_studies/*.yaml (global `cases`) -#}
+{% extends "base.html" %}
+{%- macro plural(n, forms) -%}{{ forms[0] if n == 1 else (forms[1] if 2 <= n <= 4 else forms[2]) }}{%- endmacro %}
+{% block jsonld %}{%- set K = t.cases %}{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "{{ site.origin }}{{ page.url }}#webpage",
+  "url": "{{ site.origin }}{{ page.url }}",
+  "name": "{{ page.title }}",
+  "description": "{{ page.description }}",
+  "inLanguage": "{{ lang }}",
+  "isPartOf": { "@id": "https://sigel-industries.com/#website" },
+  "publisher": { "@id": "https://sigel-industries.com/#organization" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+{%- for s in cases %}
+      { "@type": "ListItem", "position": {{ loop.index }}, "name": {{ s[lang].title | tojson }}, "url": "{{ site.origin }}{{ s[lang].url }}" }{{ "," if not loop.last }}
+{%- endfor %}
+    ]
+  }
+}{% endblock %}
+{% block main %}
+{%- set K = t.cases %}
+{%- set n_sites = cases | sum(attribute='sites') %}
+{%- set segments = cases | map(attribute=lang) | map(attribute='segment') | unique | list %}
+<section class="page-shell cases-hero">
+<div class="wrap cases-hero-grid">
+<div class="cases-hero-copy">
+<p class="eyebrow guide-crumb reveal"><a href="{{ t.chrome.home }}">SIGEL</a> / {{ K.crumb }}</p>
+<h1 class="reveal">{{ K.h1[0] }} <em>{{ K.h1[1] }}</em></h1>
+<p class="guide-lead reveal">{{ K.lead }}</p>
+<dl class="cases-stats reveal">
+<div><dt>{{ plural(cases | length, K.stat_cases) }}</dt><dd>{{ cases | length }}</dd></div>
+<div><dt>{{ K.stat_sites }}</dt><dd>{{ '{:,}'.format(n_sites).replace(',', ' ') }}</dd></div>
+<div><dt>{{ plural(segments | length, K.stat_segments) }}</dt><dd>{{ segments | length }}</dd></div>
+</dl>
+</div>
+<div aria-hidden="true" class="cases-stack reveal">
+{%- for s in cases[:3] %}
+<img alt="" class="cases-sheet sheet-{{ loop.index }}" decoding="async" height="{{ img_size(s.cover)[1] }}" src="{{ s.cover }}" width="{{ img_size(s.cover)[0] }}"{% if not loop.first %} loading="lazy"{% endif %}/>
+{%- endfor %}
+<span class="cases-scan"></span>
+</div>
+</div>
+</section>
+<section class="section cases-list">
+<div class="wrap">
+{%- set present = [] %}
+{%- for ty in case_types %}{% if cases | selectattr('type', 'equalto', ty) | list %}{% set _ = present.append(ty) %}{% endif %}{% endfor %}
+{%- if present | length > 1 %}
+<div aria-label="{{ K.filter_aria }}" class="cases-filter reveal" role="group">
+<button aria-pressed="true" data-case-filter="all" type="button">{{ K.filter_all }} <span>{{ cases | length }}</span></button>
+{%- for ty in present %}
+<button aria-pressed="false" data-case-filter="{{ ty }}" type="button">{{ K.types[ty] }} <span>{{ cases | selectattr('type', 'equalto', ty) | list | length }}</span></button>
+{%- endfor %}
+</div>
+{%- endif %}
+<div class="cases-grid">
+{%- for s in cases %}
+{%- set d = s[lang] %}
+{%- set feat = loop.first %}
+<article class="case-card{{ ' is-feature' if feat }} type-{{ s.type }} reveal" data-case-type="{{ s.type }}">
+<div aria-hidden="true" class="case-shot"><div class="case-shot-page"><img alt="" decoding="async" height="{{ img_size(s.cover)[1] }}" loading="lazy" src="{{ s.cover }}" width="{{ img_size(s.cover)[0] }}"/>
+{%- if feat %}{% for f in d.findings %}{% if f.get('pin') %}<span class="case-pin sev-{{ f.sev }}" style="left:{{ f.pin[0] }}%;top:{{ f.pin[1] }}%">{{ loop.index }}</span>{% endif %}{% endfor %}{% endif %}
+</div></div>
+<div class="case-card-body">
+<div class="case-card-top">{%- if feat %}<span class="case-latest">{{ K.latest }}</span>{% endif %}<span class="case-type">{{ K.types[s.type] }}</span><span class="case-seg">{{ d.segment }}</span></div>
+<p class="case-client">{{ d.client }}</p>
+<h2><a href="{{ d.url }}">{{ d.title }}</a></h2>
+<p class="case-summary">{{ d.summary }}</p>
+<dl class="case-metrics">
+{%- for label, value, note in d.metrics[:(4 if feat else 2)] %}
+{%- set parts = value.split('→') %}
+<div><dt>{{ label }}</dt><dd>{% if parts | length == 2 %}<s>{{ parts[0] | trim }}</s><span aria-hidden="true" class="case-arrow">→</span><b>{{ parts[1] | trim }}</b>{% else %}<b>{{ value }}</b>{% endif %}</dd></div>
+{%- endfor %}
+</dl>
+{%- if d.get('quote') and feat %}
+<blockquote class="case-card-quote"><p>„{{ d.quote.text }}“</p><footer>{{ d.quote.name }}, {{ d.quote.role }}</footer></blockquote>
+{%- endif %}
+<span aria-hidden="true" class="card-more">{{ K.read }}</span>
+</div>
+</article>
+{%- endfor %}
+</div>
+</div>
+</section>
+{% include "partials/case_cta.html" %}
+{% endblock %}

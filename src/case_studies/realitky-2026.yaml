@@ -1,0 +1,46 @@
+slug: realitky-2026
+status: draft
+order: 1
+type: segment
+date: 2026-12-11
+sites: 195
+cover: /assets/case/demo/p2.webp
+pages: [/assets/case/demo/p2.webp]
+cs:
+  url: /pripadove-studie/realitni-kancelare-2026/
+  seo_title: 'Weby realitních kanceláří v ČR 2026: benchmark 195 webů | SIGEL'
+  description: '[DOPLNIT]'
+  client: Realitní kanceláře v ČR
+  site: 195 webů
+  segment: Reality
+  title: '[DOPLNIT: hlavní zjištění benchmarku]'
+  summary: '[DOPLNIT]'
+  metrics:
+    - [Webů v benchmarku, '195', Realitní kanceláře a portály]
+    - ['[DOPLNIT]', '—', '']
+  situation: '[DOPLNIT]'
+  findings:
+    - sev: crit
+      title: '[DOPLNIT]'
+      text: '[DOPLNIT]'
+  done: ''
+  result: ''
+sk:
+  url: /sk/pripadove-studie/realitne-kancelarie-2026/
+  seo_title: 'Weby realitných kancelárií v ČR 2026: benchmark 195 webov | SIGEL'
+  description: '[DOPLNIŤ]'
+  client: Realitné kancelárie v ČR
+  site: 195 webov
+  segment: Reality
+  title: '[DOPLNIŤ]'
+  summary: '[DOPLNIŤ]'
+  metrics:
+    - [Webov v benchmarku, '195', Realitné kancelárie a portály]
+    - ['[DOPLNIŤ]', '—', '']
+  situation: '[DOPLNIŤ]'
+  findings:
+    - sev: crit
+      title: '[DOPLNIŤ]'
+      text: '[DOPLNIŤ]'
+  done: ''
+  result: ''

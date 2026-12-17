@@ -1,0 +1,59 @@
+slug: franchise-club
+status: draft
+order: 3
+type: pred-po
+date: 2026-12-01
+sites: 1
+cover: /assets/case/demo/p1.webp
+pages: [/assets/case/demo/p1.webp, /assets/case/demo/p2.webp]
+compare:
+  before: /assets/case/demo/p2.webp
+  after: /assets/case/demo/p3.webp
+cs:
+  url: /pripadove-studie/franchise-club/
+  seo_title: 'Případová studie Franchise Club: audit před redesignem a po něm | SIGEL'
+  description: '[DOPLNIT]'
+  client: Franchise Club
+  site: ifranchising.cz
+  segment: Asociace · B2B
+  title: '[DOPLNIT: nadpis podle hlavního problému]'
+  summary: '[DOPLNIT: jedna věta, co report ukázal a co redesign změnil.]'
+  metrics:
+    - [Audit skóre, '— → —', Před a po redesignu]
+    - [Kritické nálezy, '— → —', Před a po redesignu]
+  situation: '[DOPLNIT]'
+  findings:
+    - sev: crit
+      title: '[DOPLNIT]'
+      text: '[DOPLNIT]'
+      pin: [30, 26.4]
+  done: '[DOPLNIT: co se v redesignu změnilo podle reportu.]'
+  result: '[DOPLNIT: druhý audit po spuštění nového webu.]'
+  quote:
+    text: '[DOPLNIT: recenze]'
+    name: '[DOPLNIT]'
+    role: Franchise Club
+sk:
+  url: /sk/pripadove-studie/franchise-club/
+  seo_title: 'Prípadová štúdia Franchise Club: audit pred redizajnom a po ňom | SIGEL'
+  description: '[DOPLNIŤ]'
+  client: Franchise Club
+  site: ifranchising.cz
+  segment: Asociácia · B2B
+  title: '[DOPLNIŤ: nadpis podľa hlavného problému]'
+  summary: '[DOPLNIŤ]'
+  metrics:
+    - [Audit skóre, '— → —', Pred a po redizajne]
+    - [Kritické zistenia, '— → —', Pred a po redizajne]
+  situation: '[DOPLNIŤ]'
+  findings:
+    - sev: crit
+      title: '[DOPLNIŤ]'
+      text: '[DOPLNIŤ]'
+      pin: [30, 26.4]
+  done: '[DOPLNIŤ]'
+  result: '[DOPLNIŤ]'
+  quote:
+    text: '[DOPLNIŤ: recenzia]'
+    name: '[DOPLNIŤ]'
+    role: Franchise Club

@@ -12,6 +12,7 @@ internal links, missing hreflang targets or unknown front matter keys.
 import datetime
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -94,6 +95,59 @@ def split_front_matter(path):
     return meta, m.group(2)
 
 
+CASE_LANGS = ('cs', 'sk')
+CASE_TYPES = ('firma', 'agentura', 'pred-po', 'segment')
+
+
+def load_case_studies():
+    """src/case_studies/*.yaml, sorted by `order`. Drafts only with SIGEL_DRAFTS=1 (local preview, noindex)."""
+    drafts = os.environ.get('SIGEL_DRAFTS') == '1'
+    studies = []
+    for path in sorted((SRC / 'case_studies').glob('*.yaml')):
+        s = load_yaml(path)
+        if s.get('status') not in ('draft', 'published'):
+            raise SystemExit(f'{path}: status must be draft or published')
+        if s.get('type') not in CASE_TYPES:
+            raise SystemExit(f'{path}: type must be one of {CASE_TYPES}')
+        for lang in CASE_LANGS:
+            for key in ('url', 'seo_title', 'description', 'client', 'title', 'summary', 'metrics', 'findings'):
+                if not (s.get(lang) or {}).get(key):
+                    raise SystemExit(f'{path}: {lang}.{key} is required')
+        if s['status'] == 'published':
+            text = path.read_text(encoding='utf-8')
+            if 'DOPLNIT' in text or 'DOPLNIŤ' in text:
+                raise SystemExit(f'{path}: published study still has [DOPLNIT] placeholders')
+        if s['status'] == 'published' or drafts:
+            s['_path'] = path
+            studies.append(s)
+    return sorted(studies, key=lambda s: s.get('order', 99))
+
+
+def case_pages(i18n, studies):
+    """Synthetic (path, meta, body) entries: hub + one detail per study and language. Nothing while no study is visible."""
+    if not studies:
+        return [], {}
+    entries, ctx = [], {}
+    hub_alt = {lang: i18n[lang]['cases']['url'] for lang in CASE_LANGS}
+    only_drafts = all(s['status'] == 'draft' for s in studies)
+    for lang in CASE_LANGS:
+        K = i18n[lang]['cases']
+        meta = {'url': K['url'], 'lang': lang, 'title': K['title'], 'description': K['description'],
+                'alternates': hub_alt, 'og_type': 'website', 'og_image_alt': K['crumb']}
+        if only_drafts:
+            meta['robots'] = 'noindex, nofollow'
+        entries.append((SRC / 'case_studies', meta, '{% extends "case_hub.html" %}'))
+        for s in studies:
+            d = s[lang]
+            meta = {'url': d['url'], 'lang': lang, 'title': d['seo_title'], 'description': d['description'],
+                    'alternates': {l: s[l]['url'] for l in CASE_LANGS}, 'og_type': 'article', 'og_image_alt': d['title']}
+            if s['status'] == 'draft':
+                meta['robots'] = 'noindex, nofollow'
+            entries.append((s['_path'], meta, '{% extends "case_study.html" %}'))
+            ctx[d['url']] = s
+    return entries, ctx
+
+
 def out_path(url):
     rel = url.lstrip('/')
     return OUT / (rel + 'index.html' if rel == '' or rel.endswith('/') else rel)
@@ -123,13 +177,22 @@ def main():
         base = path.rsplit('/', 1)[0]
         return re.sub(r"url\(\./([^)]+)\)", lambda m: f"url({asset(base + '/' + m.group(1))})", css)
 
-    env.globals.update(site=site, i18n=i18n, asset=asset, inline_css=inline_css, year=datetime.date.today().year)
+    studies = load_case_studies()
+
+    def img_size(path):
+        from PIL import Image
+        with Image.open(OUT / path.lstrip('/')) as im:
+            return im.size
+    env.globals.update(site=site, i18n=i18n, asset=asset, inline_css=inline_css, year=datetime.date.today().year,
+                       cases=studies, case_types=CASE_TYPES, img_size=img_size)
     env.filters.update(heading_ids=heading_ids, toc_entries=toc_entries, reading_minutes=reading_minutes)
 
     pages = []
     for path in sorted((SRC / 'pages').rglob('*.html')):
         meta, body = split_front_matter(path)
         pages.append((path, meta, body))
+    extra, case_ctx = case_pages(i18n, studies)
+    pages.extend(extra)
     urls = {meta['url'] for _, meta, _ in pages}
 
     for path, meta, body in pages:
@@ -155,7 +218,8 @@ def main():
         if 'data-modal-target' in body:
             client['modal'] = t['modal']
         page = {key: meta.get(key) for key in FRONT_MATTER_KEYS}
-        html = faq_schema(env.from_string(body).render(page=page, lang=lang, t=t, client_data=client))
+        html = faq_schema(env.from_string(body).render(page=page, lang=lang, t=t, client_data=client,
+                                                         study=case_ctx.get(meta['url'])))
         dest = out_path(meta['url'])
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html, encoding='utf-8')

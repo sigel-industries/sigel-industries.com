@@ -1,0 +1,82 @@
+slug: drawetc
+status: draft
+order: 2
+type: firma
+date: 2026-11-05
+sites: 1
+cover: /assets/case/drawetc/p1.webp
+pages: [/assets/case/drawetc/p1.webp, /assets/case/drawetc/p2.webp, /assets/case/drawetc/p3.webp]
+cs:
+  url: /pripadove-studie/drawetc/
+  seo_title: 'Případová studie drawETC: technicky výborný web, slabá komunikace | SIGEL'
+  description: 'SEO 100, technika 99, komunikace 46. Co SIGEL Web Intelligence našel na webu studia drawETC a proč technika nestačí.'
+  client: Studio drawETC
+  site: drawetc.com
+  segment: Strategie a branding
+  title: 'Technika na 99. Komunikace na 46.'
+  summary: 'Web, který by prošel každým technickým auditem. Report ukázal, proč to na poptávky nestačí.'
+  metrics:
+    - [SEO, '100', Indexace a SEO]
+    - [Technika, '99', Výkon a základy]
+    - [UX / mobil, '91', Použitelnost]
+    - [Komunikace, '46', Jasnost nabídky]
+  situation: '[DOPLNIT: proč drawETC audit chtěli, co je trápilo, jaký web mají.]'
+  findings:
+    - sev: crit
+      title: Nabídka mluví obecně
+      text: 'Texty popisují služby obecnými formulacemi, které by mohlo použít jakékoli studio. Report doporučil nahradit tvrzení konkrétními důkazy, příklady a výsledky.'
+      pin: [72, 31.1]
+    - sev: warn
+      title: Chybí konkrétní scénáře použití
+      text: 'Návštěvník z webu nepozná, s jakým typem zadání studio pomáhá nejlépe. Chybí ukázky, výsledky a příklady klientských situací.'
+      pin: [82, 62.3]
+    - sev: warn
+      title: Bezpečnostní HTTP hlavičky chybí
+      text: 'Ze šesti sledovaných HTTP politik nebyla nastavená žádná. Nejde o potvrzenou zranitelnost, ale o levnou technickou úpravu, kterou stojí za to udělat.'
+    - sev: ok
+      title: Technický základ je silný
+      text: 'Lighthouse desktop 99, mobil 97, SEO 100, bez rozbitých odkazů na 30 prověřených stránkách. Technika není to, co web brzdí.'
+      pin: [42, 31.1]
+  done: '[DOPLNIT: co drawETC po reportu změnili, nebo plánují.]'
+  result: ''
+  quote:
+    text: '[DOPLNIT: recenze klientky]'
+    name: Jindřiška Strejčková
+    role: Strategy & Branding, drawETC
+sk:
+  url: /sk/pripadove-studie/drawetc/
+  seo_title: 'Prípadová štúdia drawETC: technicky výborný web, slabá komunikácia | SIGEL'
+  description: 'SEO 100, technika 99, komunikácia 46. Čo SIGEL Web Intelligence našiel na webe štúdia drawETC a prečo technika nestačí.'
+  client: Studio drawETC
+  site: drawetc.com
+  segment: Stratégia a branding
+  title: 'Technika na 99. Komunikácia na 46.'
+  summary: 'Web, ktorý by prešiel každým technickým auditom. Report ukázal, prečo to na dopyty nestačí.'
+  metrics:
+    - [SEO, '100', Indexácia a SEO]
+    - [Technika, '99', Výkon a základy]
+    - [UX / mobil, '91', Použiteľnosť]
+    - [Komunikácia, '46', Jasnosť ponuky]
+  situation: '[DOPLNIŤ: prečo drawETC audit chceli, čo ich trápilo, aký web majú.]'
+  findings:
+    - sev: crit
+      title: Ponuka hovorí všeobecne
+      text: 'Texty opisujú služby všeobecnými formuláciami, ktoré by mohlo použiť akékoľvek štúdio. Report odporučil nahradiť tvrdenia konkrétnymi dôkazmi, príkladmi a výsledkami.'
+      pin: [72, 31.1]
+    - sev: warn
+      title: Chýbajú konkrétne scenáre použitia
+      text: 'Návštevník z webu nepozná, s akým typom zadania štúdio pomáha najlepšie. Chýbajú ukážky, výsledky a príklady klientskych situácií.'
+      pin: [82, 62.3]
+    - sev: warn
+      title: Bezpečnostné HTTP hlavičky chýbajú
+      text: 'Zo šiestich sledovaných HTTP politík nebola nastavená žiadna. Nejde o potvrdenú zraniteľnosť, ale o lacnú technickú úpravu, ktorú sa oplatí urobiť.'
+    - sev: ok
+      title: Technický základ je silný
+      text: 'Lighthouse desktop 99, mobil 97, SEO 100, bez nefunkčných odkazov na 30 preverených stránkach. Technika nie je to, čo web brzdí.'
+      pin: [42, 31.1]
+  done: '[DOPLNIŤ: čo drawETC po reporte zmenili, alebo plánujú.]'
+  result: ''
+  quote:
+    text: '[DOPLNIŤ: recenzia klientky]'
+    name: Jindřiška Strejčková
+    role: Strategy & Branding, drawETC

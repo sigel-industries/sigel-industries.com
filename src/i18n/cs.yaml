@@ -1,4 +1,6 @@
 chrome:
+  nav_cases: Případové studie
+  cases_url: /pripadove-studie/
   home: /
   nav_aria: Hlavní navigace
   lang_aria: Jazyk
@@ -1233,3 +1235,52 @@ guides_index:
   lead: 'Praktické návody k situacím, kvůli kterým firmy audit řeší. Bez marketingových mýtů, s tím, co se dá ověřit, a s postupem, který zvládnete sami.'
   price: 4 980 Kč
   order_sub: 'Chcete to mít změřené na vlastním webu? PDF report pro konkrétní URL, technika, SEO, UX, komunikace, důvěra a prioritní roadmapa. Dodání zpravidla do 24 hodin od připsání platby.'
+
+cases:
+  url: /pripadove-studie/
+  crumb: Případové studie
+  title: 'Případové studie: co audit webu našel a co se změnilo | SIGEL'
+  description: 'Skutečné weby, skutečné nálezy. Případové studie SIGEL Web Intelligence: co report odhalil, co se s tím udělalo a jak to dopadlo.'
+  h1: ['Co report našel.', 'A co se stalo potom.']
+  lead: 'Skutečné weby, skutečná čísla. U každé studie vidíte, co SIGEL Web Intelligence odhalil, co se s tím udělalo a co na to řekl klient.'
+  stat_cases: [případová studie, případové studie, případových studií]
+  stat_sites: analyzovaných webů
+  stat_segments: [odvětví, odvětví, odvětví]
+  filter_aria: Filtrovat studie podle typu
+  filter_all: Vše
+  types:
+    firma: Firma
+    agentura: Agentura
+    pred-po: Před / po
+    segment: Segmentová studie
+  read: Číst studii
+  latest: Nejnovější studie
+  sec:
+    situation: Výchozí situace
+    findings: Co report našel
+    done: Co se udělalo
+    result: Výsledek
+    quote: Slovo klienta
+  meta:
+    client: Klient
+    site: Web
+    segment: Odvětví
+    date: Audit
+  toc: Obsah studie
+  pins_note: Čísla na reportu odpovídají nálezům níže.
+  gallery: Strany z reportu
+  gallery_note: Výřezy z reálného PDF reportu, který klient dostal.
+  before: Před
+  after: Po
+  drag: Posuňte pro porovnání
+  next: Další studie
+  back: Všechny studie
+  sev:
+    crit: Kritické
+    warn: Upozornění
+    ok: V pořádku
+  cta_h: ['Jak by dopadl', 'váš web?']
+  cta_sub: 'Stejný report pro váš web. PDF s nálezy, důkazy a prioritní roadmapou, zpravidla do 24 hodin v pracovní dny od připsání platby.'
+  cta_price: 4 980 Kč
+  cta_btn: Objednat report
+  cta_demo: Prohlédnout ukázkový report
