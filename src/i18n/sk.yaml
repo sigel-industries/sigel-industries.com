@@ -106,7 +106,6 @@ order:
   currencyLabel: Mena objednávky
   noteLabel: Poznámka alebo kontext k analýze (voliteľné)
   couponLabel: Zľavový kód (voliteľné)
-  couponPh: Napr. ARK20
   couponApply: Použiť
   couponChecking: Overujem kód…
   couponOk: 'Zľava {percent} % je uplatnená.'

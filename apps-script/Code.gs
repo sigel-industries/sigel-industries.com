@@ -37,7 +37,7 @@ const EXPORT_TOKEN = PropertiesService.getScriptProperties().getProperty("EXPORT
 
 /**
  * Discount coupons live in Script Properties (COUPONS), never in the public repo or the website code.
- * Format: CODE=PERCENT separated by semicolons, e.g.  ARK20=20;PARTNER10=10
+ * Format: CODE=PERCENT separated by semicolons, e.g.  KOD1=20;KOD2=10
  * The server alone decides the discount: the website only shows a preview.
  */
 const LIST_PRICES = { CZK: 4980, EUR: 199 };

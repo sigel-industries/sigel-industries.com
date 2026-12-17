@@ -101,7 +101,6 @@ order:
   currencyLabel: Order currency
   noteLabel: Note or analysis context (optional)
   couponLabel: Discount code (optional)
-  couponPh: e.g. ARK20
   couponApply: Apply
   couponChecking: Checking the code…
   couponOk: '{percent} % discount applied.'

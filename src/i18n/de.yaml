@@ -101,7 +101,6 @@ order:
   currencyLabel: Bestellwährung
   noteLabel: Anmerkung oder Kontext zur Analyse (optional)
   couponLabel: Rabattcode (optional)
-  couponPh: z. B. ARK20
   couponApply: Anwenden
   couponChecking: Code wird geprüft…
   couponOk: '{percent} % Rabatt angewendet.'
