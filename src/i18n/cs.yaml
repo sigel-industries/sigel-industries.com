@@ -1034,6 +1034,10 @@ modal:
       - Firmy, freelancery, menší týmy nebo projekty, které potřebují jasný diagnostický vstup.
     - - Výstup
       - Vizuální PDF report s prioritami a doporučeními.
+    - - Cena
+      - 4 980 Kč
+    - - Ukázka
+      - '<a href="/docs/demo-report.pdf" rel="noopener" target="_blank">Ukázkový report (PDF)</a> · <a href="/pripadove-studie/">Případové studie</a>'
     cta: Získat Web Intelligence report
   use-agency:
     kicker: Dostupné
@@ -1046,6 +1050,10 @@ modal:
       - Agentury, které chtějí rychlejší vstup bez kompletní ruční diagnostiky od nuly.
     - - Výstup
       - Report nebo interní podklad podle dohody.
+    - - Cena
+      - 4 980 Kč za report, při větším nebo pravidelném odběru dohodou.
+    - - Ukázka
+      - '<a href="/docs/demo-report.pdf" rel="noopener" target="_blank">Ukázkový report (PDF)</a> · <a href="/pripadove-studie/">Případové studie</a>'
     cta: Domluvit podmínky spolupráce
     inquiry: agency
   use-lead-research:
