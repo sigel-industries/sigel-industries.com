@@ -1063,7 +1063,11 @@ document.querySelectorAll('[data-hc]').forEach((root) => {
   const arrows = Array.from(root.querySelectorAll('[data-hc-step]'));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let cur = 0;
+  // Track follows the active slide's height, so a short study does not sit above a tall empty gap.
+  const fit = () => { track.style.height = slides[cur].offsetHeight + 'px'; };
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); slides.forEach((s) => ro.observe(s)); }
   const sync = () => {
+    fit();
     tabs.forEach((t, i) => t.setAttribute('aria-selected', i === cur ? 'true' : 'false'));
     arrows.forEach((a) => { const s = +a.dataset.hcStep; a.disabled = (s < 0 && cur === 0) || (s > 0 && cur === slides.length - 1); });
     const tab = tabs[cur];

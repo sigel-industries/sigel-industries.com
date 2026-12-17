@@ -80,6 +80,21 @@ def load_yaml(path):
     return yaml.safe_load(path.read_text(encoding='utf-8'))
 
 
+THOUSANDS_SEP = {'cs': '&nbsp;', 'sk': '&nbsp;', 'en': ',', 'de': '.'}
+
+
+def fill_counts(node, lang, audits):
+    """Replace {audits} in every i18n string with site.yaml audits_run, grouped the local way."""
+    n = f'{audits:,}'.replace(',', THOUSANDS_SEP[lang])
+    if isinstance(node, dict):
+        return {k: fill_counts(v, lang, audits) for k, v in node.items()}
+    if isinstance(node, list):
+        return [fill_counts(v, lang, audits) for v in node]
+    if isinstance(node, str):
+        return node.replace('{audits}', n)
+    return node
+
+
 def split_front_matter(path):
     text = path.read_text(encoding='utf-8')
     m = re.match(r'---\n(.*?)\n---\n(.*)', text, re.S)
@@ -159,6 +174,8 @@ def out_path(url):
 def main():
     site = load_yaml(SRC / 'site.yaml')
     i18n = {lang: load_yaml(SRC / 'i18n' / f'{lang}.yaml') for lang in site['langs']}
+    for lang in site['langs']:
+        i18n[lang] = fill_counts(i18n[lang], lang, site['audits_run'])
 
     if OUT.exists():
         shutil.rmtree(OUT)

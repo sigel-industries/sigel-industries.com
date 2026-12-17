@@ -15,3 +15,5 @@ meta_pixel_id: ''
 demo_report: true
 # IndexNow key (Bing, Seznam, Yandex, Naver, Yep); the same value is served as /327450870de1a186bfcfa592cb19d7fc.txt
 indexnow_key: 327450870de1a186bfcfa592cb19d7fc
+# Number of audits Web Intelligence has run (tests + benchmarks). Update here only; i18n uses {audits}.
+audits_run: 3400

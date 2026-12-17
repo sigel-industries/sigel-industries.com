@@ -430,12 +430,12 @@ about:
   quote: Dáta viem zmerať. Ako web pôsobí, musím vidieť.
   role: Zakladateľ Sigel s.r.o.
   paras:
-  - 'Navrhujem a staviam vlastný analytický softvér, ktorý z dát robí podklad na rozhodnutie. Žiadny prepredávaný nástroj s komentárom: <strong>Web Intelligence</strong> beží na vlastnej metodike a kým šiel von, prešiel cez 2&nbsp;200 testovacích auditov.'
+  - 'Navrhujem a staviam vlastný analytický softvér, ktorý z dát robí podklad na rozhodnutie. Žiadny prepredávaný nástroj s komentárom: <strong>Web Intelligence</strong> beží na vlastnej metodike a má za sebou cez {audits} auditov, od testovacích po benchmarky celých trhov.'
   - Popri vývoji sa dlhodobo venujem maľbe a sochárstvu. Preto moje analýzy nekončia pri číslach. Rovnako dôležité je, ako vec pôsobí, čo komunikuje a kde stráca dôveru.
   - Každý report prechádza automatickou kontrolou kvality. Keď v ňom niečo nedáva zmysel, píšete priamo mne, nie na podporu.
   facts:
-  - - 2&nbsp;200+
-    - testovacích auditov
+  - - '{audits}+'
+    - auditov za sebou
   - - '1 : 1'
     - na otázky odpovedám osobne
   - - od 2022
