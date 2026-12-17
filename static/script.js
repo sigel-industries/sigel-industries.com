@@ -1164,33 +1164,34 @@ document.querySelectorAll('[data-hc]').forEach((root) => {
       if (e.target.closest('.hc-tabs') && tabs[cur()]) tabs[cur()].focus();
     }
   });
-  // Swipe: horizontal drags move the rail, vertical ones scroll the page (touch-action: pan-y).
+  // Swipe with touch events (what iOS Safari delivers reliably): a horizontal drag moves the rail
+  // and blocks page scrolling for that gesture; a vertical drag is left to the page.
   let x0 = 0, y0 = 0, dx = 0, t0 = 0, drag = null;
-  rail.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse') return;
+  rail.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { drag = null; return; }
     settle();
-    x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); drag = 'pending';
-  });
-  rail.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const mx = e.clientX - x0, my = e.clientY - y0;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; t0 = Date.now(); drag = 'pending';
+  }, { passive: true });
+  rail.addEventListener('touchmove', (e) => {
+    if (!drag || e.touches.length !== 1) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
     if (drag === 'pending') {
-      if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
-      if (Math.abs(my) > Math.abs(mx)) { drag = null; return; }
+      if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+      if (Math.abs(my) >= Math.abs(mx)) { drag = null; return; }
       drag = 'x'; rail.classList.add('is-dragging');
-      try { rail.setPointerCapture(e.pointerId); } catch (err) { /* pointer already released */ }
     }
+    e.preventDefault();
     dx = mx; place(dx);
-  });
+  }, { passive: false });
   const end = () => {
     if (drag !== 'x') { drag = null; return; }
     drag = null; rail.classList.remove('is-dragging');
-    const fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
-    const far = Math.abs(dx) > track.offsetWidth * 0.2;
+    const fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.4;
+    const far = Math.abs(dx) > track.offsetWidth * 0.18;
     to((fast || far) && dx !== 0 ? pos + (dx < 0 ? 1 : -1) : pos);
   };
-  rail.addEventListener('pointerup', end);
-  rail.addEventListener('pointercancel', end);
+  rail.addEventListener('touchend', end);
+  rail.addEventListener('touchcancel', end);
   // A swipe must not also open the study link under the finger.
   rail.addEventListener('click', (e) => { if (Math.abs(dx) > 8) { e.preventDefault(); e.stopPropagation(); dx = 0; } }, true);
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); all.forEach((s) => ro.observe(s)); }

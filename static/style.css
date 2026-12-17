@@ -2319,8 +2319,9 @@ body.lb-open { overflow: hidden; }
 .hc-arrow:hover:not(:disabled) { border-color: var(--cold); }
 .hc-arrow:disabled { opacity: .3; cursor: default; }
 .hc-track { position: relative; overflow: hidden; transition: height .4s var(--ease); }
-.hc-rail { display: flex; touch-action: pan-y; transition: transform .5s var(--ease); will-change: transform; }
+.hc-rail { display: flex; touch-action: pan-y; -webkit-user-select: none; user-select: none; transition: transform .5s var(--ease); will-change: transform; }
 .hc-rail.is-dragging { transition: none; }
+.hc-rail img, .hc-rail a { -webkit-user-drag: none; -webkit-touch-callout: none; }
 .hc-slide { flex: 0 0 100%; min-width: 0; align-self: flex-start; }
 .sec-cases:not([data-hc]) .hc-track { overflow: visible; }
 .home-case.is-study h2.hc-title { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.08; }
