@@ -1111,10 +1111,11 @@
   });
 })();
 
-// Homepage case studies: tabs, arrows and swipe, endless in both directions.
-// The rail moves by whole slides (transform), so the position is exact on every browser.
-// A copy of the last study sits before the first and a copy of the first after the last:
-// after sliding onto a copy, the rail jumps without animation to the real study.
+// Homepage case studies: native horizontal scrolling with snap (the browser handles the swipe),
+// endless in both directions. A copy of the last study sits before the first and a copy of the
+// first after the last; once scrolling stops on a copy, the position jumps to the real study.
+// The block height follows the visible study, but only when scrolling has stopped, because
+// resizing the scroller mid-swipe makes iOS Safari abandon the snap halfway.
 document.querySelectorAll('[data-hc]').forEach((root) => {
   const track = root.querySelector('.hc-track');
   const rail = root.querySelector('.hc-rail');
@@ -1125,75 +1126,58 @@ document.querySelectorAll('[data-hc]').forEach((root) => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const copy = (el) => {
     const c = el.cloneNode(true);
-    c.removeAttribute('id'); c.removeAttribute('role'); c.setAttribute('aria-hidden', 'true'); c.inert = true;
+    c.removeAttribute('id'); c.removeAttribute('role'); c.setAttribute('aria-hidden', 'true');
     c.querySelectorAll('[id]').forEach((x) => x.removeAttribute('id'));
+    c.querySelectorAll('a, button').forEach((x) => x.setAttribute('tabindex', '-1'));
     c.querySelectorAll('.reveal').forEach((x) => x.classList.add('visible'));
     return c;
   };
   rail.insertBefore(copy(real[n - 1]), real[0]);
   rail.appendChild(copy(real[0]));
   const all = Array.from(rail.children); // [copy of last, ...real, copy of first]
-  let pos = 1; // index in `all`
-  const cur = () => (pos - 1 + n) % n; // index of the real study shown
+  const w = () => track.clientWidth;
+  const at = () => Math.round(track.scrollLeft / Math.max(1, w())); // index in `all`
+  let pos = 1;
+  const cur = () => (pos - 1 + n) % n;
   const fit = () => { track.style.height = all[pos].offsetHeight + 'px'; };
-  const place = (dx = 0) => { rail.style.transform = `translate3d(calc(${-pos * 100}% + ${dx}px), 0, 0)`; };
-  const jump = (p) => { rail.classList.add('is-dragging'); pos = p; place(); void rail.offsetWidth; rail.classList.remove('is-dragging'); };
+  const jump = (p) => {
+    track.classList.add('no-snap');
+    track.scrollLeft = p * w();
+    void track.offsetWidth;
+    track.classList.remove('no-snap');
+    pos = p;
+  };
   const sync = () => {
     const c = cur();
-    real.forEach((s, i) => { s.inert = i !== c; s.setAttribute('aria-hidden', i === c ? 'false' : 'true'); });
     tabs.forEach((t, i) => t.setAttribute('aria-selected', i === c ? 'true' : 'false'));
+    real.forEach((s, i) => s.setAttribute('aria-hidden', i === c ? 'false' : 'true'));
     const tab = tabs[c];
     if (tab) tab.parentElement.scrollTo({ left: tab.offsetLeft - 4, behavior: reduce ? 'auto' : 'smooth' });
-    fit();
   };
-  const to = (p) => {
-    if (p < 0 || p > n + 1) return;
-    pos = p; place(); sync();
-    if (reduce) settle();
+  // Called once scrolling has stopped.
+  const settle = () => {
+    let p = at();
+    if (p === 0) { jump(n); p = n; } else if (p === n + 1) { jump(1); p = 1; }
+    pos = p; sync(); fit();
   };
-  // After the slide animation: standing on a copy means jump to the real study.
-  const settle = () => { if (pos === 0) jump(n); else if (pos === n + 1) jump(1); };
-  rail.addEventListener('transitionend', (e) => { if (e.target === rail && e.propertyName === 'transform') settle(); });
-  const step = (d) => { settle(); to(pos + d); };
-  tabs.forEach((t) => t.addEventListener('click', () => { settle(); to(+t.dataset.hcGo + 1); }));
-  arrows.forEach((a) => { a.disabled = false; a.addEventListener('click', () => step(+a.dataset.hcStep)); });
+  let timer = 0;
+  track.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(settle, 120);
+    const p = at(); // tabs follow the finger already while scrolling
+    if (p !== pos && p >= 0 && p <= n + 1) { pos = p; sync(); }
+  }, { passive: true });
+  const to = (p) => track.scrollTo({ left: p * w(), behavior: reduce ? 'auto' : 'smooth' });
+  tabs.forEach((t) => t.addEventListener('click', () => to(+t.dataset.hcGo + 1)));
+  arrows.forEach((a) => { a.disabled = false; a.addEventListener('click', () => { const p = at(); to(p + +a.dataset.hcStep); }); });
   root.addEventListener('keydown', (e) => {
     if (!e.target.closest('.hc-tabs, .hc-arrows')) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1);
-      if (e.target.closest('.hc-tabs') && tabs[cur()]) tabs[cur()].focus();
-    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); to(at() + (e.key === 'ArrowRight' ? 1 : -1)); }
   });
-  // Swipe with touch events (what iOS Safari delivers reliably): a horizontal drag moves the rail
-  // and blocks page scrolling for that gesture; a vertical drag is left to the page.
-  let x0 = 0, y0 = 0, dx = 0, t0 = 0, drag = null;
-  rail.addEventListener('touchstart', (e) => {
-    if (e.touches.length !== 1) { drag = null; return; }
-    settle();
-    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; t0 = Date.now(); drag = 'pending';
-  }, { passive: true });
-  rail.addEventListener('touchmove', (e) => {
-    if (!drag || e.touches.length !== 1) return;
-    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
-    if (drag === 'pending') {
-      if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
-      if (Math.abs(my) >= Math.abs(mx)) { drag = null; return; }
-      drag = 'x'; rail.classList.add('is-dragging');
-    }
-    e.preventDefault();
-    dx = mx; place(dx);
-  }, { passive: false });
-  const end = () => {
-    if (drag !== 'x') { drag = null; return; }
-    drag = null; rail.classList.remove('is-dragging');
-    const fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.4;
-    const far = Math.abs(dx) > track.offsetWidth * 0.18;
-    to((fast || far) && dx !== 0 ? pos + (dx < 0 ? 1 : -1) : pos);
-  };
-  rail.addEventListener('touchend', end);
-  rail.addEventListener('touchcancel', end);
-  // A swipe must not also open the study link under the finger.
-  rail.addEventListener('click', (e) => { if (Math.abs(dx) > 8) { e.preventDefault(); e.stopPropagation(); dx = 0; } }, true);
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(fit); all.forEach((s) => ro.observe(s)); }
-  jump(1); sync();
+  window.addEventListener('resize', () => { jump(pos); fit(); });
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(settle, 120); });
+    real.forEach((s) => ro.observe(s));
+  }
+  jump(1); sync(); fit();
 });
