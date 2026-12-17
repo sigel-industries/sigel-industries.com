@@ -1,0 +1,111 @@
+slug: maison-adriano
+status: published
+order: 2
+type: firma
+date: 2026-12-17
+published: 2026-12-17
+sites: 1
+cover: /assets/case/maison-adriano/p1.webp
+pages: [/assets/case/maison-adriano/p1.webp, /assets/case/maison-adriano/p2.webp, /assets/case/maison-adriano/p3.webp, /assets/case/maison-adriano/p4.webp, /assets/case/maison-adriano/p9.webp, /assets/case/maison-adriano/p11.webp, /assets/case/maison-adriano/p12.webp, /assets/case/maison-adriano/p19.webp, /assets/case/maison-adriano/p20.webp]
+cs:
+  url: /pripadove-studie/maison-adriano/
+  seo_title: 'Audit webu po 5 měsících provozu: Maison Adriano | SIGEL'
+  description: 'Web postavený v létě, změřený v prosinci. SEO 100 a žádné nefunkční odkazy, ale hlavní obsah na mobilu za 11,6 s a 16 z 21 dotykových cílů pod 44 px.'
+  client: Maison Adriano
+  site: maisonadriano.com
+  segment: Marketingová agentura
+  measured: 17. 12. 2026
+  labels:
+    date: Měřeno
+    situation: Výchozí situace
+    done: Co se od léta zlepšilo
+    result: Co se mezitím naučil audit
+    gallery: Strany z reportu
+    gallery_note: Výběr stran z reportu ze 17. 12. 2026.
+    pins_note: Čísla na straně reportu odpovídají nálezům.
+  title: 'Web, na kterém jsme pracovali sami. Audit po 5 měsících provozu.'
+  summary: 'SEO 100, žádný nefunkční odkaz, šifrovaný e-mail v pořádku. A přesto se hlavní obsah na mobilu ukáže až za 11,6 sekundy.'
+  metrics:
+    - [Hlavní obsah na mobilu, '11,6 s', 'LCP, laboratorní měření']
+    - [Dotykové cíle pod 44 px, '16 z 21', Mobil]
+    - [SEO, '100', 'Lighthouse a indexace 7 z 7']
+    - [Nefunkční odkazy, '0', '28 z 30 ověřeno']
+  situation: 'Web agentury Maison Adriano (Mgr. Adrián Bak, Praha) vznikl v létě 2026 jako výjimečný projekt pro partnera. SIGEL weby na zakázku nestaví. Web běží na GitHub Pages jako jednostránkový ve více jazykových verzích. V prosinci, po pěti měsících provozu, jsme ho prověřili stejným auditem, jaký dostávají klienti. Měřila se anglická verze.'
+  findings:
+    - sev: crit
+      title: Na mobilu se hlavní obsah ukáže za 11,6 s
+      text: 'Výkon Lighthouse na mobilu 71. Hlavní obsah brzdí úvodní animace (zmizí 3,5 s po načtení) a obrázek o velikosti 1,7 MB. Hranice pro dobrý výsledek je 2,5 s.'
+      pin: [26, 83.3]
+    - sev: warn
+      title: Mobil se ovládá hůř, než vypadá
+      text: '16 z 21 dotykových cílů je menších než 44 × 44 px, například odkazy v menu (37 × 17 px). Nadpis na první obrazovce zakrývá cookie lišta a tlačítko „Contact“ je až 11 523 px pod začátkem stránky.'
+      pin: [48.2, 83.3]
+    - sev: warn
+      title: Chybí údaje, kterým klient věří
+      text: 'Na webu není IČO ani obchodní jméno, reference se jménem ani hodnocení s číslem. Adresa, telefon, jmenovaná osoba a partnerství tam jsou.'
+      pin: [70.5, 83.3]
+    - sev: warn
+      title: Hlavní nadpis neříká, co agentura dělá
+      text: '„Beyond ordinary. Creating iconic brands“ nabídku nepojmenovává, pojmenuje ji až titulek stránky. Konkrétní údaj (cenu, rozsah, termín) má 2 ze 14 položek nabídky.'
+      pin: [44, 32.5]
+    - sev: warn
+      title: Bezpečnostní hlavičky nejdou nastavit
+      text: 'Šest HTTP politik chybí, protože GitHub Pages vlastní hlavičky nenastaví. Řešení je CDN před webem. Nejde o potvrzenou zranitelnost.'
+      pin: [92.7, 83.3]
+    - sev: ok
+      title: Základ je v pořádku
+      text: 'SEO 100, žádný nefunkční odkaz, kontakt přímo na úvodní stránce, kompletní náhled pro sdílení a e-mailová ochrana domény (SPF, DKIM, DMARC) nastavená.'
+      pin: [70.5, 24]
+  done: '<p>V létě jsme web měřili tehdejší verzí auditu (tehdy jeho slovenskou verzi). Od té doby web získal:</p><ol class="case-steps"><li><strong>Popis pro vyhledávače.</strong> Meta popis dříve chyběl, dnes je, jen o pár znaků delší, než se vejde.</li><li><strong>Kanonickou adresu.</strong> Vyhledávač ví, která adresa stránky je hlavní.</li><li><strong>Měření návštěvnosti.</strong> Google Analytics / Tag Manager.</li><li><strong>Žádný mrtvý odkaz.</strong> Odkaz na web klienta, který vracel chybu 404, zmizel.</li></ol><p>Technicky tip top web ale pořád není: rychlost na mobilu, dotykové cíle a údaje o provozovateli zůstávají úkolem.</p>'
+  result: '<p>Za pět měsíců se nezměnil jen web, ale i SIGEL Web Intelligence audit. Oproti letní verzi:</p><ol class="case-steps"><li><strong>Bezpečnost.</strong> Nový pasivní modul: HTTP hlavičky, TLS, SPF, DKIM a DMARC, s časem vyhodnocení.</li><li><strong>Přesnější rychlost.</strong> Lighthouse jako medián ze 3 měření místo jednoho.</li><li><strong>Dotykové cíle podle WCAG 2.2</strong> včetně výjimek a konkrétních prvků s rozměry.</li><li><strong>Komunikace a důvěra v číslech.</strong> Počty nalezených údajů místo odhadů.</li><li><strong>Co nešlo změřit, report říká.</strong> Neověřené odkazy i nestabilní měření jsou uvedené zvlášť.</li></ol><p>Proto letní a prosincová čísla rychlosti a přístupnosti přímo nesrovnáváme. A poučení pro nás: kdyby audit běžel před spuštěním, tyhle nálezy by na webu nebyly pět měsíců.</p>'
+sk:
+  url: /sk/pripadove-studie/maison-adriano/
+  seo_title: 'Audit webu po 5 mesiacoch prevádzky: Maison Adriano | SIGEL'
+  description: 'Web postavený v lete, zmeraný v decembri. SEO 100 a žiadne nefunkčné odkazy, ale hlavný obsah na mobile za 11,6 s a 16 z 21 dotykových cieľov pod 44 px.'
+  client: Maison Adriano
+  site: maisonadriano.com
+  segment: Marketingová agentúra
+  measured: 17. 12. 2026
+  labels:
+    date: Merané
+    situation: Východisková situácia
+    done: Čo sa od leta zlepšilo
+    result: Čo sa medzitým naučil audit
+    gallery: Strany z reportu
+    gallery_note: Výber strán z reportu zo 17. 12. 2026 (v češtine).
+    pins_note: Čísla na strane reportu zodpovedajú zisteniam.
+  title: 'Web, na ktorom sme pracovali sami. Audit po 5 mesiacoch prevádzky.'
+  summary: 'SEO 100, žiadny nefunkčný odkaz, ochrana e-mailu v poriadku. A predsa sa hlavný obsah na mobile ukáže až za 11,6 sekundy.'
+  metrics:
+    - [Hlavný obsah na mobile, '11,6 s', 'LCP, laboratórne meranie']
+    - [Dotykové ciele pod 44 px, '16 z 21', Mobil]
+    - [SEO, '100', 'Lighthouse a indexácia 7 zo 7']
+    - [Nefunkčné odkazy, '0', '28 z 30 overených']
+  situation: 'Web agentúry Maison Adriano (Mgr. Adrián Bak, Praha) vznikol v lete 2026 ako výnimočný projekt pre partnera. SIGEL weby na zákazku nestavia. Web beží na GitHub Pages ako jednostránkový vo viacerých jazykových verziách. V decembri, po piatich mesiacoch prevádzky, sme ho preverili rovnakým auditom, aký dostávajú klienti. Merala sa anglická verzia.'
+  findings:
+    - sev: crit
+      title: Na mobile sa hlavný obsah ukáže za 11,6 s
+      text: 'Výkon Lighthouse na mobile 71. Hlavný obsah brzdí úvodná animácia (zmizne 3,5 s po načítaní) a obrázok s veľkosťou 1,7 MB. Hranica pre dobrý výsledok je 2,5 s.'
+      pin: [26, 83.3]
+    - sev: warn
+      title: Mobil sa ovláda horšie, než vyzerá
+      text: '16 z 21 dotykových cieľov je menších než 44 × 44 px, napríklad odkazy v menu (37 × 17 px). Nadpis na prvej obrazovke zakrýva cookie lišta a tlačidlo „Contact“ je až 11 523 px pod začiatkom stránky.'
+      pin: [48.2, 83.3]
+    - sev: warn
+      title: Chýbajú údaje, ktorým klient verí
+      text: 'Na webe nie je IČO ani obchodné meno, referencia s menom ani hodnotenie s číslom. Adresa, telefón, menovaná osoba a partnerstvo tam sú.'
+      pin: [70.5, 83.3]
+    - sev: warn
+      title: Hlavný nadpis nehovorí, čo agentúra robí
+      text: '„Beyond ordinary. Creating iconic brands“ ponuku nepomenúva, pomenuje ju až titulok stránky. Konkrétny údaj (cenu, rozsah, termín) má 2 zo 14 položiek ponuky.'
+      pin: [44, 32.5]
+    - sev: warn
+      title: Bezpečnostné hlavičky sa nedajú nastaviť
+      text: 'Šesť HTTP politík chýba, pretože GitHub Pages vlastné hlavičky nenastaví. Riešením je CDN pred webom. Nejde o potvrdenú zraniteľnosť.'
+      pin: [92.7, 83.3]
+    - sev: ok
+      title: Základ je v poriadku
+      text: 'SEO 100, žiadny nefunkčný odkaz, kontakt priamo na úvodnej stránke, kompletný náhľad pre zdieľanie a e-mailová ochrana domény (SPF, DKIM, DMARC) nastavená.'
+      pin: [70.5, 24]
+  done: '<p>V lete sme web merali vtedajšou verziou auditu (vtedy jeho slovenskú verziu). Odvtedy web získal:</p><ol class="case-steps"><li><strong>Popis pre vyhľadávače.</strong> Meta popis predtým chýbal, dnes je, len o pár znakov dlhší, než sa zmestí.</li><li><strong>Kanonickú adresu.</strong> Vyhľadávač vie, ktorá adresa stránky je hlavná.</li><li><strong>Meranie návštevnosti.</strong> Google Analytics / Tag Manager.</li><li><strong>Žiadny mŕtvy odkaz.</strong> Odkaz na web klienta, ktorý vracal chybu 404, zmizol.</li></ol><p>Technicky tip top web ale stále nie je: rýchlosť na mobile, dotykové ciele a údaje o prevádzkovateľovi zostávajú úlohou.</p>'
+  result: '<p>Za päť mesiacov sa nezmenil len web, ale aj SIGEL Web Intelligence audit. Oproti letnej verzii:</p><ol class="case-steps"><li><strong>Bezpečnosť.</strong> Nový pasívny modul: HTTP hlavičky, TLS, SPF, DKIM a DMARC, s časom vyhodnotenia.</li><li><strong>Presnejšia rýchlosť.</strong> Lighthouse ako medián z 3 meraní namiesto jedného.</li><li><strong>Dotykové ciele podľa WCAG 2.2</strong> vrátane výnimiek a konkrétnych prvkov s rozmermi.</li><li><strong>Komunikácia a dôvera v číslach.</strong> Počty nájdených údajov namiesto odhadov.</li><li><strong>Čo sa nedalo zmerať, report povie.</strong> Neoverené odkazy aj nestabilné merania sú uvedené zvlášť.</li></ol><p>Preto letné a decembrové čísla rýchlosti a prístupnosti priamo neporovnávame. A poučenie pre nás: keby audit bežal pred spustením, tieto zistenia by na webe neboli päť mesiacov.</p>'

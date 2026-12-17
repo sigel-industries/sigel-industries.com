@@ -2237,3 +2237,4 @@ body.lb-open { overflow: hidden; }
 @media (max-width: 900px) { .home-case { grid-template-columns: 1fr; } .home-case-all { margin-top: 6px; } }
 @media (max-width: 760px) { .hw-grid { gap: 3px; } .home-case-actions .btn { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .hw-grid i, .hcb-track i { transition: none; opacity: 1; transform: none; } .home-waffle.visible .hw-grid i.is-hit { animation: none; } }
+.case-sec .case-steps { margin: 18px 0 20px; }
