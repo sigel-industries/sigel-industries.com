@@ -2241,3 +2241,5 @@ body.lb-open { overflow: hidden; }
 .case-hero h1.case-h1-seo { max-width: 20ch; font-size: clamp(2.6rem, 5vw, 4.6rem); margin-bottom: 14px; }
 .case-sub { margin: 0 0 18px; max-width: 30ch; font-family: "Fraunces", serif; font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.2; color: var(--warm-2); }
 .case-faq .faq-list { max-width: 860px; }
+.offer-price.is-custom { font-size: 14px; font-family: "Space Grotesk", sans-serif; color: var(--ink-2); }
+.offer-row p a { color: var(--cold); text-underline-offset: 3px; }

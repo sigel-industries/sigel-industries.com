@@ -1050,16 +1050,20 @@ modal:
     cta: Prebrať výber segmentu
     inquiry: lead-research
   use-benchmark:
-    kicker: Pripravujeme
+    kicker: Dostupné · cena individuálne
     title: Segmentový benchmark
-    lead: Porovnanie viacerých webov v jednom odvetví, lokalite alebo výbere trhu. Ide o nadväzujúcu vrstvu nad jednotlivými reportmi.
+    lead: Porovnanie desiatok až stoviek webov v jednom odvetví, lokalite alebo vlastnom výbere trhu. Každý web prejde rovnakým auditom ako jednotlivý report, nad tým sa počítajú čísla za celý segment.
     items:
     - - Obsahuje
       - Porovnanie skóre, opakujúce sa vzorce, rozdiely medzi hráčmi a segmentové signály.
     - - Hodí sa pre
-      - Prehľad trhu, interné rozhodovanie, obchodný výber alebo prípravu stratégie.
+      - Prehľad trhu, porovnanie s konkurenciou, interné rozhodovanie, obchodný výber alebo prípravu stratégie.
     - - Výstup
-      - Benchmarková mapa a súhrn hlavných zistení.
+      - Report za celý segment s grafmi, hlavnými zisteniami a odporúčanými krokmi. Podľa dohody verejná verzia bez mien alebo interná verzia.
+    - - Cena
+      - Individuálne, podľa počtu preverených webov a rozsahu výstupu.
+    - - Ukážka
+      - '<a href="/sk/pripadove-studie/weby-realitneho-trhu-2026/">Weby realitných kancelárií v ČR 2026: porovnanie 181 webov</a>'
     cta: Opýtať sa na benchmark
     inquiry: benchmark
 home_problems:
@@ -1240,7 +1244,7 @@ cases:
     firma: Firma
     agentura: Agentúra
     pred-po: Pred / po
-    segment: Segmentová štúdia
+    segment: Segmentový benchmark
   read: Čítať štúdiu
   latest: Najnovšia štúdia
   sec:
