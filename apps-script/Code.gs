@@ -59,6 +59,12 @@ function discounted_(amount, percent) {
   return Math.round(amount * (100 - percent) / 100);
 }
 
+/** Same text format the website sends ("4 980 Kč", "199 €"), so sheet rows and the CRM import stay uniform. */
+function priceText_(amount, currency) {
+  const digits = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return currency === "EUR" ? digits + " €" : digits + " Kč";
+}
+
 /** Non-order requests from the website (e.g. Company Intelligence inquiries) go to their own sheet. */
 const INQUIRY_SHEET_NAME = "SIGEL Inquiries";
 
@@ -379,8 +385,8 @@ function normalizeIncomingPayload_(payload) {
   const percent = couponPercent_(couponCode);
   normalized.coupon = couponCode ? (percent ? couponCode : couponCode + " (neplatný)") : "";
   normalized.discountPercent = percent || "";
-  normalized.priceBeforeDiscount = percent ? listAmount : "";
-  normalized.price = percent ? discounted_(listAmount, percent) : listAmount;
+  normalized.priceBeforeDiscount = percent ? priceText_(listAmount, normalized.currency) : "";
+  normalized.price = priceText_(percent ? discounted_(listAmount, percent) : listAmount, normalized.currency);
 
   if (!normalized.reportLanguage) {
     normalized.reportLanguage = normalized.language === "en" ? "EN" : "CZ/SK";
