@@ -30,7 +30,7 @@ cs:
     - [Dotykové cíle pod 44 px, '16 z 21', Mobil]
     - [SEO, '100', 'Lighthouse a indexace 7 z 7']
     - [Nefunkční odkazy, '0', '28 z 30 ověřeno']
-  situation: 'Web agentury Maison Adriano (Mgr. Adrián Bak, Praha) vznikl v létě 2026 jako výjimečný projekt pro partnera. SIGEL weby na zakázku nestaví. Web běží na GitHub Pages jako jednostránkový ve více jazykových verzích. V prosinci, po pěti měsících provozu, jsme ho prověřili stejným auditem, jaký dostávají klienti. Měřila se anglická verze.'
+  situation: 'Web agentury Maison Adriano (Mgr. Adrián Bak, Praha, <a href="https://maisonadriano.com/" target="_blank" rel="noopener">maisonadriano.com</a>) vznikl v létě 2026 jako výjimečný projekt pro partnera. SIGEL weby na zakázku nestaví. Web běží na GitHub Pages jako jednostránkový ve více jazykových verzích. V prosinci, po pěti měsících provozu, jsme ho prověřili stejným auditem, jaký dostávají klienti. Měřila se anglická verze.'
   findings:
     - sev: crit
       title: Na mobilu se hlavní obsah ukáže za 11,6 s
@@ -81,7 +81,7 @@ sk:
     - [Dotykové ciele pod 44 px, '16 z 21', Mobil]
     - [SEO, '100', 'Lighthouse a indexácia 7 zo 7']
     - [Nefunkčné odkazy, '0', '28 z 30 overených']
-  situation: 'Web agentúry Maison Adriano (Mgr. Adrián Bak, Praha) vznikol v lete 2026 ako výnimočný projekt pre partnera. SIGEL weby na zákazku nestavia. Web beží na GitHub Pages ako jednostránkový vo viacerých jazykových verziách. V decembri, po piatich mesiacoch prevádzky, sme ho preverili rovnakým auditom, aký dostávajú klienti. Merala sa anglická verzia.'
+  situation: 'Web agentúry Maison Adriano (Mgr. Adrián Bak, Praha, <a href="https://maisonadriano.com/" target="_blank" rel="noopener">maisonadriano.com</a>) vznikol v lete 2026 ako výnimočný projekt pre partnera. SIGEL weby na zákazku nestavia. Web beží na GitHub Pages ako jednostránkový vo viacerých jazykových verziách. V decembri, po piatich mesiacoch prevádzky, sme ho preverili rovnakým auditom, aký dostávajú klienti. Merala sa anglická verzia.'
   findings:
     - sev: crit
       title: Na mobile sa hlavný obsah ukáže za 11,6 s

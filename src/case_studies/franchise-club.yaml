@@ -34,7 +34,7 @@ cs:
     - [Dotykové cíle pod 44 px, '63 z 63', Mobil]
     - [SEO, '100', Lighthouse]
     - [Nefunkční odkazy na jiné weby, '1', 'z 323 kontrolovaných']
-  situation: 'Franchise Club (Český institut pro franchising, ifranchising.cz) propojuje franchisory, franchisanty a odborníky od roku 2006. Web dlouho sloužil bez větších změn. Před jeho modernizací jsme ho prověřili auditem SIGEL Web Intelligence a report se stal zadáním redesignu.'
+  situation: 'Franchise Club (Český institut pro franchising, <a href="https://ifranchising.cz/" target="_blank" rel="noopener">ifranchising.cz</a>) propojuje franchisory, franchisanty a odborníky od roku 2006. Web dlouho sloužil bez větších změn. Před jeho modernizací jsme ho prověřili auditem SIGEL Web Intelligence a report se stal zadáním redesignu.'
   findings:
     - sev: crit
       title: Na mobilu se stránka posouvá do strany
@@ -84,7 +84,7 @@ sk:
     - [Dotykové ciele pod 44 px, '63 z 63', Mobil]
     - [SEO, '100', Lighthouse]
     - [Nefunkčné odkazy na iné weby, '1', 'z 323 kontrolovaných']
-  situation: 'Franchise Club (Český inštitút pre franchising, ifranchising.cz) prepája franchisorov, franchisantov a odborníkov od roku 2006. Web dlho slúžil bez väčších zmien. Pred jeho modernizáciou sme ho preverili auditom SIGEL Web Intelligence a report sa stal zadaním redizajnu.'
+  situation: 'Franchise Club (Český inštitút pre franchising, <a href="https://ifranchising.cz/" target="_blank" rel="noopener">ifranchising.cz</a>) prepája franchisorov, franchisantov a odborníkov od roku 2006. Web dlho slúžil bez väčších zmien. Pred jeho modernizáciou sme ho preverili auditom SIGEL Web Intelligence a report sa stal zadaním redizajnu.'
   findings:
     - sev: crit
       title: Na mobile sa stránka posúva do strany

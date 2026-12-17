@@ -2272,3 +2272,6 @@ body.lb-open { overflow: hidden; }
 .case-related-card strong { font-family: "Fraunces", serif; font-weight: 500; font-size: 1.25rem; line-height: 1.2; }
 .case-related-card span { color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
 .case-related-card em { position: absolute; right: 20px; top: 20px; font-style: normal; color: var(--cold); font-size: 20px; }
+/* odkaz na živý web klienta */
+.case-facts a.case-site { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.case-facts a.case-site:hover { text-decoration-color: currentColor; }
