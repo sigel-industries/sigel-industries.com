@@ -1005,3 +1005,52 @@
     byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
   }
 })();
+
+/* Case study gallery lightbox */
+(() => {
+  const dlg = document.querySelector('.case-lb');
+  const links = [...document.querySelectorAll('[data-lb]')];
+  if (!dlg || !links.length || typeof dlg.showModal !== 'function') return;
+  const img = dlg.querySelector('.case-lb-img');
+  const count = dlg.querySelector('.case-lb-count');
+  const prev = dlg.querySelector('.is-prev');
+  const next = dlg.querySelector('.is-next');
+  let i = 0;
+  const show = (n) => {
+    i = Math.max(0, Math.min(links.length - 1, n));
+    img.src = links[i].getAttribute('href');
+    img.alt = links[i].querySelector('img')?.alt || '';
+    count.textContent = (i + 1) + ' / ' + links.length;
+    prev.disabled = i === 0;
+    next.disabled = i === links.length - 1;
+  };
+  const close = () => { dlg.close(); };
+  links.forEach((a, n) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    show(n);
+    dlg.showModal();
+    document.body.classList.add('lb-open');
+  }));
+  dlg.addEventListener('close', () => {
+    document.body.classList.remove('lb-open');
+    links[i].focus({ preventScroll: true });
+  });
+  dlg.querySelectorAll('[data-lb-step]').forEach((b) => b.addEventListener('click', () => show(i + Number(b.dataset.lbStep))));
+  dlg.querySelector('[data-lb-close]').addEventListener('click', close);
+  dlg.querySelector('.case-lb-stage').addEventListener('click', (e) => { if (e.target === e.currentTarget) close(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+  let x0 = null, y0 = null;
+  dlg.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  dlg.addEventListener('touchend', (e) => {
+    if (x0 === null || (window.visualViewport && window.visualViewport.scale > 1.05)) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();

@@ -1273,6 +1273,9 @@ cases:
   gallery_note: Výřezy z reálného PDF reportu, který klient dostal.
   before: Před
   after: Po
+  lb_close: Zavřít galerii
+  lb_prev: Předchozí strana
+  lb_next: Další strana
   drag: Posuňte pro porovnání
   next: Další studie
   back: Všechny studie

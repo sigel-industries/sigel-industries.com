@@ -126,9 +126,15 @@
 <section class="case-gallery reveal" aria-label="{{ L.gallery }}">
 <h2>{{ L.gallery }}</h2><p>{{ L.gallery_note }}</p>
 <div class="case-gallery-row">
-{%- for img in study.pages %}<a href="{{ img }}" rel="noopener" target="_blank"><img alt="{{ L.gallery }} {{ loop.index }}" decoding="async" height="{{ img_size(img)[1] }}" loading="lazy" src="{{ img }}" width="{{ img_size(img)[0] }}"/></a>{% endfor %}
+{%- for img in study.pages %}<a data-lb="{{ loop.index0 }}" href="{{ img }}"><img alt="{{ L.gallery }} {{ loop.index }}" decoding="async" height="{{ img_size(img)[1] }}" loading="lazy" src="{{ img }}" width="{{ img_size(img)[0] }}"/></a>{% endfor %}
 </div>
 </section>
+<dialog aria-label="{{ L.gallery }}" class="case-lb">
+<div class="case-lb-bar"><span class="case-lb-count" aria-live="polite"></span><button aria-label="{{ K.lb_close }}" class="case-lb-close" data-lb-close="" type="button">×</button></div>
+<div class="case-lb-stage"><img alt="" class="case-lb-img" decoding="async" src="data:," /></div>
+<button aria-label="{{ K.lb_prev }}" class="case-lb-nav is-prev" data-lb-step="-1" type="button">‹</button>
+<button aria-label="{{ K.lb_next }}" class="case-lb-nav is-next" data-lb-step="1" type="button">›</button>
+</dialog>
 {%- endif %}
 </div>
 </div>

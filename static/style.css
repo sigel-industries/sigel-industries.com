@@ -2174,3 +2174,20 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 .case-card.is-feature .case-metrics dd.is-long { font-size: 26px; }
 .case-tile-value.is-long { font-size: clamp(2.1rem, 3.4vw, 2.8rem); white-space: nowrap; }
 .case-dl.is-main, .case-dl.is-main strong { color: #04080F; }
+
+/* report gallery lightbox: stays on the page, arrows / swipe / Esc */
+.case-lb { position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(4,6,10,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--ink); overscroll-behavior: contain; }
+.case-lb::backdrop { background: rgba(4,6,10,.7); }
+.case-lb[open] { display: grid; grid-template-rows: auto 1fr; animation: lbIn .25s var(--ease); }
+@keyframes lbIn { from { opacity: 0; } }
+.case-lb-bar { display: flex; align-items: center; justify-content: space-between; padding: max(12px, env(safe-area-inset-top)) 16px 8px; }
+.case-lb-count { font-family: "JetBrains Mono", monospace; font-size: 13px; letter-spacing: .08em; color: var(--ink-2); }
+.case-lb-close { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(255,255,255,.06); color: var(--ink); font-size: 28px; line-height: 1; cursor: pointer; }
+.case-lb-stage { display: grid; place-items: center; min-height: 0; padding: 0 clamp(12px, 8vw, 110px) max(20px, env(safe-area-inset-bottom)); touch-action: pan-y pinch-zoom; }
+.case-lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 6px; background: #F2EFE8; box-shadow: 0 30px 80px rgba(0,0,0,.6); transition: transform .25s var(--ease), opacity .2s; user-select: none; -webkit-user-drag: none; }
+.case-lb-nav { position: absolute; top: 50%; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; border: 1px solid rgba(77,223,200,.4); background: rgba(10,12,18,.8); color: var(--cold); font-size: 30px; line-height: 1; cursor: pointer; }
+.case-lb-nav.is-prev { left: 16px; } .case-lb-nav.is-next { right: 16px; }
+.case-lb-nav:disabled { opacity: .25; cursor: default; }
+.case-lb-close:focus-visible, .case-lb-nav:focus-visible { outline: 2px solid var(--cold); outline-offset: 3px; }
+@media (max-width: 760px) { .case-lb-nav { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); margin-top: 0; width: 48px; height: 48px; } .case-lb-stage { padding: 0 10px 84px; } }
+body.lb-open { overflow: hidden; }
