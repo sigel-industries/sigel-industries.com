@@ -1,5 +1,5 @@
 slug: franchise-club
-status: draft
+status: published
 order: 3
 type: pred-po
 date: 2026-07-27
@@ -19,10 +19,11 @@ cs:
     client: Klient
     date: Audit
     situation: Výchozí situace
-    done: Co z toho bere redesign
+    done: 'Co dál: redesign'
     gallery: Strany z reportu
     gallery_note: Výběr stran z reportu SIGEL Web Intelligence.
     pins_note: Čísla na straně reportu odpovídají nálezům.
+  headline: 'Audit webu před redesignem: Franchise Club'
   title: 'Web, který funguje dvacet let. A na mobilu je o 603 px širší než obrazovka.'
   summary: 'Audit starého webu Franchise Clubu před redesignem. Technicky slušný základ, SEO 100. Na telefonu se ale stránka posouvá do strany a vyhledávače nedostanou ani mapu webu.'
   metrics:
@@ -53,8 +54,7 @@ cs:
     - sev: ok
       title: Co funguje
       text: 'SEO 100 v Lighthouse, rychlé zobrazení na počítači (0,7 s), IČO, adresa, kontakt i roky působení na webu, SPF a DMARC nastavené.'
-  done: '[DOPLNIT: co nový web řeší podle reportu.]'
-  result: '[DOPLNIT: měření nového webu po spuštění na ifranchising.cz.]'
+  done: '<p>Na redesignu se právě pracuje. Report mu dal zadání, které nekončí u vzhledu, ale jde i do techniky a komunikace:</p><ol class="case-steps"><li><strong>Mobil.</strong> Stránka nesmí být širší než obrazovka, menu a odkazy musí jít pohodlně trefit prstem.</li><li><strong>Vyhledávače.</strong> robots.txt, sitemap, jeden hlavní nadpis, náhled pro sdílení a údaje o organizaci čitelné pro stroje.</li><li><strong>Komunikace.</strong> Hlavní sdělení, které hned řekne, co klub nabízí a komu, a jasné hlavní tlačítko.</li><li><strong>Detaily, které budí nedůvěru.</strong> Nefunkční odkazy a copyright z roku 2016.</li></ol><p>Až nový web poběží na ifranchising.cz, změříme ho stejným auditem. Sem pak doplníme, jak report redesignu pomohl a co se změnilo.</p>'
 sk:
   url: /sk/pripadove-studie/franchise-club/
   seo_title: 'Audit webu pred redizajnom: Franchise Club | SIGEL'
@@ -66,10 +66,11 @@ sk:
     client: Klient
     date: Audit
     situation: Východisková situácia
-    done: Čo z toho berie redizajn
+    done: 'Čo ďalej: redizajn'
     gallery: Strany z reportu
     gallery_note: Výber strán z reportu SIGEL Web Intelligence (v češtine).
     pins_note: Čísla na strane reportu zodpovedajú zisteniam.
+  headline: 'Audit webu pred redizajnom: Franchise Club'
   title: 'Web, ktorý funguje dvadsať rokov. A na mobile je o 603 px širší než obrazovka.'
   summary: 'Audit starého webu Franchise Clubu pred redizajnom. Technicky slušný základ, SEO 100. Na telefóne sa ale stránka posúva do strany a vyhľadávače nedostanú ani mapu webu.'
   metrics:
@@ -100,5 +101,4 @@ sk:
     - sev: ok
       title: Čo funguje
       text: 'SEO 100 v Lighthouse, rýchle zobrazenie na počítači (0,7 s), IČO, adresa, kontakt aj roky pôsobenia na webe, SPF a DMARC nastavené.'
-  done: '[DOPLNIŤ: čo nový web rieši podľa reportu.]'
-  result: '[DOPLNIŤ: meranie nového webu po spustení na ifranchising.cz.]'
+  done: '<p>Na redizajne sa práve pracuje. Report mu dal zadanie, ktoré nekončí pri vzhľade, ale ide aj do techniky a komunikácie:</p><ol class="case-steps"><li><strong>Mobil.</strong> Stránka nesmie byť širšia než obrazovka, menu a odkazy musia ísť pohodlne trafiť prstom.</li><li><strong>Vyhľadávače.</strong> robots.txt, sitemap, jeden hlavný nadpis, náhľad pre zdieľanie a údaje o organizácii čitateľné pre stroje.</li><li><strong>Komunikácia.</strong> Hlavné posolstvo, ktoré hneď povie, čo klub ponúka a komu, a jasné hlavné tlačidlo.</li><li><strong>Detaily, ktoré budia nedôveru.</strong> Nefunkčné odkazy a copyright z roku 2016.</li></ol><p>Keď nový web pobeží na ifranchising.cz, zmeriame ho rovnakým auditom. Sem potom doplníme, ako report redizajnu pomohol a čo sa zmenilo.</p>'
