@@ -4,11 +4,11 @@ order: 3
 type: pred-po
 date: 2026-12-01
 sites: 1
-cover: /assets/case/demo/p1.webp
-pages: [/assets/case/demo/p1.webp, /assets/case/demo/p2.webp]
+cover: /assets/case/drawetc/p1.webp
+pages: [/assets/case/drawetc/p1.webp, /assets/case/drawetc/p2.webp]
 compare:
-  before: /assets/case/demo/p2.webp
-  after: /assets/case/demo/p3.webp
+  before: /assets/case/drawetc/p2.webp
+  after: /assets/case/drawetc/p3.webp
 cs:
   url: /pripadove-studie/franchise-club/
   seo_title: 'Případová studie Franchise Club: audit před redesignem a po něm | SIGEL'

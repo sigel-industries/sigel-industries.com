@@ -1266,6 +1266,7 @@ cases:
     site: Web
     segment: Odvětví
     date: Audit
+    published: Zveřejněno
   toc: Obsah studie
   pins_note: Čísla na reportu odpovídají nálezům níže.
   gallery: Strany z reportu

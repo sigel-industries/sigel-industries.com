@@ -2155,3 +2155,22 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .cases-stats dt { font-size: 10.5px; }
   .case-figure .case-pin { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 11px; }
 }
+/* case study downloads + step list */
+.case-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: -6px 0 28px; }
+.case-dl { display: inline-flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 22px 10px 12px; border-radius: 16px; border: 1px solid var(--line-2); background: rgba(11,13,20,.7); color: var(--ink); text-decoration: none; transition: border-color .3s, background .3s, transform .3s var(--ease); }
+.case-dl:hover { border-color: rgba(77,223,200,.5); transform: translateY(-2px); }
+.case-dl-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(77,223,200,.12); color: var(--cold); font-size: 18px; }
+.case-dl strong { display: block; font-size: 15.5px; font-weight: 600; }
+.case-dl small { display: block; font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: .04em; color: var(--ink-3); }
+.case-dl.is-main { border: 0; background: linear-gradient(120deg, var(--cold-2), var(--cold)); color: #04080F; box-shadow: 0 10px 40px rgba(77,223,200,.25); }
+.case-dl.is-main .case-dl-icon { background: rgba(4,8,15,.14); color: #04080F; }
+.case-dl.is-main small { color: rgba(4,8,15,.7); }
+.case-steps { list-style: none; counter-reset: st; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 900px; }
+.case-steps li { counter-increment: st; position: relative; padding: 18px 20px 18px 62px; border-radius: 14px; border: 1px solid var(--line-2); background: rgba(11,13,20,.7); color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
+.case-steps li::before { content: counter(st); position: absolute; left: 18px; top: 16px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(77,223,200,.5); color: var(--cold); font-family: "JetBrains Mono", monospace; font-size: 13px; }
+.case-steps strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+@media (max-width: 760px) { .case-steps { grid-template-columns: 1fr; } .case-dl { width: 100%; } }
+.case-metrics dd.is-long { font-size: 24px; white-space: nowrap; }
+.case-card.is-feature .case-metrics dd.is-long { font-size: 26px; }
+.case-tile-value.is-long { font-size: clamp(2.1rem, 3.4vw, 2.8rem); white-space: nowrap; }
+.case-dl.is-main, .case-dl.is-main strong { color: #04080F; }

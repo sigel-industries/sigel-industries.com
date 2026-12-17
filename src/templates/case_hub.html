@@ -30,15 +30,18 @@
 <p class="eyebrow guide-crumb reveal"><a href="{{ t.chrome.home }}">SIGEL</a> / {{ K.crumb }}</p>
 <h1 class="reveal">{{ K.h1[0] }} <em>{{ K.h1[1] }}</em></h1>
 <p class="guide-lead reveal">{{ K.lead }}</p>
+{%- if cases | length > 1 %}
 <dl class="cases-stats reveal">
 <div><dt>{{ plural(cases | length, K.stat_cases) }}</dt><dd>{{ cases | length }}</dd></div>
 <div><dt>{{ K.stat_sites }}</dt><dd>{{ '{:,}'.format(n_sites).replace(',', ' ') }}</dd></div>
 <div><dt>{{ plural(segments | length, K.stat_segments) }}</dt><dd>{{ segments | length }}</dd></div>
 </dl>
+{%- endif %}
 </div>
 <div aria-hidden="true" class="cases-stack reveal">
-{%- for s in cases[:3] %}
-<img alt="" class="cases-sheet sheet-{{ loop.index }}" decoding="async" height="{{ img_size(s.cover)[1] }}" src="{{ s.cover }}" width="{{ img_size(s.cover)[0] }}"{% if not loop.first %} loading="lazy"{% endif %}/>
+{%- set sheets = [] %}{% for s in cases %}{% set _ = sheets.append(s.cover) %}{% endfor %}{% for s in cases %}{% for img in s.pages %}{% if img not in sheets %}{% set _ = sheets.append(img) %}{% endif %}{% endfor %}{% endfor %}
+{%- for img in sheets[:3] %}
+<img alt="" class="cases-sheet sheet-{{ loop.index }}" decoding="async" height="{{ img_size(img)[1] }}" src="{{ img }}" width="{{ img_size(img)[0] }}"{% if not loop.first %} loading="lazy"{% endif %}/>
 {%- endfor %}
 <span class="cases-scan"></span>
 </div>
@@ -61,7 +64,8 @@
 {%- set d = s[lang] %}
 {%- set feat = loop.first %}
 <article class="case-card{{ ' is-feature' if feat }} type-{{ s.type }} reveal" data-case-type="{{ s.type }}">
-<div aria-hidden="true" class="case-shot"><div class="case-shot-page"><img alt="" decoding="async" height="{{ img_size(s.cover)[1] }}" loading="lazy" src="{{ s.cover }}" width="{{ img_size(s.cover)[0] }}"/>
+{%- set shot = (s.get('figure') or s.cover) if feat else s.cover %}
+<div aria-hidden="true" class="case-shot"><div class="case-shot-page"><img alt="" decoding="async" height="{{ img_size(shot)[1] }}" loading="lazy" src="{{ shot }}" width="{{ img_size(shot)[0] }}"/>
 {%- if feat %}{% for f in d.findings %}{% if f.get('pin') %}<span class="case-pin sev-{{ f.sev }}" style="left:{{ f.pin[0] }}%;top:{{ f.pin[1] }}%">{{ loop.index }}</span>{% endif %}{% endfor %}{% endif %}
 </div></div>
 <div class="case-card-body">
@@ -72,7 +76,7 @@
 <dl class="case-metrics">
 {%- for label, value, note in d.metrics[:(4 if feat else 2)] %}
 {%- set parts = value.split('→') %}
-<div><dt>{{ label }}</dt><dd>{% if parts | length == 2 %}<s>{{ parts[0] | trim }}</s><span aria-hidden="true" class="case-arrow">→</span><b>{{ parts[1] | trim }}</b>{% else %}<b>{{ value }}</b>{% endif %}</dd></div>
+<div><dt>{{ label }}</dt><dd{% if value | length > 5 %} class="is-long"{% endif %}>{% if parts | length == 2 %}<s>{{ parts[0] | trim }}</s><span aria-hidden="true" class="case-arrow">→</span><b>{{ parts[1] | trim }}</b>{% else %}<b>{{ value }}</b>{% endif %}</dd></div>
 {%- endfor %}
 </dl>
 {%- if d.get('quote') and feat %}

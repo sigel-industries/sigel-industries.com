@@ -9,6 +9,9 @@
   "inLanguage": "{{ lang }}",
   "mainEntityOfPage": "{{ site.origin }}{{ page.url }}",
   "image": "{{ site.origin }}{{ study.cover }}",
+{%- if study.get('published') %}
+  "datePublished": "{{ study.published }}",
+{%- endif %}
   "about": { "@type": "WebSite", "name": {{ d.client | tojson }}{% if '.' in (d.get('site') or '') %}, "url": "https://{{ d.site }}"{% endif %} },
   "author": { "@type": "Person", "name": "Daniel Hajduk", "url": "https://www.linkedin.com/in/daniel-hajduk-/" },
   "publisher": { "@id": "https://sigel-industries.com/#organization" },
@@ -18,6 +21,9 @@
 {%- set K = t.cases %}
 {%- set d = study[lang] %}
 {%- set ns = namespace(step=0) %}
+{%- set L = {} %}{% for k, v in K.sec.items() %}{% set _ = L.update({k: v}) %}{% endfor %}{% for k, v in K.meta.items() %}{% set _ = L.update({k: v}) %}{% endfor %}{% for k in ('gallery', 'gallery_note', 'pins_note') %}{% set _ = L.update({k: K[k]}) %}{% endfor %}{% set _ = L.update(d.get('labels') or {}) %}
+{%- macro prose(text) -%}{{ text if text.lstrip().startswith('<') else '<p>' ~ text ~ '</p>' }}{%- endmacro %}
+{%- macro day(v) -%}{{ v.strftime('%-d. %-m. %Y') if v is not string else v }}{%- endmacro %}
 {%- set pinned = [] %}{% for f in d.findings %}{% if f.get('pin') %}{% set _ = pinned.append(f) %}{% endif %}{% endfor %}
 <article class="case-article type-{{ study.type }}">
 <section class="page-shell case-hero">
@@ -27,11 +33,19 @@
 <h1 class="reveal">{{ d.title }}</h1>
 <p class="guide-lead reveal">{{ d.summary }}</p>
 <dl class="case-facts reveal">
-<div><dt>{{ K.meta.client }}</dt><dd>{{ d.client }}</dd></div>
-{%- if d.get('site') %}<div><dt>{{ K.meta.site }}</dt><dd>{{ d.site }}</dd></div>{% endif %}
-<div><dt>{{ K.meta.segment }}</dt><dd>{{ d.segment }}</dd></div>
-<div><dt>{{ K.meta.date }}</dt><dd>{{ study.date.strftime('%-d. %-m. %Y') if study.date is not string else study.date }}</dd></div>
+<div><dt>{{ L.client }}</dt><dd>{{ d.client }}</dd></div>
+{%- if d.get('site') %}<div><dt>{{ L.site }}</dt><dd>{{ d.site }}</dd></div>{% endif %}
+<div><dt>{{ L.segment }}</dt><dd>{{ d.segment }}</dd></div>
+<div><dt>{{ L.date }}</dt><dd>{{ d.get('measured') or day(study.date) }}</dd></div>
+{%- if study.get('published') %}<div><dt>{{ L.published }}</dt><dd><time datetime="{{ study.published }}">{{ day(study.published) }}</time></dd></div>{% endif %}
 </dl>
+{%- if d.get('downloads') %}
+<div class="case-downloads reveal">
+{%- for label, href, meta in d.downloads %}
+<a class="case-dl{{ ' is-main' if loop.first }}" data-track="case-download" download="" href="{{ href }}"><span aria-hidden="true" class="case-dl-icon">↓</span><span><strong>{{ label }}</strong><small>{{ meta }}</small></span></a>
+{%- endfor %}
+</div>
+{%- endif %}
 <div class="case-board reveal">
 {%- for label, value, note in d.metrics %}
 {%- set parts = value.split('→') %}
@@ -41,7 +55,7 @@
 <span class="case-tile-value"><s>{{ parts[0] | trim }}</s><span aria-hidden="true" class="case-arrow">→</span><b>{{ parts[1] | trim }}</b></span>
 {%- else %}
 {%- set num = value | trim %}
-<span class="case-tile-value"><b>{{ num }}</b></span>
+<span class="case-tile-value{{ ' is-long' if num | length > 5 }}"><b>{{ num }}</b></span>
 {%- if num.isdigit() and num | int <= 100 %}<span aria-hidden="true" class="case-tile-bar"><i style="width:{{ num }}%"></i></span>{% endif %}
 {%- endif %}
 {%- if note %}<span class="case-tile-note">{{ note }}</span>{% endif %}
@@ -55,25 +69,26 @@
 <nav aria-label="{{ K.toc }}" class="case-toc">
 <p>{{ K.toc }}</p>
 <ol>
-{%- if d.get('situation') %}<li><a href="#situace">{{ K.sec.situation }}</a></li>{% endif %}
-<li><a href="#nalezy">{{ K.sec.findings }}</a></li>
-{%- if d.get('done') %}<li><a href="#postup">{{ K.sec.done }}</a></li>{% endif %}
-{%- if d.get('result') or study.get('compare') %}<li><a href="#vysledek">{{ K.sec.result }}</a></li>{% endif %}
-{%- if d.get('quote') %}<li><a href="#klient">{{ K.sec.quote }}</a></li>{% endif %}
+{%- if d.get('situation') %}<li><a href="#situace">{{ L.situation }}</a></li>{% endif %}
+<li><a href="#nalezy">{{ L.findings }}</a></li>
+{%- if d.get('done') %}<li><a href="#postup">{{ L.done }}</a></li>{% endif %}
+{%- if d.get('result') or study.get('compare') %}<li><a href="#vysledek">{{ L.result }}</a></li>{% endif %}
+{%- if d.get('quote') %}<li><a href="#klient">{{ L.quote }}</a></li>{% endif %}
 </ol>
 </nav>
 <div class="case-content">
 {%- if d.get('situation') %}{% set ns.step = ns.step + 1 %}
-<section class="case-sec reveal" id="situace"><span class="case-step">{{ '%02d' % ns.step }}</span><h2>{{ K.sec.situation }}</h2><p>{{ d.situation }}</p></section>
+<section class="case-sec reveal" id="situace"><span class="case-step">{{ '%02d' % ns.step }}</span><h2>{{ L.situation }}</h2>{{ prose(d.situation) }}</section>
 {%- endif %}
 {%- set ns.step = ns.step + 1 %}
-<section class="case-sec" id="nalezy"><span class="case-step reveal">{{ '%02d' % ns.step }}</span><h2 class="reveal">{{ K.sec.findings }}</h2>
+<section class="case-sec" id="nalezy"><span class="case-step reveal">{{ '%02d' % ns.step }}</span><h2 class="reveal">{{ L.findings }}</h2>
+{%- set fig = study.get('figure') or study.cover %}
 <div class="case-evidence{{ ' has-pins' if pinned }}">
 <figure class="case-figure reveal">
-<div class="case-figure-frame"><img alt="{{ d.client }}: {{ K.gallery | lower }}" decoding="async" height="{{ img_size(study.cover)[1] }}" loading="lazy" src="{{ study.cover }}" width="{{ img_size(study.cover)[0] }}"/>
+<div class="case-figure-frame"><img alt="{{ d.client }}: {{ L.gallery | lower }}" decoding="async" height="{{ img_size(fig)[1] }}" loading="lazy" src="{{ fig }}" width="{{ img_size(fig)[0] }}"/>
 {%- for f in d.findings %}{% if f.get('pin') %}<span class="case-pin sev-{{ f.sev }}" style="left:{{ f.pin[0] }}%;top:{{ f.pin[1] }}%">{{ loop.index }}</span>{% endif %}{% endfor %}
 </div>
-{%- if pinned %}<figcaption>{{ K.pins_note }}</figcaption>{% endif %}
+{%- if pinned %}<figcaption>{{ L.pins_note }}</figcaption>{% endif %}
 </figure>
 <ol class="case-findings">
 {%- for f in d.findings %}
@@ -83,11 +98,11 @@
 </div>
 </section>
 {%- if d.get('done') %}{% set ns.step = ns.step + 1 %}
-<section class="case-sec reveal" id="postup"><span class="case-step">{{ '%02d' % ns.step }}</span><h2>{{ K.sec.done }}</h2><p>{{ d.done }}</p></section>
+<section class="case-sec reveal" id="postup"><span class="case-step">{{ '%02d' % ns.step }}</span><h2>{{ L.done }}</h2>{{ prose(d.done) }}</section>
 {%- endif %}
 {%- if d.get('result') or study.get('compare') %}{% set ns.step = ns.step + 1 %}
-<section class="case-sec reveal" id="vysledek"><span class="case-step">{{ '%02d' % ns.step }}</span><h2>{{ K.sec.result }}</h2>
-{%- if d.get('result') %}<p>{{ d.result }}</p>{% endif %}
+<section class="case-sec reveal" id="vysledek"><span class="case-step">{{ '%02d' % ns.step }}</span><h2>{{ L.result }}</h2>
+{%- if d.get('result') %}{{ prose(d.result) }}{% endif %}
 {%- if study.get('compare') %}
 {%- set cw = img_size(study.compare.before) %}
 <div class="case-compare" style="--pos:50%;aspect-ratio:{{ cw[0] }} / {{ cw[1] }}">
@@ -108,10 +123,10 @@
 </figure>
 {%- endif %}
 {%- if study.pages | length > 1 %}
-<section class="case-gallery reveal" aria-label="{{ K.gallery }}">
-<h2>{{ K.gallery }}</h2><p>{{ K.gallery_note }}</p>
+<section class="case-gallery reveal" aria-label="{{ L.gallery }}">
+<h2>{{ L.gallery }}</h2><p>{{ L.gallery_note }}</p>
 <div class="case-gallery-row">
-{%- for img in study.pages %}<a href="{{ img }}" rel="noopener" target="_blank"><img alt="{{ K.gallery }} {{ loop.index }}" decoding="async" height="{{ img_size(img)[1] }}" loading="lazy" src="{{ img }}" width="{{ img_size(img)[0] }}"/></a>{% endfor %}
+{%- for img in study.pages %}<a href="{{ img }}" rel="noopener" target="_blank"><img alt="{{ L.gallery }} {{ loop.index }}" decoding="async" height="{{ img_size(img)[1] }}" loading="lazy" src="{{ img }}" width="{{ img_size(img)[0] }}"/></a>{% endfor %}
 </div>
 </section>
 {%- endif %}

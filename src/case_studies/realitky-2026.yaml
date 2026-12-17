@@ -1,46 +1,114 @@
 slug: realitky-2026
-status: draft
+status: published
 order: 1
 type: segment
-date: 2026-12-11
-sites: 195
-cover: /assets/case/demo/p2.webp
-pages: [/assets/case/demo/p2.webp]
+date: 2026-12-13
+published: 2026-12-16
+sites: 181
+cover: /assets/case/realitky-2026/p1.webp
+figure: /assets/case/realitky-2026/p2.webp
+pages: [/assets/case/realitky-2026/p1.webp, /assets/case/realitky-2026/p2.webp, /assets/case/realitky-2026/p3.webp, /assets/case/realitky-2026/p4.webp, /assets/case/realitky-2026/p5.webp, /assets/case/realitky-2026/p6.webp, /assets/case/realitky-2026/p7.webp]
 cs:
-  url: /pripadove-studie/realitni-kancelare-2026/
-  seo_title: 'Weby realitních kanceláří v ČR 2026: benchmark 195 webů | SIGEL'
-  description: '[DOPLNIT]'
-  client: Realitní kanceláře v ČR
-  site: 195 webů
+  url: /pripadove-studie/weby-realitniho-trhu-2026/
+  seo_title: 'Weby realitních kanceláří 2026: studie 181 webů | SIGEL'
+  description: 'Jen 2 ze 151 realitních webů splnily čtyři základy. Na mobilu se běžný web ukáže za 7,3 s. Studie 181 webů realitního trhu v ČR, ke stažení zdarma.'
+  client: Realitní trh v ČR
+  site: 181 webů, z toho 151 realitek
   segment: Reality
-  title: '[DOPLNIT: hlavní zjištění benchmarku]'
-  summary: '[DOPLNIT]'
+  measured: 11.–13. 12. 2026
+  labels:
+    client: Trh
+    site: Vzorek
+    gallery: Strany z výtahu studie
+    gallery_note: Celá studie má 68 stran a je ke stažení nahoře.
+    pins_note: Čísla na straně studie odpovídají zjištěním.
+    date: Měřeno
+    situation: Co jsme měřili
+    done: Kde začít
+  title: 'Čtyři základy splnily jen 2 ze 151 realitek.'
+  summary: 'Rychlost na mobilu, viditelná výzva k akci, jasné místo působení a reference. Každá věc zvlášť je obyčejná, všechny čtyři na jednom webu skoro nikdo nemá.'
+  downloads:
+    - [Celá studie, /docs/weby-realitniho-trhu-2026-studie.pdf, 'PDF · 68 stran']
+    - [Výtah ze studie, /docs/weby-realitniho-trhu-2026-vytah.pdf, 'PDF · 7 stran']
   metrics:
-    - [Webů v benchmarku, '195', Realitní kanceláře a portály]
-    - ['[DOPLNIT]', '—', '']
-  situation: '[DOPLNIT]'
+    - [Splnilo 4 základy, '2 ze 151', Realitní weby]
+    - [Hlavní obsah na mobilu, '7,3 s', 'Běžný web; na počítači 1,7 s']
+    - [Audit skóre, '86', Běžný web ze 100 bodů]
+    - [Dobrá technika i komunikace, '32 %', Webů dobrých v obojím]
+  situation: 'Prověřili jsme 259 adres realitních kanceláří, makléřů, portálů a příbuzných oborů a změřili 181 webů, z toho 151 realitek. U každého webu stejný audit jako u jednotlivé objednávky: rychlost na počítači i mobilu, technika, SEO, bezpečnost, přístupnost a k tomu orientační čtení textu, co se z webu klient dozví. Veřejné vydání je bez jmen firem a webů.'
   findings:
     - sev: crit
-      title: '[DOPLNIT]'
-      text: '[DOPLNIT]'
-  done: ''
+      title: Čtyři základy splnily jen 2 ze 151 realitek
+      text: 'Hlavní obsah na mobilu do 4 s má 17 % webů, výzvu k akci hned vidět 39 %, místo působení v hlavním sdělení 66 %, reference 68 %. Všechny čtyři najednou jen dva weby.'
+      pin: [5, 20.2]
+    - sev: crit
+      title: Na mobilu skoro třikrát pomalejší, než je dobré
+      text: 'Běžný web ukáže hlavní obsah na počítači za 1,7 s, na mobilu až za 7,3 s. Do 2,5 s se na mobilu vejde jen 6 % webů, déle než 10 s čeká 30 %.'
+      pin: [66.5, 40]
+    - sev: warn
+      title: Vysoké skóre nestačí
+      text: 'Ze 43 realitek s Audit skóre 90 a víc splnily všechny čtyři základy taky jen ty dvě. Skóre měří techniku, ne to, co web klientovi řekne.'
+      pin: [93, 64.4]
+    - sev: warn
+      title: Technika a komunikace se nepotkávají
+      text: 'Dobrou techniku i komunikaci má jen 32 % webů. 21 % funguje, ale klientovi málo řekne; 30 % má co říct, ale brzdí ho provedení.'
+    - sev: warn
+      title: Čitelnost a zabezpečení zaostávají
+      text: 'Aspoň jeden špatně čitelný text má 88 % webů. Ochranu proti falešným e-mailům (DMARC) nemá 46 % domén, vynucené šifrování (HSTS) 77 % webů.'
+    - sev: ok
+      title: Základy trh zvládá
+      text: 'Šifrované spojení má 100 % webů, kontakt na dvě kliknutí 99 %, IČO nebo obchodní jméno 93 %.'
+  done: '<ol class="case-steps"><li><strong>Řekněte hned, co děláte a kde.</strong> Službu a město do nadpisu úvodní stránky.</li><li><strong>Zrychlete první obrazovku na mobilu.</strong> Cíl je do 2,5 s.</li><li><strong>Dejte výzvu k akci nahoru.</strong> „Chci prodat“ nebo „Zavolejte mi“ na první obrazovku mobilu.</li><li><strong>Zkontrolujte čitelnost.</strong> Co v telefonu luštíte, nechte ztmavit nebo zvětšit.</li><li><strong>Nastavte DMARC.</strong> Nejdřív v režimu sledování (p=none).</li><li><strong>Zapněte HSTS.</strong> Až když všechno běží přes HTTPS.</li></ol>'
   result: ''
 sk:
-  url: /sk/pripadove-studie/realitne-kancelarie-2026/
-  seo_title: 'Weby realitných kancelárií v ČR 2026: benchmark 195 webov | SIGEL'
-  description: '[DOPLNIŤ]'
-  client: Realitné kancelárie v ČR
-  site: 195 webov
+  url: /sk/pripadove-studie/weby-realitneho-trhu-2026/
+  seo_title: 'Weby realitných kancelárií v ČR 2026: štúdia 181 webov | SIGEL'
+  description: 'Iba 2 zo 151 realitných webov splnili štyri základy. Na mobile sa bežný web ukáže za 7,3 s. Štúdia 181 webov realitného trhu v ČR, na stiahnutie zadarmo.'
+  client: Realitný trh v ČR
+  site: 181 webov, z toho 151 realitiek
   segment: Reality
-  title: '[DOPLNIŤ]'
-  summary: '[DOPLNIŤ]'
+  measured: 11.–13. 12. 2026
+  labels:
+    client: Trh
+    site: Vzorka
+    gallery: Strany z výťahu štúdie
+    gallery_note: Celá štúdia má 68 strán a je na stiahnutie hore.
+    pins_note: Čísla na strane štúdie zodpovedajú zisteniam.
+    date: Merané
+    situation: Čo sme merali
+    done: Kde začať
+  title: 'Štyri základy splnili iba 2 zo 151 realitiek.'
+  summary: 'Rýchlosť na mobile, viditeľná výzva na akciu, jasné miesto pôsobenia a referencie. Každá vec zvlášť je obyčajná, všetky štyri na jednom webe skoro nikto nemá.'
+  downloads:
+    - [Celá štúdia, /docs/weby-realitniho-trhu-2026-studie.pdf, 'PDF v češtine · 68 strán']
+    - [Výťah zo štúdie, /docs/weby-realitniho-trhu-2026-vytah.pdf, 'PDF v češtine · 7 strán']
   metrics:
-    - [Webov v benchmarku, '195', Realitné kancelárie a portály]
-    - ['[DOPLNIŤ]', '—', '']
-  situation: '[DOPLNIŤ]'
+    - [Splnilo 4 základy, '2 zo 151', Realitné weby]
+    - [Hlavný obsah na mobile, '7,3 s', 'Bežný web; na počítači 1,7 s']
+    - [Audit skóre, '86', Bežný web zo 100 bodov]
+    - [Dobrá technika aj komunikácia, '32 %', Webov dobrých v oboch]
+  situation: 'Preverili sme 259 adries realitných kancelárií, maklérov, portálov a príbuzných odborov a zmerali 181 webov, z toho 151 realitiek. Pri každom webe rovnaký audit ako pri jednotlivej objednávke: rýchlosť na počítači aj mobile, technika, SEO, bezpečnosť, prístupnosť a k tomu orientačné čítanie textu, čo sa z webu klient dozvie. Verejné vydanie je bez mien firiem a webov.'
   findings:
     - sev: crit
-      title: '[DOPLNIŤ]'
-      text: '[DOPLNIŤ]'
-  done: ''
+      title: Štyri základy splnili iba 2 zo 151 realitiek
+      text: 'Hlavný obsah na mobile do 4 s má 17 % webov, výzvu na akciu hneď viditeľnú 39 %, miesto pôsobenia v hlavnom posolstve 66 %, referencie 68 %. Všetky štyri naraz iba dva weby.'
+      pin: [5, 20.2]
+    - sev: crit
+      title: Na mobile takmer trikrát pomalšie, než je dobré
+      text: 'Bežný web ukáže hlavný obsah na počítači za 1,7 s, na mobile až za 7,3 s. Do 2,5 s sa na mobile zmestí iba 6 % webov, dlhšie než 10 s čaká 30 %.'
+      pin: [66.5, 40]
+    - sev: warn
+      title: Vysoké skóre nestačí
+      text: 'Zo 43 realitiek s Audit skóre 90 a viac splnili všetky štyri základy tiež iba tie dve. Skóre meria techniku, nie to, čo web klientovi povie.'
+      pin: [93, 64.4]
+    - sev: warn
+      title: Technika a komunikácia sa nestretávajú
+      text: 'Dobrú techniku aj komunikáciu má iba 32 % webov. 21 % funguje, ale klientovi málo povie; 30 % má čo povedať, ale brzdí ho prevedenie.'
+    - sev: warn
+      title: Čitateľnosť a zabezpečenie zaostávajú
+      text: 'Aspoň jeden zle čitateľný text má 88 % webov. Ochranu proti falošným e-mailom (DMARC) nemá 46 % domén, vynútené šifrovanie (HSTS) 77 % webov.'
+    - sev: ok
+      title: Základy trh zvláda
+      text: 'Šifrované spojenie má 100 % webov, kontakt na dve kliknutia 99 %, IČO alebo obchodné meno 93 %.'
+  done: '<ol class="case-steps"><li><strong>Povedzte hneď, čo robíte a kde.</strong> Službu a mesto do nadpisu úvodnej stránky.</li><li><strong>Zrýchlite prvú obrazovku na mobile.</strong> Cieľ je do 2,5 s.</li><li><strong>Dajte výzvu na akciu hore.</strong> „Chcem predať“ alebo „Zavolajte mi“ na prvú obrazovku mobilu.</li><li><strong>Skontrolujte čitateľnosť.</strong> Čo v telefóne lúštite, nechajte stmaviť alebo zväčšiť.</li><li><strong>Nastavte DMARC.</strong> Najprv v režime sledovania (p=none).</li><li><strong>Zapnite HSTS.</strong> Až keď všetko beží cez HTTPS.</li></ol>'
   result: ''
