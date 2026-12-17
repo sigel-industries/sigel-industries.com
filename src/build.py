@@ -120,7 +120,8 @@ def load_case_studies():
         if s['status'] == 'published' or drafts:
             s['_path'] = path
             studies.append(s)
-    return sorted(studies, key=lambda s: s.get('order', 99))
+    # newest measurement first; `order` only breaks ties
+    return sorted(studies, key=lambda s: (-int(str(s['date']).replace('-', '')), s.get('order', 99)))
 
 
 def case_pages(i18n, studies):

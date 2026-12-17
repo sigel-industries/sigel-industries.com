@@ -37,7 +37,7 @@
 {%- if d.get('site') %}<div><dt>{{ L.site }}</dt><dd>{{ d.site }}</dd></div>{% endif %}
 <div><dt>{{ L.segment }}</dt><dd>{{ d.segment }}</dd></div>
 <div><dt>{{ L.date }}</dt><dd>{{ d.get('measured') or day(study.date) }}</dd></div>
-{%- if study.get('published') %}<div><dt>{{ L.published }}</dt><dd><time datetime="{{ study.published }}">{{ day(study.published) }}</time></dd></div>{% endif %}
+
 </dl>
 {%- if d.get('downloads') %}
 <div class="case-downloads reveal">
