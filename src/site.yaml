@@ -1,6 +1,8 @@
 # Global site configuration used by build.py
 origin: https://sigel-industries.com
 email: info@sigel-industries.com
+# Personal address: shown only in the "who is behind SIGEL" card on the homepage
+email_personal: dan@sigel-industries.com
 ga_id: G-QZW7S98DC1
 # Google Apps Script web app (see apps-script/Code.gs). Must return JSON {ok, id}.
 order_endpoint: https://script.google.com/macros/s/AKfycbwn5gBO5aIImGXhbGhaks15K3ReivqkwfBYfMynZk11R1qModgVPLOgL8VTMO8RrmTUYg/exec
