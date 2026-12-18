@@ -1310,7 +1310,7 @@ cases:
     crit: Kritické
     warn: Upozornění
     ok: V pořádku
-  cta_h: ['Jak by dopadl', 'váš web?']
+  cta_h: ['Co zlepšit na', 'vašem webu?']
   cta_sub: 'Stejný report pro váš web. PDF s nálezy, důkazy a prioritní roadmapou, zpravidla do 24 hodin v pracovní dny od připsání platby.'
   cta_price: 4 980 Kč
   cta_btn: Objednat report
