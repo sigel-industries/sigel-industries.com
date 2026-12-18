@@ -1934,9 +1934,9 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 .cases-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .cases-hero h1 { max-width: 14ch; margin: 14px 0 22px; text-shadow: 0 4px 40px rgba(0,0,0,.35); }
 .cases-hero h1 em { display: block; font-style: italic; color: transparent; background: linear-gradient(100deg, var(--cold) 0%, var(--cold-2) 55%, #B3A8FF 100%); -webkit-background-clip: text; background-clip: text; }
-.cases-stats { display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 8px; }
-.cases-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
-.cases-stats dd { font-family: "Fraunces", serif; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cases-stats { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 40px; margin-top: 8px; }
+.cases-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; }
+.cases-stats dd { white-space: nowrap; font-family: "Fraunces", serif; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .cases-stats dt { font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .cases-stack { position: relative; height: clamp(380px, 42vw, 540px); perspective: 1400px; }
 .cases-sheet { position: absolute; left: 50%; top: 50%; width: min(330px, 62%); height: auto; aspect-ratio: 1100 / 1555; object-fit: cover; object-position: top; border-radius: 6px; background: #F2EFE8; box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06); transition: transform .9s var(--ease); }
@@ -2150,8 +2150,8 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 .case-next + .cases-cta, .cases-list + .cases-cta { padding-top: 0; }
 .case-gallery-row img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
 @media (max-width: 760px) {
-  .cases-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 10px 28px; }
-  .cases-stats dd { font-size: 2.3rem; }
+  .cases-stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; align-items: start; gap: 10px 22px; }
+  .cases-stats dd { font-size: 2rem; white-space: nowrap; }
   .cases-stats dt { font-size: 10.5px; }
   .case-figure .case-pin { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 11px; }
 }

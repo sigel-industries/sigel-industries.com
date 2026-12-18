@@ -1249,9 +1249,9 @@ cases:
   description: 'Skutočné weby, skutočné zistenia. Prípadové štúdie SIGEL Web Intelligence: čo report odhalil, čo sa s tým urobilo a ako to dopadlo.'
   h1: ['Čo report našiel.', 'A čo sa stalo potom.']
   lead: 'Skutočné weby, skutočné čísla. Pri každej štúdii vidíte, čo SIGEL Web Intelligence odhalil, čo sa s tým urobilo a čo na to povedal klient.'
-  stat_cases: [prípadová štúdia, prípadové štúdie, prípadových štúdií]
-  stat_sites: analyzovaných webov
-  stat_segments: [odvetvie, odvetvia, odvetví]
+  stat_cases: [verejná štúdia, verejné štúdie, verejných štúdií]
+  stat_audits: ['{audits}+', auditov za sebou]
+  stat_areas: ['11', oblastí v každom reporte]
   filter_aria: Filtrovať štúdie podľa typu
   filter_all: Všetko
   types:
