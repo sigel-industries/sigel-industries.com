@@ -1261,6 +1261,7 @@ cases:
     segment: Segmentový benchmark
   read: Čítať štúdiu
   latest: Najnovšia štúdia
+  pinned: Hlavná štúdia
   sec:
     situation: Východisková situácia
     findings: Čo report našiel

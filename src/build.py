@@ -135,8 +135,9 @@ def load_case_studies():
         if s['status'] == 'published' or drafts:
             s['_path'] = path
             studies.append(s)
-    # newest measurement first; `order` only breaks ties
-    return sorted(studies, key=lambda s: (-int(str(s['date']).replace('-', '')), s.get('order', 99)))
+    # `pinned: true` puts a study first (hub feature card, homepage) without touching its date;
+    # then newest measurement first; `order` only breaks ties
+    return sorted(studies, key=lambda s: (not s.get('pinned', False), -int(str(s['date']).replace('-', '')), s.get('order', 99)))
 
 
 def case_pages(i18n, studies):

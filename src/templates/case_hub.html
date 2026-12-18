@@ -69,7 +69,7 @@
 {%- if feat %}{% for f in d.findings %}{% if f.get('pin') %}<span class="case-pin sev-{{ f.sev }}" style="left:{{ f.pin[0] }}%;top:{{ f.pin[1] }}%">{{ loop.index }}</span>{% endif %}{% endfor %}{% endif %}
 </div></div>
 <div class="case-card-body">
-<div class="case-card-top">{%- if feat %}<span class="case-latest">{{ K.latest }}</span>{% endif %}<span class="case-type">{{ K.types[s.type] }}</span><span class="case-seg">{{ d.segment }}</span></div>
+<div class="case-card-top">{%- if feat %}<span class="case-latest">{{ K.pinned if s.get('pinned') else K.latest }}</span>{% endif %}<span class="case-type">{{ K.types[s.type] }}</span><span class="case-seg">{{ d.segment }}</span></div>
 <p class="case-client">{{ d.client }}</p>
 <h2><a href="{{ d.url }}">{{ d.title }}</a></h2>
 <p class="case-summary">{{ d.summary }}</p>

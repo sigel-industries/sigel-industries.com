@@ -1273,6 +1273,7 @@ cases:
     segment: Segmentový benchmark
   read: Číst studii
   latest: Nejnovější studie
+  pinned: Hlavní studie
   sec:
     situation: Výchozí situace
     findings: Co report našel

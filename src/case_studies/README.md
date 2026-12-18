@@ -12,3 +12,5 @@ detail studie, kartu v přehledu, filtr a položku v menu.
 - `metrics`: hodnota může být `"54 → 91"` (zobrazí se jako před/po).
 - `findings[].pin`: [x %, y %] na obrázku `cover` (volitelné).
 - `quote`: jen se souhlasem klienta; jméno, funkce, firma.
+
+`pinned: true` dá štúdiu na prvé miesto (hlavná karta v prehľade, homepage) bez zmeny dátumu.
