@@ -261,7 +261,8 @@ def load_seo_state():
     if not src:
         return {}
     try:
-        with urllib.request.urlopen(src, timeout=15) as r:
+        req = urllib.request.Request(src, headers={'User-Agent': 'sigel-site-build/1.0 (+https://sigel-industries.com/)'})
+        with urllib.request.urlopen(req, timeout=15) as r:
             return json.loads(r.read().decode('utf-8'))
     except Exception as exc:  # first deploy or site down: every page counts as changed
         print(f'seo state unavailable ({exc}); all pages treated as changed', file=sys.stderr)
