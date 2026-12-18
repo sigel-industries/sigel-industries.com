@@ -230,6 +230,24 @@ hero_preload: true
 </div>
 </div>
 </section>
+<section class="section sec-order" id="order">
+<div class="section-divider"></div>
+<div class="wrap">
+<div class="order-box order-split reveal">
+<div class="order-main">
+<p class="tag">Web Intelligence report</p>
+<div class="order-price">199 €</div>
+<button class="btn btn-primary" data-order-open="" type="button">Získať Web Intelligence report</button>
+<p class="launch-note">Pre firmy a podnikateľov (B2B). Fakturácia na IČO, report spravidla do 24 hodín v pracovné dni od pripísania platby. Každý výstup prechádza automatickou kontrolou kvality.</p>
+</div>
+<ul class="order-list">
+{%- for item in t.home_order['items'] %}
+<li>{{ item }}</li>
+{%- endfor %}
+</ul>
+</div>
+</div>
+</section>
 <section class="section sec-faq muted-section" id="faq">
 <div class="section-divider"></div>
 <div class="wrap faq-layout">
@@ -311,24 +329,6 @@ hero_preload: true
 <p>Pre weby pred spustením, pre toho, kto chce garanciu pozícií alebo tržieb, pre veľké e-shopy, ktoré potrebujú audit tisícov produktových stránok, a pre toho, kto hľadá hlavne implementáciu.</p>
 </details>
 </div>
-</div>
-</div>
-</section>
-<section class="section sec-order" id="order">
-<div class="section-divider"></div>
-<div class="wrap">
-<div class="order-box order-split reveal">
-<div class="order-main">
-<p class="tag">Web Intelligence report</p>
-<div class="order-price">199 €</div>
-<button class="btn btn-primary" data-order-open="" type="button">Získať Web Intelligence report</button>
-<p class="launch-note">Pre firmy a podnikateľov (B2B). Fakturácia na IČO, report spravidla do 24 hodín v pracovné dni od pripísania platby. Každý výstup prechádza automatickou kontrolou kvality.</p>
-</div>
-<ul class="order-list">
-{%- for item in t.home_order['items'] %}
-<li>{{ item }}</li>
-{%- endfor %}
-</ul>
 </div>
 </div>
 </section>
