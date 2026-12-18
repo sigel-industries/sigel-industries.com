@@ -108,6 +108,7 @@ hero_preload: true
 {% block main %}
 {% include "partials/home_hero.html" %}
 {% with section_id = "reseni" %}{% include "partials/home_problems.html" %}{% endwith %}
+{% include "partials/home_cases.html" %}
 <section class="section sec-method flow-section" id="metoda">
 <div class="section-divider"></div>
 <div class="wrap">
@@ -205,7 +206,6 @@ hero_preload: true
 </div>
 </section>
 {% include "partials/home_compare.html" %}
-{% include "partials/home_cases.html" %}
 {% include "partials/about_card.html" %}
 <section class="section sec-offer" id="agentury">
 <div class="section-divider"></div>
