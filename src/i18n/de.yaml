@@ -1055,7 +1055,7 @@ modal:
     cta: Segmentauswahl besprechen
     inquiry: lead-research
   use-benchmark:
-    kicker: Verfügbar · Preis auf Anfrage
+    kicker: Verfügbar
     title: Segment-Benchmark
     lead: Vergleich mehrerer Websites in einer Branche, Region oder Marktauswahl. Diese Ebene liegt über einzelnen Reports.
     items:
@@ -1255,4 +1255,4 @@ home_platform:
     - 'Ganzer Markt'
     - 'Segment-Benchmark'
     - 'Wo Sie stehen, wie der ganze Markt aussieht und was für Gruppen, Märkte und Entwicklungen gilt.'
-    - 'Preis auf Anfrage'
+    - 'Märkte · Gruppen · Entwicklungen'

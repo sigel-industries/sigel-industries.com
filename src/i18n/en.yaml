@@ -1053,7 +1053,7 @@ modal:
     cta: Discuss segment selection
     inquiry: lead-research
   use-benchmark:
-    kicker: Available · custom pricing
+    kicker: Available
     title: Segment benchmark
     lead: Comparison of multiple websites in one industry, location or market selection. This is a layer above individual reports.
     items:
@@ -1253,4 +1253,4 @@ home_platform:
     - 'Whole market'
     - 'Segment benchmark'
     - 'Where you stand, what the whole market looks like, and what holds for groups, markets and change over time.'
-    - 'custom pricing'
+    - 'markets · groups · change over time'

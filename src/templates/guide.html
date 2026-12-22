@@ -15,15 +15,15 @@
 {%- if topic %}<span class="guide-topic">{{ topic }}</span>{% endif %}
 <span class="guide-read">{{ body | reading_minutes }} {{ g.reading }}</span>
 </div>
-<div class="hero-buttons reveal">
-<button class="btn btn-primary" data-order-open="" data-track="guide-hero" type="button">{{ g.order }}</button>
-{% if site.demo_report %}<a class="btn btn-ghost" data-track="guide-hero" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ g.demo }}</a>{% endif %}
+{% block guide_hero_extra %}<div class="hero-buttons reveal">
+<button class="btn btn-primary" data-order-open="" data-track="guide-hero" type="button">{{ t.guide.order }}</button>
+{% if site.demo_report %}<a class="btn btn-ghost" data-track="guide-hero" href="{{ t.chrome.demo[0] }}" rel="noopener" target="_blank">{{ t.guide.demo }}</a>{% endif %}
 </div>
 <dl class="guide-facts reveal">
-{%- for value, label in g.facts %}
+{%- for value, label in t.guide.facts %}
 <div><dt>{{ value }}</dt><dd>{{ label }}</dd></div>
 {%- endfor %}
-</dl>
+</dl>{% endblock %}
 </div>
 {%- if toc | length > 2 %}
 <nav aria-label="{{ g.toc }}" class="guide-index reveal">
