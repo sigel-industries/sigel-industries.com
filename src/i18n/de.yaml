@@ -409,10 +409,10 @@ home_flow_out:
 - 'Output: priorisierte Roadmap'
 home_report_bars: [Performance, SEO, UX, Barrierefreiheit, Angebot, Vertrauen]
 home_faq:
-  lead: Zwölf Antworten in vier Gruppen. Ihre Frage ist nicht dabei?
+  lead: Dreizehn Antworten in vier Gruppen. Ihre Frage ist nicht dabei?
   contact: Schreiben Sie uns
   groups:
-  - [Die Leistung, [0, 1, 3]]
+  - [Die Leistung, [0, 1, 3, 13]]
   - [Der Output, [4, 5, 7]]
   - [Preis und Nutzen, [2, 8, 9, 11]]
   - [Für wen, [6, 10]]

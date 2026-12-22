@@ -415,10 +415,10 @@ home_flow_out:
 - 'Výstup: prioritní roadmapa'
 home_report_bars: [Výkon, SEO, UX, Přístupnost, Nabídka, Důvěra]
 home_faq:
-  lead: Třináct odpovědí ve čtyřech skupinách. Nenašli jste svou otázku?
+  lead: Čtrnáct odpovědí ve čtyřech skupinách. Nenašli jste svou otázku?
   contact: Napište nám
   groups:
-  - [Služba, [0, 1, 3]]
+  - [Služba, [0, 1, 3, 13]]
   - [Výstup, [4, 5, 7]]
   - [Cena a hodnota, [2, 8, 9, 11]]
   - [Pro koho, [6, 10, 12]]
