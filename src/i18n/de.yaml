@@ -261,6 +261,7 @@ contact:
   required: Dieses Feld ist erforderlich.
 guide:
   topics:
+    /de/segment-benchmark/: Benchmark
     /de/website-audit/: Audit
     /de/warum-website-nicht-konvertiert/: Conversion
     /de/website-audit-vor-redesign/: Redesign
@@ -292,6 +293,9 @@ guide:
   - - /de/website-audit/
     - Umfassendes Website-Audit
     - Was ein nützliches Website-Audit prüfen sollte, was der Output enthalten muss und wann sich die Investition lohnt.
+  - - /de/segment-benchmark/
+    - 'Ein Benchmark ist eine Methode, kein Ranking'
+    - 'Was entsteht, wenn man Audit-Ergebnisse vergleicht: Märkte, Gruppen, Entwicklungen und Zusammenhänge.'
   - - /de/warum-website-nicht-konvertiert/
     - Warum eine Website nicht konvertiert
     - 'Die häufigsten Barrieren zwischen Traffic und Anfragen: Angebotsklarheit, Vertrauen, Calls-to-Action, mobile UX und Performance.'

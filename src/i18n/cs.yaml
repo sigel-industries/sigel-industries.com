@@ -263,6 +263,7 @@ contact:
   required: Toto pole je povinné.
 guide:
   topics:
+    /segmentovy-benchmark/: Benchmark
     /audit-webu/: Audit
     /proc-web-nekonvertuje/: Konverze
     /audit-webu-pred-redesignem/: Redesign
@@ -295,6 +296,9 @@ guide:
   - - /audit-webu/
     - Komplexní audit webu
     - Co má kvalitní audit webu kontrolovat, jaký výstup čekat a kdy se investice vyplatí.
+  - - /segmentovy-benchmark/
+    - 'Benchmark je metoda, ne žebříček'
+    - 'Co vzniká, když výsledky auditů začnete porovnávat: trhy, skupiny, vývoj v čase a souvislosti.'
   - - /proc-web-nekonvertuje/
     - Proč web nekonvertuje
     - 'Nejčastější bariéry mezi návštěvností a poptávkou: nabídka, důvěra, CTA, mobil a výkon.'

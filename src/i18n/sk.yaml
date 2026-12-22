@@ -264,6 +264,7 @@ contact:
   required: Toto pole je povinné.
 guide:
   topics:
+    /sk/segmentovy-benchmark/: Benchmark
     /sk/audit-webu/: Audit
     /sk/preco-web-nekonvertuje/: Konverzie
     /sk/audit-webu-pred-redizajnom/: Redizajn
@@ -296,6 +297,9 @@ guide:
   - - /sk/audit-webu/
     - Komplexný audit webu
     - Čo má kvalitný audit webu kontrolovať, aký výstup čakať a kedy sa investícia oplatí.
+  - - /sk/segmentovy-benchmark/
+    - 'Benchmark je metóda, nie rebríček'
+    - 'Čo vzniká, keď výsledky auditov začnete porovnávať: trhy, skupiny, vývoj v čase a súvislosti.'
   - - /sk/preco-web-nekonvertuje/
     - Prečo web nekonvertuje
     - 'Najčastejšie bariéry medzi návštevnosťou a dopytom: ponuka, dôvera, CTA, mobil a výkon.'
