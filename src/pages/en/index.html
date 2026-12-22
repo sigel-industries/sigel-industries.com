@@ -268,9 +268,10 @@ hero_preload: true
 </div>
 <div class="use-grid use-grid-expanded">
 {%- for href, title, text in t.guide.cards %}
-<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
+<article class="use-card {{ loop.cycle('cold', 'warm') }} reveal"><span class="gm"><b>{{ '%02d' % loop.index }}</b>{% if (t.guide.topics or {}).get(href) %} · {{ t.guide.topics[href] }}{% endif %}</span><h3>{{ title }}</h3><p>{{ text }}</p><a class="card-more" href="{{ href }}">{{ t.guide.more }}</a></article>
 {%- endfor %}
 </div>
+<p class="guides-more reveal"><a class="btn btn-ghost" href="{{ t.chrome.guides_url }}">{{ t.chrome.nav_guide }} · {{ t.guide.cards | length }} <span aria-hidden="true">→</span></a></p>
 </div>
 </section>
 {% endblock %}
