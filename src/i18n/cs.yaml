@@ -440,19 +440,20 @@ about:
   name: Daniel Hajduk
   linkedin: https://www.linkedin.com/in/daniel-hajduk-/
   tag: Kdo stojí za SIGEL
-  quote: Data umím změřit. Jak web působí, musím vidět.
+  quote: 'Z barev vznikne obraz. Z dat rozhodnutí.'
   role: Zakladatel Sigel s.r.o.
   paras:
-  - 'Navrhuji a stavím vlastní analytický software, který z dat dělá podklad pro rozhodnutí. Žádný přeprodaný nástroj s komentářem: <strong>Web Intelligence</strong> běží na vlastní metodice a má za sebou přes {audits} auditů, od testovacích po benchmarky celých trhů.'
-  - Vedle vývoje se dlouhodobě věnuji malbě a sochařství. Proto mé analýzy nekončí u čísel. Stejně důležité je, jak věc působí, co komunikuje a kde ztrácí důvěru.
-  - Každý report prochází automatickou kontrolou kvality. Když v něm něco nedává smysl, píšete přímo mně, ne na podporu.
+  - 'Navrhuji a stavím vlastní analytické softwary. Žádný přelepený cizí nástroj, ale metodika postavená od základu, která má za sebou přes {audits} změřených webů.'
+  - 'Jeden audit vám ukáže váš web pod lupou. Když jich položím vedle sebe stovky, z jednoho oboru, města nebo země, začne být vidět celý trh: co je v něm běžné, kde stojíte vy a kudy se dá konkurenci utéct. Tak vznikl i <a href="/pripadove-studie/weby-realitniho-trhu-2026/">benchmark 181 webů realitního trhu</a>.'
+  - 'Druhou polovinu času trávím u plátna, soch a varhan. Většina mých obrazů si našla majitele, několik i v zahraničí. Není to únik od práce, ale tatáž práce jinými prostředky. Malíř skládá obraz z barev a tahů štětcem. Já ze suchých čísel skládám něco, co má tvar, smysl a hodnotu.'
+  - 'Každý report projde automatickou kontrolou kvality. A když vám v něm něco nesedí, nepíšete na podporu. Píšete mně.'
   facts:
   - - '{audits}+'
-    - auditů za sebou
-  - - '1 : 1'
-    - na dotazy odpovídám osobně
-  - - od 2022
-    - Sigel s.r.o., Praha
+    - 'změřených webů'
+  - - '181'
+    - 'webů v jednom benchmarku'
+  - - 'od 2022'
+    - 'Sigel s.r.o., Praha'
   photo_alt: Daniel Hajduk, zakladatel Sigel s.r.o.
   strip: Report prochází automatickou kontrolou kvality. Na dotazy odpovídám osobně.
   order_note: Report před odesláním projde automatickou kontrolou kvality. Na dotazy odpovídá přímo Daniel Hajduk.

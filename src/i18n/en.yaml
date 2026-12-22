@@ -432,19 +432,20 @@ about:
   name: Daniel Hajduk
   linkedin: https://www.linkedin.com/in/daniel-hajduk-/
   tag: Who is behind SIGEL
-  quote: Data I can measure. How a website feels, I have to see.
+  quote: 'Paint becomes a picture. Data becomes a decision.'
   role: Founder, Sigel s.r.o.
   paras:
-  - 'I design and build my own analytical software that turns data into decisions. Not a resold tool with commentary: <strong>Web Intelligence</strong> runs on its own methodology, and has run more than {audits} audits, from test runs to whole-market benchmarks.'
-  - Alongside development, I have long worked as a painter and sculptor. That is why my analyses do not stop at numbers. How something comes across, what it communicates and where it loses trust matter just as much.
-  - Every report passes an automatic quality check. If something in it does not make sense, you write to me directly, not to a support desk.
+  - 'I design and build my own analytics software. Not someone else’s tool with my logo on it, but a methodology built from the ground up, with more than {audits} websites measured so far.'
+  - 'One audit puts your website under the magnifying glass. Lay hundreds of them side by side, from one industry, city or country, and the whole market comes into view: what is normal in it, where you stand and where you can pull away from the competition. That is how the <a href="/pripadove-studie/weby-realitniho-trhu-2026/">benchmark of 181 real estate websites</a> came about (in Czech).'
+  - 'The other half of my time I spend at the canvas, with sculpture and at the organ. Most of my paintings have found owners, several of them abroad. It is not an escape from work but the same work by other means. A painter builds a picture from paint and brushstrokes. I build something out of dry numbers that has shape, meaning and value.'
+  - 'Every report passes an automatic quality check. And if something in it does not add up, you do not write to support. You write to me.'
   facts:
   - - '{audits}+'
-    - audits run
-  - - '1 : 1'
-    - questions answered personally
-  - - since 2022
-    - Sigel s.r.o., Prague
+    - 'websites measured'
+  - - '181'
+    - 'websites in one benchmark'
+  - - 'since 2022'
+    - 'Sigel s.r.o., Prague'
   photo_alt: Daniel Hajduk, founder of Sigel s.r.o.
   strip: Every report passes an automatic quality check. I answer questions personally.
   order_note: Your report passes an automatic quality check before it is sent. Questions go straight to Daniel Hajduk.

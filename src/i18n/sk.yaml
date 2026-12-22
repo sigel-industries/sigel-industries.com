@@ -441,19 +441,20 @@ about:
   name: Daniel Hajduk
   linkedin: https://www.linkedin.com/in/daniel-hajduk-/
   tag: Kto stojí za SIGEL
-  quote: Dáta viem zmerať. Ako web pôsobí, musím vidieť.
+  quote: 'Z farieb vznikne obraz. Z dát rozhodnutie.'
   role: Zakladateľ Sigel s.r.o.
   paras:
-  - 'Navrhujem a staviam vlastný analytický softvér, ktorý z dát robí podklad na rozhodnutie. Žiadny prepredávaný nástroj s komentárom: <strong>Web Intelligence</strong> beží na vlastnej metodike a má za sebou cez {audits} auditov, od testovacích po benchmarky celých trhov.'
-  - Popri vývoji sa dlhodobo venujem maľbe a sochárstvu. Preto moje analýzy nekončia pri číslach. Rovnako dôležité je, ako vec pôsobí, čo komunikuje a kde stráca dôveru.
-  - Každý report prechádza automatickou kontrolou kvality. Keď v ňom niečo nedáva zmysel, píšete priamo mne, nie na podporu.
+  - 'Navrhujem a staviam vlastné analytické softvéry. Žiadny prelepený cudzí nástroj, ale metodika postavená od základu, ktorá má za sebou viac ako {audits} zmeraných webov.'
+  - 'Jeden audit vám ukáže váš web pod lupou. Keď ich položím vedľa seba stovky, z jedného odboru, mesta či krajiny, začne byť vidieť celý trh: čo je v ňom bežné, kde stojíte vy a kade sa dá konkurencii utiecť. Takto vznikol aj <a href="/sk/pripadove-studie/weby-realitneho-trhu-2026/">benchmark 181 webov realitného trhu</a>.'
+  - 'Druhú polovicu času trávim pri plátne, sochách a organe. Väčšina mojich obrazov si našla majiteľa, viaceré aj v zahraničí. Nie je to únik od práce, ale tá istá práca inými prostriedkami. Maliar skladá obraz z farieb a ťahov štetcom. Ja zo suchých čísel skladám niečo, čo má tvar, zmysel a hodnotu.'
+  - 'Každý report prejde automatickou kontrolou kvality. A keď vám v ňom niečo nesedí, nepíšete na podporu. Píšete mne.'
   facts:
   - - '{audits}+'
-    - auditov za sebou
-  - - '1 : 1'
-    - na otázky odpovedám osobne
-  - - od 2022
-    - Sigel s.r.o., Praha
+    - 'zmeraných webov'
+  - - '181'
+    - 'webov v jednom benchmarku'
+  - - 'od 2022'
+    - 'Sigel s.r.o., Praha'
   photo_alt: Daniel Hajduk, zakladateľ Sigel s.r.o.
   strip: Report prechádza automatickou kontrolou kvality. Na otázky odpovedám osobne.
   order_note: Report pred odoslaním prejde automatickou kontrolou kvality. Na otázky odpovedá priamo Daniel Hajduk.
