@@ -1181,3 +1181,43 @@ document.querySelectorAll('[data-hc]').forEach((root) => {
   }
   jump(1); sync(); fit();
 });
+
+// Homepage FAQ on phones: each group (01 Služba …) collapses to one row and opens on tap.
+// Questions and answers stay in the HTML (and in FAQPage JSON-LD); only their display changes.
+(() => {
+  const sec = document.querySelector('.sec-faq');
+  const list = sec?.querySelector('.faq-list');
+  if (!list) return;
+  const mq = window.matchMedia('(max-width: 760px)');
+  const groups = Array.from(list.querySelectorAll('.faq-group'));
+  sec.classList.add('faq-acc');
+  const setOpen = (g, open) => {
+    g.classList.toggle('is-open', open);
+    g.querySelector('.faq-group-title')?.setAttribute('aria-expanded', String(open));
+  };
+  const sync = () => groups.forEach((g) => {
+    const t = g.querySelector('.faq-group-title');
+    if (!t) return;
+    if (mq.matches) { t.setAttribute('role', 'button'); t.tabIndex = 0; t.setAttribute('aria-expanded', String(g.classList.contains('is-open'))); }
+    else { t.removeAttribute('role'); t.removeAttribute('tabindex'); t.removeAttribute('aria-expanded'); }
+  });
+  groups.forEach((g) => {
+    const t = g.querySelector('.faq-group-title');
+    if (!t) return;
+    const count = document.createElement('em');
+    count.className = 'faq-count';
+    count.textContent = g.querySelectorAll('details').length;
+    t.appendChild(count);
+    t.addEventListener('click', () => { if (mq.matches) setOpen(g, !g.classList.contains('is-open')); });
+    t.addEventListener('keydown', (e) => {
+      if (mq.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setOpen(g, !g.classList.contains('is-open')); }
+    });
+  });
+  sec.querySelectorAll('.faq-nav a[href^="#faq-"]').forEach((a) => a.addEventListener('click', () => {
+    const g = document.querySelector(a.getAttribute('href'));
+    if (g && mq.matches) setOpen(g, true);
+  }));
+  if (location.hash.startsWith('#faq-')) { const g = document.querySelector(location.hash); if (g) setOpen(g, true); }
+  mq.addEventListener?.('change', sync);
+  sync();
+})();

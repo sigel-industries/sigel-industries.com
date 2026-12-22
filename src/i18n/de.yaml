@@ -414,7 +414,7 @@ home_faq:
   groups:
   - [Die Leistung, [0, 1, 3]]
   - [Der Output, [4, 5, 7]]
-  - [Preis und Nutzen, [2, 8, 9]]
+  - [Preis und Nutzen, [2, 8, 9, 11]]
   - [Für wen, [6, 10]]
 home_order:
   items:
