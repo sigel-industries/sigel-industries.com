@@ -717,7 +717,7 @@ pricing:
     - We do not offer one. A free audit is usually a sales pitch. Diagnosis and a plan are work, and work is paid.
   ag_tag: Agencies and multiple websites
   ag_h2: Reports for clients, on a regular basis.
-  ag_p: Need reports for several websites or clients? Order the first report, or write to <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a> and we will agree terms for ongoing work.
+  ag_p: Need reports for several websites or clients? Order the first report, or write to <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a> and we will agree terms for ongoing work. To compare a whole market or your competitors, see the <a href="/en/segment-benchmark/">segment benchmark</a>.
   ag_cta: Order the first report
   ag_links:
   - What's included
@@ -1049,7 +1049,7 @@ modal:
     cta: Discuss segment selection
     inquiry: lead-research
   use-benchmark:
-    kicker: In preparation
+    kicker: Available · custom pricing
     title: Segment benchmark
     lead: Comparison of multiple websites in one industry, location or market selection. This is a layer above individual reports.
     items:
@@ -1059,6 +1059,8 @@ modal:
       - Market overview, internal decision-making, sales selection or strategy preparation.
     - - Output
       - Benchmark map and a summary of key findings.
+    - - How it works
+      - '<a href="/en/segment-benchmark/">A benchmark is a method, not a ranking</a>'
     cta: Ask about benchmark
     inquiry: benchmark
 home_problems:

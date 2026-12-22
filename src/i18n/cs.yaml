@@ -740,7 +740,7 @@ pricing:
     - Nenabízíme. Bezplatný audit bývá reklama na prodej. Diagnostika a postup jsou práce, a ta se platí.
   ag_tag: Agentury a více webů
   ag_h2: Reporty pro klienty, pravidelně.
-  ag_p: Potřebujete reporty pro více webů nebo klientů? Objednejte první report, nebo napište na <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a> a domluvíme podmínky opakované spolupráce.
+  ag_p: Potřebujete reporty pro více webů nebo klientů? Objednejte první report, nebo napište na <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a> a domluvíme podmínky opakované spolupráce. Pro srovnání celého trhu nebo konkurence slouží <a href="/segmentovy-benchmark/">segmentový benchmark</a>.
   ag_cta: Objednat první report
   ag_links:
   - Co je v ceně
@@ -1094,6 +1094,8 @@ modal:
       - Individuálně, podle počtu prověřených webů a rozsahu výstupu.
     - - Ukázka
       - '<a href="/pripadove-studie/weby-realitniho-trhu-2026/">Weby realitních kanceláří v ČR 2026: srovnání 181 webů</a>'
+    - - Jak to funguje
+      - '<a href="/segmentovy-benchmark/">Benchmark je metoda, ne žebříček</a>'
     cta: Zeptat se na benchmark
     inquiry: benchmark
 home_problems:

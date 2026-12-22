@@ -719,7 +719,7 @@ pricing:
     - Bieten wir nicht an. Ein kostenloses Audit ist meist ein Verkaufsgespräch. Diagnose und Plan sind Arbeit, und Arbeit wird bezahlt.
   ag_tag: Agenturen und mehrere Websites
   ag_h2: Reports für Kunden, regelmäßig.
-  ag_p: Sie brauchen Reports für mehrere Websites oder Kunden? Bestellen Sie den ersten Report oder schreiben Sie an <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a>, und wir vereinbaren Konditionen für die laufende Zusammenarbeit.
+  ag_p: Sie brauchen Reports für mehrere Websites oder Kunden? Bestellen Sie den ersten Report oder schreiben Sie an <a href="mailto:info@sigel-industries.com">info@sigel-industries.com</a>, und wir vereinbaren Konditionen für die laufende Zusammenarbeit. Für den Vergleich eines ganzen Marktes oder Ihrer Wettbewerber gibt es den <a href="/de/segment-benchmark/">Segment-Benchmark</a>.
   ag_cta: Ersten Report bestellen
   ag_links:
   - Was enthalten ist
@@ -1051,7 +1051,7 @@ modal:
     cta: Segmentauswahl besprechen
     inquiry: lead-research
   use-benchmark:
-    kicker: In Vorbereitung
+    kicker: Verfügbar · Preis auf Anfrage
     title: Segment-Benchmark
     lead: Vergleich mehrerer Websites in einer Branche, Region oder Marktauswahl. Diese Ebene liegt über einzelnen Reports.
     items:
@@ -1061,6 +1061,8 @@ modal:
       - Marktüberblick, interne Entscheidungen, Vertriebsselektion oder Strategievorbereitung.
     - - Output
       - Benchmark-Karte und Zusammenfassung der wichtigsten Erkenntnisse.
+    - - So funktioniert es
+      - '<a href="/de/segment-benchmark/">Ein Benchmark ist eine Methode, kein Ranking</a>'
     cta: Benchmark anfragen
     inquiry: benchmark
 home_problems:

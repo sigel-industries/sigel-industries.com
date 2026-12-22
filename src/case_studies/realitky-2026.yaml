@@ -51,7 +51,7 @@ cs:
     - [Hlavní obsah na mobilu, '7,3 s', 'Běžný web; na počítači 1,7 s']
     - [Audit skóre, '86', Běžný web ze 100 bodů]
     - [Dobrá technika i komunikace, '32 %', Webů dobrých v obojím]
-  situation: 'Prověřili jsme 259 adres realitních kanceláří, makléřů, portálů a příbuzných oborů a změřili 181 webů, z toho 151 realitek. U každého webu stejný audit jako u jednotlivé objednávky: rychlost na počítači i mobilu, technika, SEO, bezpečnost, přístupnost a k tomu orientační čtení textu, co se z webu klient dozví. Veřejné vydání je bez jmen firem a webů. Jde o segmentový benchmark: stejný umíme připravit pro jakékoli odvětví nebo lokalitu, cena podle počtu webů.'
+  situation: 'Prověřili jsme 259 adres realitních kanceláří, makléřů, portálů a příbuzných oborů a změřili 181 webů, z toho 151 realitek. U každého webu stejný audit jako u jednotlivé objednávky: rychlost na počítači i mobilu, technika, SEO, bezpečnost, přístupnost a k tomu orientační čtení textu, co se z webu klient dozví. Veřejné vydání je bez jmen firem a webů. Jde o <a href="/segmentovy-benchmark/">segmentový benchmark</a>: stejný umíme připravit pro jakékoli odvětví nebo lokalitu, cena podle počtu webů.'
   findings:
     - sev: crit
       title: Čtyři základy splnily jen 2 ze 151 realitek
@@ -155,7 +155,7 @@ sk:
     - [Hlavný obsah na mobile, '7,3 s', 'Bežný web; na počítači 1,7 s']
     - [Audit skóre, '86', Bežný web zo 100 bodov]
     - [Dobrá technika aj komunikácia, '32 %', Webov dobrých v oboch]
-  situation: 'Preverili sme 259 adries realitných kancelárií, maklérov, portálov a príbuzných odborov a zmerali 181 webov, z toho 151 realitiek. Pri každom webe rovnaký audit ako pri jednotlivej objednávke: rýchlosť na počítači aj mobile, technika, SEO, bezpečnosť, prístupnosť a k tomu orientačné čítanie textu, čo sa z webu klient dozvie. Verejné vydanie je bez mien firiem a webov. Ide o segmentový benchmark: rovnaký vieme pripraviť pre akékoľvek odvetvie alebo lokalitu, cena podľa počtu webov.'
+  situation: 'Preverili sme 259 adries realitných kancelárií, maklérov, portálov a príbuzných odborov a zmerali 181 webov, z toho 151 realitiek. Pri každom webe rovnaký audit ako pri jednotlivej objednávke: rýchlosť na počítači aj mobile, technika, SEO, bezpečnosť, prístupnosť a k tomu orientačné čítanie textu, čo sa z webu klient dozvie. Verejné vydanie je bez mien firiem a webov. Ide o <a href="/sk/segmentovy-benchmark/">segmentový benchmark</a>: rovnaký vieme pripraviť pre akékoľvek odvetvie alebo lokalitu, cena podľa počtu webov.'
   findings:
     - sev: crit
       title: Štyri základy splnili iba 2 zo 151 realitiek
