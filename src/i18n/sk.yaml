@@ -56,6 +56,8 @@ chrome:
   guides:
   - - /sk/audit-webu/
     - Audit webu
+  - - /sk/segmentovy-benchmark/
+    - 'Benchmark je metóda'
   - - /sk/preco-web-nekonvertuje/
     - Prečo web nekonvertuje
   - - /sk/audit-webu-pred-redizajnom/
@@ -81,6 +83,8 @@ chrome:
   nav_products:
   - - /sk/cennik/
     - Cenník
+  - - /sk/segmentovy-benchmark/
+    - Benchmark
   lang_offer:
     text: Zobraziť túto stránku po slovensky?
     'yes': Áno, po slovensky
@@ -1309,3 +1313,29 @@ cases:
   cta_price: 4 980 Kč
   cta_btn: Objednať report
   cta_demo: Pozrieť ukážkový report
+
+home_platform:
+  tag: 'Web Intelligence platforma'
+  h2: 'Od jedného webu po celý trh.'
+  lead: 'Každý audit je zároveň dátový bod. Z tisícov auditov vzniká dataset a nad ním benchmarky: porovnanie trhov, skupín, vývoja v čase a súvislostí, ktoré z jedného webu nevyčítate.'
+  b1: 'Získať report'
+  b2: 'Ako funguje benchmark'
+  b3: 'Príklad: realitný trh 2026'
+  bm: '/sk/segmentovy-benchmark/'
+  study: '/sk/pripadove-studie/weby-realitneho-trhu-2026/'
+  layers:
+  - - '01'
+    - 'Jeden web'
+    - 'Audit webu'
+    - '11 oblastí, dôkazy a priority pre konkrétnu URL.'
+    - '4 980 Kč · do 24 h'
+  - - '02'
+    - 'Dataset'
+    - 'Viac ako {audits} auditov'
+    - 'Rovnaká metodika, porovnateľné výsledky naprieč webmi a odbormi.'
+    - 'rastie s každým auditom'
+  - - '03'
+    - 'Celý trh'
+    - 'Segmentový benchmark'
+    - 'Kde stojíte vy, ako vyzerá celý trh a čo platí pre skupiny, trhy aj vývoj v čase.'
+    - 'cena individuálne'

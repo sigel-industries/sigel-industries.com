@@ -54,6 +54,8 @@ chrome:
   guides:
   - - /en/website-audit/
     - Website audit
+  - - /en/segment-benchmark/
+    - 'A benchmark is a method'
   - - /en/why-website-not-converting/
     - Why websites do not convert
   - - /en/website-audit-before-redesign/
@@ -77,6 +79,8 @@ chrome:
   nav_products:
   - - /en/pricing/
     - Pricing
+  - - /en/segment-benchmark/
+    - Benchmark
   lang_offer:
     text: View this page in English?
     'yes': Yes, English
@@ -1224,3 +1228,29 @@ guides_index:
   lead: 'Practical guides to the situations that make companies look for an audit. No marketing myths, only what can be verified, and steps you can take yourself.'
   price: 199 €
   order_sub: 'Want it measured on your own website? A PDF report for a specific URL covering technical health, SEO, UX, communication, trust and a prioritised roadmap. Normally delivered within 24 hours after payment.'
+
+home_platform:
+  tag: 'Web Intelligence platform'
+  h2: 'From one website to a whole market.'
+  lead: 'Every audit is also a data point. Thousands of audits form a dataset, and benchmarks are built on top of it: comparisons of markets, groups, change over time and relationships that no single website can show.'
+  b1: 'Get the report'
+  b2: 'How a benchmark works'
+  b3: 'Example: Czech real estate 2026'
+  bm: '/en/segment-benchmark/'
+  study: '/pripadove-studie/weby-realitniho-trhu-2026/'
+  layers:
+  - - '01'
+    - 'One website'
+    - 'Website audit'
+    - '11 areas, evidence and priorities for a specific URL.'
+    - '199 € · within 24 h'
+  - - '02'
+    - 'Dataset'
+    - '{audits}+ audits'
+    - 'Same methodology, comparable results across websites and industries.'
+    - 'grows with every audit'
+  - - '03'
+    - 'Whole market'
+    - 'Segment benchmark'
+    - 'Where you stand, what the whole market looks like, and what holds for groups, markets and change over time.'
+    - 'custom pricing'

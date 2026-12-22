@@ -54,6 +54,8 @@ chrome:
   guides:
   - - /de/website-audit/
     - Website-Audit
+  - - /de/segment-benchmark/
+    - 'Benchmark als Methode'
   - - /de/warum-website-nicht-konvertiert/
     - Warum Websites nicht konvertieren
   - - /de/website-audit-vor-redesign/
@@ -77,6 +79,8 @@ chrome:
   nav_products:
   - - /de/preise/
     - Preise
+  - - /de/segment-benchmark/
+    - Benchmark
   lang_offer:
     text: Diese Seite auf Deutsch anzeigen?
     'yes': Ja, auf Deutsch
@@ -1226,3 +1230,29 @@ guides_index:
   lead: 'Praktische Anleitungen zu den Situationen, in denen Unternehmen ein Audit suchen. Ohne Marketing-Mythen, mit dem, was sich prüfen lässt, und mit Schritten, die Sie selbst gehen können.'
   price: 199 €
   order_sub: 'Möchten Sie es an Ihrer eigenen Website messen? Ein PDF-Report für eine konkrete URL: Technik, SEO, UX, Kommunikation, Vertrauen und eine priorisierte Roadmap. Lieferung in der Regel innerhalb von 24 Stunden nach Zahlungseingang.'
+
+home_platform:
+  tag: 'Web-Intelligence-Plattform'
+  h2: 'Von einer Website bis zum ganzen Markt.'
+  lead: 'Jedes Audit ist zugleich ein Datenpunkt. Aus Tausenden Audits entsteht ein Datensatz, und darauf bauen Benchmarks auf: Vergleiche von Märkten, Gruppen, Entwicklungen und Zusammenhängen, die keine einzelne Website zeigt.'
+  b1: 'Report anfordern'
+  b2: 'So funktioniert ein Benchmark'
+  b3: 'Beispiel: Immobilienmarkt CZ 2026'
+  bm: '/de/segment-benchmark/'
+  study: '/pripadove-studie/weby-realitniho-trhu-2026/'
+  layers:
+  - - '01'
+    - 'Eine Website'
+    - 'Website-Audit'
+    - '11 Bereiche, Belege und Prioritäten für eine konkrete URL.'
+    - '199 € · in 24 h'
+  - - '02'
+    - 'Datensatz'
+    - 'Über {audits} Audits'
+    - 'Gleiche Methodik, vergleichbare Ergebnisse über Websites und Branchen hinweg.'
+    - 'wächst mit jedem Audit'
+  - - '03'
+    - 'Ganzer Markt'
+    - 'Segment-Benchmark'
+    - 'Wo Sie stehen, wie der ganze Markt aussieht und was für Gruppen, Märkte und Entwicklungen gilt.'
+    - 'Preis auf Anfrage'

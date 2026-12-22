@@ -1,0 +1,22 @@
+{#- Homepage: platform layers (one website -> dataset -> whole market). Copy in i18n home_platform. -#}
+{%- set P = t.home_platform %}
+<section class="section sec-platform" id="platforma">
+<div class="section-divider"></div>
+<div class="wrap platform-grid">
+<div class="platform-copy reveal">
+<p class="tag">{{ P.tag }}</p>
+<h2>{{ P.h2 }}</h2>
+<p>{{ P.lead }}</p>
+<div class="platform-actions">
+<button class="btn btn-primary" data-order-open="" data-track="home-platform" type="button">{{ P.b1 }}</button>
+<a class="btn btn-ghost" data-track="home-platform" href="{{ P.bm }}">{{ P.b2 }}</a>
+</div>
+<a class="platform-study" href="{{ P.study }}">{{ P.b3 }} <span aria-hidden="true">→</span></a>
+</div>
+<figure class="bm-layers platform-layers reveal"><ol>
+{%- for n, k, title, text, meta in P.layers %}
+<li class="bm-layer bm-layer-{{ loop.index }}"><span class="bm-layer-n">{{ n }}</span><div><span class="bm-layer-k">{{ k }}</span><strong>{{ title }}</strong><p>{{ text }}</p><span class="platform-meta">{{ meta }}</span></div></li>
+{%- endfor %}
+</ol></figure>
+</div>
+</section>
