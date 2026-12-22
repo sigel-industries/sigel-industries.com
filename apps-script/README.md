@@ -14,7 +14,7 @@ Web posiela POST s JSON (`Content-Type: text/plain`) a objednávku ukáže ako p
 ## Zľavové kupóny
 
 Kódy sú iba v **Script Properties**, nie v kóde (repo je verejné):
-`COUPONS` = `KOD=PERCENTO`, napr. viac kódov oddelených bodkočiarkou `KOD1=20;KOD2=10`.
+`COUPONS` = `KOD=PERCENTO`, voliteľne s posledným dňom platnosti `KOD=PERCENTO@RRRR-MM-DD` (pražský čas), viac kódov oddelených bodkočiarkou, napr. `KOD1=20;KOD2=10@2026-12-31`.
 Web cez `?action=coupon&code=KOD` zobrazí náhľad zľavy. Výslednú cenu pri objednávke počíta vždy server
 zo základnej ceny (4 980 Kč / 199 €), takže upravený požiadavok cenu nezmení. Neplatný kód sa uloží
 s poznámkou „(neplatný)“ a cena ostane plná. Do hárku pribudnú stĺpce `coupon`, `discountPercent`, `priceBeforeDiscount`.

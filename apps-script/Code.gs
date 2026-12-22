@@ -37,8 +37,10 @@ const EXPORT_TOKEN = PropertiesService.getScriptProperties().getProperty("EXPORT
 
 /**
  * Discount coupons live in Script Properties (COUPONS), never in the public repo or the website code.
- * Format: CODE=PERCENT separated by semicolons, e.g.  KOD1=20;KOD2=10
- * The server alone decides the discount: the website only shows a preview.
+ * Format: CODE=PERCENT separated by semicolons, optionally with a last valid day (Prague time):
+ *   KOD1=20;KOD2=10@2026-12-31
+ * After that day the code is treated as invalid. The server alone decides the discount:
+ * the website only shows a preview.
  */
 const LIST_PRICES = { CZK: 4980, EUR: 199 };
 
@@ -46,11 +48,15 @@ function couponPercent_(rawCode) {
   const code = String(rawCode || "").trim().toUpperCase();
   if (!code) return 0;
   const table = PropertiesService.getScriptProperties().getProperty("COUPONS") || "";
+  const today = Utilities.formatDate(new Date(), "Europe/Prague", "yyyy-MM-dd");
   for (const pair of table.split(";")) {
     const parts = pair.split("=");
-    if (parts.length !== 2) continue;
-    const percent = Number(parts[1].trim());
-    if (parts[0].trim().toUpperCase() === code && percent > 0 && percent < 100) return percent;
+    if (parts.length !== 2 || parts[0].trim().toUpperCase() !== code) continue;
+    const [percentText, lastDay] = parts[1].trim().split("@");
+    const percent = Number(percentText);
+    if (!(percent > 0 && percent < 100)) continue;
+    if (lastDay && today > lastDay.trim()) continue; // ISO dates compare correctly as text
+    return percent;
   }
   return 0;
 }
