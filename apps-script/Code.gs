@@ -44,6 +44,28 @@ const EXPORT_TOKEN = PropertiesService.getScriptProperties().getProperty("EXPORT
  */
 const LIST_PRICES = { CZK: 4980, EUR: 199 };
 
+/** One order may cover several websites, each its own Single report (keep in sync with order_max_sites in src/site.yaml). */
+const ORDER_MAX_SITES = 5;
+
+/**
+ * Websites of an order: the form sends `websites` (array) and `website` (the same list joined by " | ").
+ * Duplicates are dropped; the count decides the price, so it is computed here, not taken from the request.
+ */
+function orderWebsites_(payload) {
+  let list = Array.isArray(payload.websites) ? payload.websites : String(payload.website || "").split("|");
+  const seen = {};
+  const out = [];
+  list.forEach(function (raw) {
+    const url = String(raw || "").trim();
+    if (!url) return;
+    const key = url.toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "");
+    if (seen[key]) return;
+    seen[key] = true;
+    out.push(url);
+  });
+  return out.slice(0, ORDER_MAX_SITES);
+}
+
 function couponPercent_(rawCode) {
   const code = String(rawCode || "").trim().toUpperCase();
   if (!code) return 0;
@@ -109,6 +131,9 @@ const HEADERS = [
   "coupon",
   "discountPercent",
   "priceBeforeDiscount",
+
+  // Several websites in one order (added later; appended by ensureHeaders_).
+  "websiteCount",
 
   // CRM/import helper columns. Existing rows can stay empty.
   "crmImportedAt",
@@ -296,20 +321,18 @@ function getOrCreateSheet_() {
 }
 
 function ensureHeaders_(sheet) {
-  const lastColumn = Math.max(sheet.getLastColumn(), HEADERS.length);
-
-  if (sheet.getLastRow() === 0) {
+  if (sheet.getLastRow() === 0 || sheet.getLastColumn() === 0) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     sheet.setFrozenRows(1);
     return;
   }
 
-  const existing = sheet.getRange(1, 1, 1, lastColumn).getValues()[0]
+  // Read only the columns the sheet really has; reading HEADERS.length columns would count
+  // not-yet-existing columns as empty headers and leave a gap before the appended ones.
+  const existing = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]
     .map((h) => String(h || "").trim());
 
-  const hasAnyHeader = existing.some(Boolean);
-
-  if (!hasAnyHeader) {
+  if (!existing.some(Boolean)) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     sheet.setFrozenRows(1);
     return;
@@ -318,18 +341,18 @@ function ensureHeaders_(sheet) {
   const missing = HEADERS.filter((h) => existing.indexOf(h) === -1);
 
   if (missing.length > 0) {
-    const startColumn = existing.length + 1;
-    sheet.getRange(1, startColumn, 1, missing.length).setValues([missing]);
+    let lastNamed = existing.length;
+    while (lastNamed > 0 && !existing[lastNamed - 1]) lastNamed--;
+    sheet.getRange(1, lastNamed + 1, 1, missing.length).setValues([missing]);
   }
 
   sheet.setFrozenRows(1);
 }
 
 function getHeaders_(sheet) {
-  const lastColumn = Math.max(sheet.getLastColumn(), HEADERS.length);
-  return sheet.getRange(1, 1, 1, lastColumn).getValues()[0]
-    .map((h) => String(h || "").trim())
-    .filter(Boolean);
+  // One entry per real column, empty ones included, so a row built from it lines up with the columns.
+  return sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0]
+    .map((h) => String(h || "").trim());
 }
 
 /* =========================
@@ -385,8 +408,13 @@ function normalizeIncomingPayload_(payload) {
     normalized.language = normalized.currency === "EUR" ? "en" : "cs";
   }
 
-  // Price is set here from the list price, so a tampered request cannot change it.
-  const listAmount = LIST_PRICES[normalized.currency] || LIST_PRICES.CZK;
+  // Price is set here from the list price and the number of websites, so a tampered request cannot change it.
+  const websites = orderWebsites_(normalized);
+  normalized.website = websites.join(" | ");
+  normalized.websiteCount = Math.max(1, websites.length);
+  delete normalized.websites;
+  delete normalized.priceCalc;
+  const listAmount = (LIST_PRICES[normalized.currency] || LIST_PRICES.CZK) * normalized.websiteCount;
   const couponCode = String(normalized.coupon || "").trim().toUpperCase();
   const percent = couponPercent_(couponCode);
   normalized.coupon = couponCode ? (percent ? couponCode : couponCode + " (neplatný)") : "";
@@ -496,6 +524,8 @@ function normalizeOrderForCrm_(raw, sheetRowNumber) {
     // Audit target
     website: raw.website || "",
     url: raw.website || "",
+    websites: String(raw.website || "").split("|").map(function (u) { return u.trim(); }).filter(String),
+    websiteCount: Number(raw.websiteCount) || 1,
 
     // Billing
     ico: raw.ico || "",
@@ -606,7 +636,7 @@ function sendNotification_(payload) {
     `Čas: ${payload.createdAtLocal || payload.createdAt || ""}`,
     `Jazyk webu/formuláře: ${payload.language || ""}`,
     `Typ objednatele: ${payload.customerType || ""}`,
-    `Web: ${payload.website || ""}`,
+    `Web${Number(payload.websiteCount) > 1 ? "y (" + payload.websiteCount + ")" : ""}: ${payload.website || ""}`,
     `Firma / jméno: ${payload.company || ""}`,
     `IČO: ${payload.ico || ""}`,
     `DIČ: ${payload.dic || ""}`,

@@ -94,6 +94,10 @@ order:
   priceLabel: Preis
   websiteLabel: Zu analysierende Website-URL
   websiteHint: Geben Sie einfach die Domain ein. https:// wird automatisch ergänzt.
+  addWebsite: '+ Weitere Website hinzufügen'
+  removeWebsite: Website entfernen
+  multiHint: 'Jede Website erhält einen eigenen Report. Der Preis multipliziert sich mit der Anzahl der Websites (höchstens {max}).'
+  websiteDuplicate: Diese Website ist bereits in der Bestellung.
   companyLabel: Unternehmen / Auftraggeber
   contactLabel: Ansprechperson
   icoLabel: Handelsregister- / Unternehmensnummer

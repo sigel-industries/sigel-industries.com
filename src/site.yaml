@@ -19,3 +19,5 @@ demo_report: true
 indexnow_key: 327450870de1a186bfcfa592cb19d7fc
 # Number of audits Web Intelligence has run (tests + benchmarks). Update here only; i18n uses {audits}.
 audits_run: 3400
+# max websites in one order (each = its own Single report); keep in sync with ORDER_MAX_SITES in apps-script/Code.gs
+order_max_sites: 5

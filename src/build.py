@@ -226,6 +226,7 @@ def main():
             'lang': lang,
             'gaId': site['ga_id'],
             'endpoint': site['order_endpoint'],
+            'orderMaxSites': site['order_max_sites'],
             'email': site['email'],
             'order': t['order'],
             'modalDefaults': t['chrome']['modal'],

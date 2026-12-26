@@ -516,22 +516,65 @@
   // Discount coupon: the backend validates the code and computes the final price;
   // the page only previews it with the same rounding.
   let orderCoupon = null; // { code, percent }
+  // Several websites in one order: each one is its own Single report, the price is unit price × count.
+  // The backend recomputes the same total from the submitted list.
+  const ORDER_MAX_SITES = Number(site.orderMaxSites) || 5;
+  function orderSiteInputs() { return $$('[data-site-list] input', orderModal); }
+  function orderSiteKey(value) { return normalizeOrderWebsite(value).toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, ''); }
+  function orderSites() {
+    const seen = new Set();
+    return orderSiteInputs().map((el) => normalizeOrderWebsite(el.value)).filter((url) => {
+      const key = orderSiteKey(url);
+      if (!url || seen.has(key)) return false;
+      seen.add(key); return true;
+    });
+  }
+  function orderSiteCount() { return Math.min(ORDER_MAX_SITES, Math.max(1, orderSites().length)); }
   function orderListPrice(currency) { return T.prices?.[currency] || ''; }
   function orderAmount(label) { return Number(String(label).replace(/[^\d]/g, '')) || 0; }
+  function orderPriceLabel(currency, amount) {
+    return orderListPrice(currency).replace(/\d[\d\s\u00a0.,]*\d|\d/, new Intl.NumberFormat(document.documentElement.lang || 'cs').format(amount));
+  }
+  function orderListTotal(currency) { return orderPriceLabel(currency, orderAmount(orderListPrice(currency)) * orderSiteCount()); }
   function orderPrice(currency) {
-    const list = orderListPrice(currency);
-    if (!orderCoupon) return list;
-    const amount = Math.round(orderAmount(list) * (100 - orderCoupon.percent) / 100);
-    return list.replace(/\d[\d\s\u00a0.,]*\d|\d/, new Intl.NumberFormat(document.documentElement.lang || 'cs').format(amount));
+    const total = orderAmount(orderListPrice(currency)) * orderSiteCount();
+    if (!orderCoupon) return orderPriceLabel(currency, total);
+    return orderPriceLabel(currency, Math.round(total * (100 - orderCoupon.percent) / 100));
+  }
+  function orderPriceCalc(currency) {
+    const count = orderSiteCount();
+    return count > 1 ? `${count} × ${orderListPrice(currency)}` : '';
   }
   function updateOrderPrice() {
     const currency = $('#orderCurrency', orderModal)?.value || T.defaultCurrency;
     const price = orderPrice(currency);
     const priceEl = $('[data-order-price]', orderModal);
     const oldEl = $('[data-order-price-old]', orderModal);
+    const calcEl = $('[data-order-price-calc]', orderModal);
     if (priceEl) priceEl.textContent = price;
-    if (oldEl) { oldEl.hidden = !orderCoupon; oldEl.textContent = orderCoupon ? orderListPrice(currency) : ''; }
+    if (oldEl) { oldEl.hidden = !orderCoupon; oldEl.textContent = orderCoupon ? orderListTotal(currency) : ''; }
+    if (calcEl) { const calc = orderPriceCalc(currency); calcEl.hidden = !calc; calcEl.textContent = calc; }
     if (orderConfirm) orderConfirm.textContent = String(T.submitOrder || '').replace('{price}', price);
+  }
+  function updateOrderSiteControls() {
+    const rows = $$('[data-site-list] .sigel-site-row', orderModal);
+    const add = $('[data-site-add]', orderModal);
+    if (add) add.hidden = rows.length >= ORDER_MAX_SITES;
+    const multi = $('[data-site-multi]', orderModal);
+    if (multi) multi.hidden = rows.length < 2;
+  }
+  function addOrderSiteRow() {
+    const list = $('[data-site-list]', orderModal);
+    const tpl = $('[data-site-row-template]', orderModal);
+    if (!list || !tpl || $$('.sigel-site-row', list).length >= ORDER_MAX_SITES) return;
+    const row = tpl.content.firstElementChild.cloneNode(true);
+    list.appendChild(row);
+    updateOrderSiteControls();
+    $('input', row)?.focus();
+  }
+  function removeExtraOrderSiteRows() {
+    $$('[data-site-list] .sigel-site-row', orderModal).slice(1).forEach((row) => row.remove());
+    updateOrderSiteControls();
   }
   async function applyOrderCoupon() {
     const input = $('#orderCoupon', orderModal);
@@ -632,11 +675,14 @@
       paymentStatus: 'invoice_pending',
       deliveryStatus: 'waiting_for_payment',
       price: orderPrice(currency),
-      priceBeforeDiscount: orderCoupon ? orderListPrice(currency) : '',
+      priceBeforeDiscount: orderCoupon ? orderListTotal(currency) : '',
+      priceCalc: orderPriceCalc(currency),
       coupon: orderCoupon ? orderCoupon.code : '',
       discountPercent: orderCoupon ? orderCoupon.percent : '',
       currency,
-      website: normalizeOrderWebsite(data.website || ''),
+      website: orderSites().join(' | '),
+      websites: orderSites(),
+      websiteCount: orderSites().length,
       company: data.company?.trim() || '',
       ico: data.ico?.trim() || '',
       dic: data.dic?.trim() || '',
@@ -655,7 +701,19 @@
     clearOrderErrors(); resetOrderStatus();
     if (payload.website_extra) return false;
     let ok = true;
-    if (!validateOrderUrl(orderForm.website.value)) { setOrderError('website', T.websiteError); ok = false; }
+    const siteKeys = new Set();
+    let siteError = '';
+    orderSiteInputs().forEach((el, i) => {
+      const value = el.value.trim();
+      let bad = '';
+      if (!value) bad = i === 0 ? T.websiteError : '';
+      else if (!validateOrderUrl(value)) bad = T.websiteError;
+      else if (siteKeys.has(orderSiteKey(value))) bad = T.websiteDuplicate;
+      if (value) siteKeys.add(orderSiteKey(value));
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad && !siteError) siteError = bad;
+    });
+    if (siteError) { setOrderError('website', siteError); ok = false; }
     if (!payload.company || payload.company.length < 2) { setOrderError('company', T.requiredError); ok = false; }
     if (!payload.ico || !validOrderCompanyId(payload.ico)) { setOrderError('ico', T.icoRequired); ok = false; }
     if (!payload.billing || payload.billing.length < 8) { setOrderError('billing', T.requiredError); ok = false; }
@@ -667,10 +725,10 @@
   function orderSummaryRows(payload) {
     const L = T.summaryLabels || {};
     return [
-      ['website', payload.website], ['company', payload.company], ['ico', payload.ico], ['dic', payload.dic || '—'],
+      ['website', payload.websites.join(', '), payload.websites.length > 1], ['company', payload.company], ['ico', payload.ico], ['dic', payload.dic || '—'],
       ['contactPerson', payload.contactPerson || '—'], ['email', payload.email], ['phone', payload.phone || '—'],
       ['billing', payload.billing, true], ['reportLanguage', payload.reportLanguage],
-      ['price', `${payload.price} · ${payload.currency}`],
+      ['price', `${payload.price} · ${payload.currency}${payload.priceCalc ? ` (${payload.priceCalc})` : ''}`],
       ...(payload.coupon ? [['coupon', `${payload.coupon} (−${payload.discountPercent} %, ${payload.priceBeforeDiscount})`]] : []),
       ['note', payload.note || '—', true]
     ].map(([key, value, wide]) => ({ label: L[key] || key, value, wide }));
@@ -691,7 +749,7 @@
     orderMailFallback.hidden = false;
   }
   function renderOrderDone(payload) {
-    orderDoneMeta.innerHTML = `<strong>${orderEsc(payload.id)}</strong><br>${orderEsc(payload.createdAtLocal)} · ${orderEsc(payload.price)} · ${orderEsc(payload.website)}<br>${orderEsc(payload.email)}`;
+    orderDoneMeta.innerHTML = `<strong>${orderEsc(payload.id)}</strong><br>${orderEsc(payload.createdAtLocal)} · ${orderEsc(payload.price)} · ${orderEsc(payload.websites.join(', '))}<br>${orderEsc(payload.email)}`;
   }
 
   // ARES autofill: a valid Czech IČO fills company, DIČ and address via the backend (?action=ares).
@@ -783,6 +841,17 @@
     $$('[data-order-close]', orderModal).forEach((el) => el.addEventListener('click', closeOrderModal));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && orderModal.classList.contains('is-open')) closeOrderModal(); });
     $('[data-coupon-apply]', orderModal)?.addEventListener('click', applyOrderCoupon);
+    $('[data-site-add]', orderModal)?.addEventListener('click', addOrderSiteRow);
+    $('[data-site-list]', orderModal)?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-site-remove]');
+      if (!btn) return;
+      btn.closest('.sigel-site-row')?.remove();
+      updateOrderSiteControls(); updateOrderPrice(); setOrderError('website', '');
+      $('#orderWebsite', orderModal)?.focus();
+    });
+    $('[data-site-list]', orderModal)?.addEventListener('input', updateOrderPrice);
+    orderForm.addEventListener('reset', () => setTimeout(() => { removeExtraOrderSiteRows(); updateOrderPrice(); }, 0));
+    updateOrderSiteControls();
     $('#orderCoupon', orderModal)?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); applyOrderCoupon(); } });
     $('#orderCoupon', orderModal)?.addEventListener('input', (e) => {
       if (orderCoupon && e.target.value.trim().toUpperCase() !== orderCoupon.code) {
@@ -800,7 +869,7 @@
       pendingOrderPayload = payload;
       renderOrderSummary(payload);
       setOrderStep('summary');
-      track('order_summary', { currency: payload.currency });
+      track('order_summary', { currency: payload.currency, websites: payload.websiteCount });
     });
     $('#backToForm', orderModal)?.addEventListener('click', () => setOrderStep('form'));
     orderConfirm?.addEventListener('click', async () => {

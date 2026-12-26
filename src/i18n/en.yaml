@@ -94,6 +94,10 @@ order:
   priceLabel: Price
   websiteLabel: Website URL to analyse
   websiteHint: You can enter just the domain. We will add https:// automatically.
+  addWebsite: '+ Add another website'
+  removeWebsite: Remove website
+  multiHint: 'Each website gets its own report. The price is multiplied by the number of websites (up to {max}).'
+  websiteDuplicate: This website is already in the order.
   companyLabel: Company / order name
   contactLabel: Contact person
   icoLabel: Company registration number

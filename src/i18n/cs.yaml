@@ -99,6 +99,10 @@ order:
   priceLabel: Cena
   websiteLabel: URL webu k analýze
   websiteHint: Stačí zadat doménu, https:// doplníme automaticky.
+  addWebsite: '+ Přidat další web'
+  removeWebsite: Odebrat web
+  multiHint: 'Každý web dostane vlastní report. Cena se násobí počtem webů (nejvýš {max}).'
+  websiteDuplicate: Tento web už v objednávce je.
   companyLabel: Název firmy / objednatele
   contactLabel: Kontaktní osoba
   icoLabel: IČO

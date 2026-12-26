@@ -30,15 +30,27 @@
 </div>
 <div class="sigel-order-pricebar">
 <span>{{ o.priceLabel }}</span>
-<span class="sigel-order-pricevals"><s data-order-price-old="" hidden=""></s><strong data-order-price="">{{ o.prices[o.defaultCurrency] }}</strong></span>
+<span class="sigel-order-pricevals"><span class="sigel-order-pricecalc" data-order-price-calc="" hidden=""></span><s data-order-price-old="" hidden=""></s><strong data-order-price="">{{ o.prices[o.defaultCurrency] }}</strong></span>
 </div>
 <p class="sigel-field-hint sigel-b2b-note">{{ o.b2bNote }}</p>
 <form class="sigel-order-form" id="orderForm" novalidate="">
 <input aria-hidden="true" autocomplete="off" class="sigel-hp-field" name="website_extra" tabindex="-1" type="text"/>
-<div class="sigel-field">
+<div class="sigel-field" data-order-sites="">
 <label for="orderWebsite">{{ o.websiteLabel }}</label>
+<div class="sigel-site-list" data-site-list="">
+<div class="sigel-site-row">
 <input autocomplete="url" id="orderWebsite" inputmode="url" name="website" placeholder="{{ o.ph.website }}" required="" type="text"/>
+</div>
+</div>
+<template data-site-row-template="">
+<div class="sigel-site-row">
+<input autocomplete="off" inputmode="url" name="websiteMore" placeholder="{{ o.ph.website }}" type="text"/>
+<button aria-label="{{ o.removeWebsite }}" class="sigel-site-remove" data-site-remove="" title="{{ o.removeWebsite }}" type="button">×</button>
+</div>
+</template>
+<button class="sigel-site-add" data-site-add="" type="button">{{ o.addWebsite }}</button>
 <p class="sigel-field-hint">{{ o.websiteHint }}</p>
+<p class="sigel-field-hint" data-site-multi="" hidden="">{{ o.multiHint | replace('{max}', site.order_max_sites|string) }}</p>
 <p class="sigel-field-error" data-error-for="website"></p>
 </div>
 <div class="sigel-form-grid">
