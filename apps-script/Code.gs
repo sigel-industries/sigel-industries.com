@@ -255,6 +255,34 @@ function aresLookup_(rawIco) {
   return result;
 }
 
+const ARES_LOG_SHEET_NAME = "SIGEL ARES Lookups";
+
+/**
+ * Permanent record of company IDs looked up from the order form, also when no order is sent.
+ * One row per IČO in 6 hours. A failing log must not break the autofill.
+ */
+function logAresLookup_(result) {
+  if (!result || !result.found) return;
+  try {
+    const cache = CacheService.getScriptCache();
+    const key = "areslog:" + result.ico;
+    if (cache.get(key)) return;
+
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    let sheet = ss.getSheetByName(ARES_LOG_SHEET_NAME);
+    if (!sheet) {
+      sheet = ss.insertSheet(ARES_LOG_SHEET_NAME);
+      sheet.appendRow(["timestamp", "ico", "company"]);
+      sheet.setFrozenRows(1);
+    }
+    // the apostrophe keeps leading zeros of the IČO
+    sheet.appendRow([new Date(), "'" + result.ico, result.company]);
+    cache.put(key, "1", 6 * 60 * 60);
+  } catch (err) {
+    console.error("ARES log failed: " + err);
+  }
+}
+
 /* =========================
    CRM EXPORT ENDPOINT
 ========================= */
@@ -265,7 +293,9 @@ function doGet(e) {
     const action = String(params.action || "").trim();
 
     if (action === "ares") {
-      return json_(aresLookup_(params.ico));
+      const found = aresLookup_(params.ico);
+      logAresLookup_(found);
+      return json_(found);
     }
 
     if (action === "coupon") {

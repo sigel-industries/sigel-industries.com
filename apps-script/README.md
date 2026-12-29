@@ -6,6 +6,7 @@ CRM export `?action=orders`), doplnený o:
 - **dopyty** (`kind: "inquiry"`, napr. Company Intelligence) → vlastný hárok `SIGEL Inquiries`, nemiešajú sa s objednávkami ani s CRM,
 - **honeypot**: vyplnené pole `website_extra` (boty) sa neuloží,
 - **CRM token zo Script Properties** (`EXPORT_TOKEN`) namiesto hodnoty v kóde. Repo je verejné, token v ňom nesmie byť. Bez nastaveného tokenu je export vypnutý,
+- **záznam IČO** z ARES lookupu do hárku `SIGEL ARES Lookups` (čas, IČO, firma) – aj keď sa objednávka neodošle; jeden riadok na IČO za 6 hodín,
 - záložné ceny 4 980 Kč / 199 € namiesto starých 2 490 / 99,
 - **ARES lookup** (`?action=ares&ico=12345678`) pre automatické doplnenie firmy v objednávkovom formulári. Pri prvom nasadení si Google vypýta nové oprávnenie „Connect to an external service“ – povoliť.
 
