@@ -827,7 +827,8 @@
     orderModal.classList.add('is-open');
     orderModal.setAttribute('aria-hidden', 'false');
     body.classList.add('modal-open');
-    track('order_open', { source: source || 'button', page_path: location.pathname });
+    // not `source`: GA4 reads that parameter as the visit's traffic source
+    track('order_open', { cta_source: source || 'button', page_path: location.pathname });
     setTimeout(() => $('#orderWebsite', orderModal)?.focus(), 40);
   }
   function closeOrderModal() {
@@ -967,7 +968,7 @@
 
   // Demo report downloads
   $$('a[href$=".pdf"]').forEach((a) => a.addEventListener('click', () => {
-    track('demo_report_click', { file: a.getAttribute('href'), source: a.dataset.track || a.closest('section, footer')?.id || 'link' });
+    track('demo_report_click', { file: a.getAttribute('href'), cta_source: a.dataset.track || a.closest('section, footer')?.id || 'link' });
   }));
 
   // Cookie consent: GA4 and (if configured in site.yaml) advertising pixels load only after "accept".
