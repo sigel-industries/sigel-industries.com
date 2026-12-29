@@ -258,16 +258,14 @@ function aresLookup_(rawIco) {
 const ARES_LOG_SHEET_NAME = "SIGEL ARES Lookups";
 
 /**
- * Permanent record of company IDs looked up from the order form, also when no order is sent.
- * One row per IČO in 6 hours. A failing log must not break the autofill.
+ * Permanent record of company IDs typed into the order form, also when no order is sent.
+ * Every lookup adds a row, including repeats and IDs that ARES does not know.
+ * A failing log must not break the autofill.
  */
-function logAresLookup_(result) {
-  if (!result || !result.found) return;
+function logAresLookup_(rawIco, result) {
+  const ico = String(rawIco || "").replace(/\s+/g, "");
+  if (!/^\d{8}$/.test(ico)) return;
   try {
-    const cache = CacheService.getScriptCache();
-    const key = "areslog:" + result.ico;
-    if (cache.get(key)) return;
-
     const ss = SpreadsheetApp.openById(SHEET_ID);
     let sheet = ss.getSheetByName(ARES_LOG_SHEET_NAME);
     if (!sheet) {
@@ -275,9 +273,9 @@ function logAresLookup_(result) {
       sheet.appendRow(["timestamp", "ico", "company"]);
       sheet.setFrozenRows(1);
     }
+    const company = result && result.found ? result.company : "(v ARES nenájdené)";
     // the apostrophe keeps leading zeros of the IČO
-    sheet.appendRow([new Date(), "'" + result.ico, result.company]);
-    cache.put(key, "1", 6 * 60 * 60);
+    sheet.appendRow([new Date(), "'" + ico, company]);
   } catch (err) {
     console.error("ARES log failed: " + err);
   }
@@ -294,7 +292,7 @@ function doGet(e) {
 
     if (action === "ares") {
       const found = aresLookup_(params.ico);
-      logAresLookup_(found);
+      logAresLookup_(params.ico, found);
       return json_(found);
     }
 
