@@ -172,6 +172,7 @@ order:
   aresLoading: Looking up the company in ARES…
   aresFilled: Details filled in from ARES. Please check them.
   aresNotFound: Company not found in ARES, please fill in the details.
+  icoInvalid: This is not a valid Czech company ID, please check the digits.
 ci:
   url: /en/company-financial-analysis/
   eyebrow: Company Intelligence · pilot

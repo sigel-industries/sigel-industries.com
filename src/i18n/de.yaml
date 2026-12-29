@@ -172,6 +172,7 @@ order:
   aresLoading: Unternehmen wird in ARES gesucht…
   aresFilled: Daten aus ARES übernommen. Bitte prüfen.
   aresNotFound: Unternehmen nicht in ARES gefunden, bitte manuell ausfüllen.
+  icoInvalid: Keine gültige tschechische Unternehmensnummer, bitte Ziffern prüfen.
 ci:
   url: /de/finanzanalyse-unternehmen/
   eyebrow: Company Intelligence · Pilotbetrieb

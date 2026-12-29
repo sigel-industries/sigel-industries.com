@@ -177,6 +177,7 @@ order:
   aresLoading: Hľadám firmu v ARES…
   aresFilled: Údaje doplnené z ARES. Skontrolujte ich.
   aresNotFound: Firmu sme v ARES nenašli, vyplňte údaje ručne.
+  icoInvalid: Toto nie je platné české IČO, skontrolujte číslice.
 ci:
   url: /sk/financna-analyza-firmy/
   eyebrow: Company Intelligence · pilotná prevádzka

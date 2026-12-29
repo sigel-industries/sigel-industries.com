@@ -771,7 +771,13 @@
     const setStatus = (text) => { status.textContent = text; };
     async function lookup() {
       const value = ico.value.replace(/\s+/g, '');
-      if (!validCzIco(value)) { if (!value) setStatus(hint); return; }
+      if (!validCzIco(value)) {
+        requested = '';
+        setStatus(hint);
+        // digits failing the check are a typo; letters mean a foreign registry number, which is fine
+        if (/^\d+$/.test(value)) setOrderError('ico', T.icoInvalid);
+        return;
+      }
       if (value === requested) return;
       requested = value;
       setStatus(T.aresLoading);
@@ -796,7 +802,11 @@
         if (requested === value) setStatus(hint);
       }
     }
-    ico.addEventListener('input', () => { if (ico.value.replace(/\s+/g, '').length === 8) lookup(); });
+    ico.addEventListener('input', () => {
+      setOrderError('ico', '');
+      if (ico.value.replace(/\s+/g, '').length === 8) lookup();
+      else { requested = ''; setStatus(hint); }
+    });
     ico.addEventListener('blur', lookup);
     Object.values(targets).forEach((field) => field?.addEventListener('input', () => { delete field.dataset.ares; }));
     orderForm.addEventListener('reset', () => { requested = ''; setStatus(hint); Object.values(targets).forEach((f) => f && delete f.dataset.ares); });
