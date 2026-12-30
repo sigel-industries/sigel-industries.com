@@ -2463,6 +2463,12 @@ body.lb-open { overflow: hidden; }
 .mailtest label { display: block; margin-bottom: 10px; color: var(--ink); font-weight: 600; }
 .mailtest-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .mailtest-row input { flex: 1 1 200px; min-width: 0; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--ink); background: rgba(255,255,255,.05); border: 1px solid var(--line-2); border-radius: var(--r); }
+/* Chrome paints autofilled fields light; keep the field in the dark design */
+.mailtest-row input:-webkit-autofill { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); box-shadow: 0 0 0 100px var(--bg-3) inset; }
+/* the test box makes the left column tall: keep the table of contents next to the title */
+.guide-hero-grid:has(.mailtest) { align-items: start; }
+/* with a result on screen the box has its own order button */
+.mailtest:has([data-mailtest-result]:not([hidden])) ~ .hero-buttons [data-order-open] { display: none; }
 .mailtest-note { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
 .mailtest-status:not(:empty) { margin-top: 14px; font-size: 14px; }
 .mailtest-verdict { margin: 8px 0 12px; color: var(--ink); font-weight: 600; }
@@ -2475,5 +2481,5 @@ body.lb-open { overflow: hidden; }
 .mailtest-list strong { display: block; font-size: 14.5px; }
 .mailtest-list span { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
 .mailtest-fix, .mailtest-next { margin: 12px 0; font-size: 14px; }
-.mailtest-fix a { color: var(--cold); }
+.mailtest-fix a, .mailtest-note a { color: var(--cold); }
 

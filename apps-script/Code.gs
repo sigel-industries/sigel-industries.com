@@ -281,6 +281,31 @@ function logAresLookup_(rawIco, result) {
   }
 }
 
+const MAILTEST_LOG_SHEET_NAME = "SIGEL Mail Tests";
+const MAILTEST_STATES = ["ok", "warn", "bad", "unknown"];
+
+/**
+ * One row for every domain tested by the free e-mail check on /spf-dkim-dmarc/.
+ * Only the domain, the four outcomes and the time; anything else is dropped.
+ */
+function logMailTest_(params) {
+  const domain = String(params.domain || "").toLowerCase();
+  if (domain.length > 253 || !/^([a-z0-9_]([a-z0-9_-]*[a-z0-9])?\.)+[a-z][a-z0-9-]+$/.test(domain)) {
+    return { ok: false, error: "invalid_domain" };
+  }
+  const state = function (value) { return MAILTEST_STATES.indexOf(value) >= 0 ? value : ""; };
+
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sheet = ss.getSheetByName(MAILTEST_LOG_SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(MAILTEST_LOG_SHEET_NAME);
+    sheet.appendRow(["timestamp", "domain", "spf", "dmarc", "dkim", "dnssec"]);
+    sheet.setFrozenRows(1);
+  }
+  sheet.appendRow([new Date(), domain, state(params.spf), state(params.dmarc), state(params.dkim), state(params.dnssec)]);
+  return { ok: true };
+}
+
 /* =========================
    CRM EXPORT ENDPOINT
 ========================= */
@@ -294,6 +319,10 @@ function doGet(e) {
       const found = aresLookup_(params.ico);
       logAresLookup_(params.ico, found);
       return json_(found);
+    }
+
+    if (action === "mailtest") {
+      return json_(logMailTest_(params));
     }
 
     if (action === "coupon") {

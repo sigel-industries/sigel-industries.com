@@ -1,5 +1,6 @@
 // Free e-mail protection check on /spf-dkim-dmarc/: reads public DNS records
-// through Google Public DNS (DNS over HTTPS). Nothing is stored; the domain never reaches our backend.
+// through Google Public DNS (DNS over HTTPS). The tested domain and the four outcomes are logged by the
+// order backend (?action=mailtest in apps-script/Code.gs).
 // The page's CSP has to allow connect-src https://dns.google.
 (() => {
   const root = document.querySelector('[data-mailtest]');
@@ -13,6 +14,7 @@
   const list = root.querySelector('[data-mailtest-list]');
   const fix = root.querySelector('[data-mailtest-fix]');
   const cta = root.querySelector('[data-mailtest-cta]');
+  const { endpoint } = JSON.parse(document.getElementById('siteData')?.textContent || '{}');
 
   // DKIM keys live under a selector chosen by the mail provider; DNS cannot list them, so we try the common ones.
   const DKIM_SELECTORS = ['google', 'selector1', 'selector2', 'default', 'zoho', 'zmail', 'k1', 's1', 's2', 'mail', 'dkim', 'protonmail'];
@@ -128,8 +130,11 @@
       fix.hidden = [spf, dmarc, dnssec].every(([state]) => state === 'ok');
       status.textContent = `Výsledek pro ${domain}`;
       result.hidden = false;
-      // outcome only, never the domain
-      if (typeof window.gtag === 'function') window.gtag('event', 'mail_check', { spf: spf[0], dmarc: dmarc[0], dkim: dkim[0], dnssec: dnssec[0] });
+      const outcome = { spf: spf[0], dmarc: dmarc[0], dkim: dkim[0], dnssec: dnssec[0] };
+      // fire and forget: the visitor's result does not depend on the log
+      if (endpoint) fetch(`${endpoint}?${new URLSearchParams({ action: 'mailtest', domain, ...outcome })}`, { mode: 'no-cors', keepalive: true }).catch(() => {});
+      // analytics gets the outcome only, never the domain
+      if (typeof window.gtag === 'function') window.gtag('event', 'mail_check', outcome);
     } catch (error) {
       console.error(error);
       status.textContent = 'DNS záznamy se nepodařilo načíst. Zkuste to prosím znovu.';
