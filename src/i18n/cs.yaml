@@ -1194,6 +1194,9 @@ home_problems:
     title: Někdo může posílat e-maily vaším jménem
     why: Bez přísné politiky DMARC dorazí podvodná faktura z vaší domény jako pravá.
     checks: SPF · DKIM · DMARC
+    link:
+      label: Otestujte svou doménu zdarma
+      url: /spf-dkim-dmarc/#mailtest
   - level: high
     title: Certifikát nebo doména vyprší
     why: Web přes noc ukáže varování prohlížeče, s doménou může přestat fungovat i e-mail.

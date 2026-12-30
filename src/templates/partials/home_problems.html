@@ -26,7 +26,7 @@
 <div class="pb-risks reveal">
 <ul aria-label="{{ P.hidden[1] }}" class="pb-risk-list">
 {%- for r in P.risks %}
-<li class="pb-risk pb-{{ r.level }}"><span class="pb-level"><span class="sr-only">{{ P.level_label }}: </span>{{ P.levels[r.level] }}</span><div><strong>{{ r.title }}</strong><p>{{ r.why }}</p><code>{{ r.checks }}</code></div></li>
+<li class="pb-risk pb-{{ r.level }}"><span class="pb-level"><span class="sr-only">{{ P.level_label }}: </span>{{ P.levels[r.level] }}</span><div><strong>{{ r.title }}</strong><p>{{ r.why }}</p><code>{{ r.checks }}</code>{% if r.link is defined %}<a class="pb-try" href="{{ r.link.url }}">{{ r.link.label }} →</a>{% endif %}</div></li>
 {%- endfor %}
 <li class="pb-boundary"><strong>{{ P.boundary[0] }}</strong><p>{{ P.boundary[1] }}</p></li>
 </ul>

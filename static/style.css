@@ -1472,6 +1472,8 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
 .pb-risk strong { display: block; color: var(--ink); font-size: 16.5px; font-weight: 600; line-height: 1.3; }
 .pb-risk p { margin: 6px 0 8px; color: var(--ink-3); font-size: 14.5px; line-height: 1.5; }
 .pb-risk code { color: var(--ink-3); font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.pb-try { display: block; margin-top: 10px; color: var(--cold); font-size: 14.5px; font-weight: 600; text-decoration: none; }
+.pb-try:hover { text-decoration: underline; }
 .pb-boundary { background: linear-gradient(135deg, rgba(77,223,200,.08), rgba(126,107,255,.06)); }
 .pb-boundary strong { display: block; color: var(--cold); font: 400 20px/1.25 var(--display); }
 .pb-boundary p { margin-top: 8px; color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
@@ -1488,8 +1490,9 @@ main, section, .wrap, .page-layout, .page-card, .legal-content, .footer-grid, .r
   .pb-risk > div { display: contents; }
   .pb-risk strong { grid-column: 1; grid-row: 1; }
   .pb-level { grid-column: 2; grid-row: 1; margin-top: 0; }
-  .pb-risk p, .pb-risk code { grid-column: 1 / -1; }
+  .pb-risk p, .pb-risk code, .pb-try { grid-column: 1 / -1; }
   .pb-risk p { margin: 6px 0 6px; }
+  .pb-try { margin-top: 2px; padding: 10px 0 0; }
 }
 
 /* phone footer: thumb-sized links in two columns instead of 22px rows */
