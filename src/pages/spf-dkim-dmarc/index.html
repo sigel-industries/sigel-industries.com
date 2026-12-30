@@ -1,8 +1,8 @@
 ---
 url: /spf-dkim-dmarc/
 lang: cs
-title: 'SPF, DKIM a DMARC: ochrana domény před zneužitím | SIGEL'
-description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli posílat e-maily vaším jménem, jak záznamy ověřit a jak je nastavit krok za krokem.'
+title: 'Test SPF, DKIM a DMARC zdarma: kontrola domény | SIGEL'
+description: 'Zadejte doménu a zjistěte, jestli může někdo posílat e-maily vaším jménem: kontrola SPF, DKIM, DMARC a DNSSEC zdarma, s postupem nápravy.'
 robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 alternates:
   cs: /spf-dkim-dmarc/
@@ -10,11 +10,11 @@ alternates:
   en: /en/spf-dkim-dmarc/
   de: /de/spf-dkim-dmarc/
 og_type: article
-og_title: 'SPF, DKIM a DMARC: ochrana domény před zneužitím | SIGEL'
-og_description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli posílat e-maily vaším jménem, jak záznamy ověřit a jak je nastavit krok za krokem.'
-og_image_alt: 'SIGEL Web Intelligence — SPF, DKIM a DMARC: ochrana domény před zneužitím'
-twitter_title: 'SPF, DKIM a DMARC: ochrana domény před zneužitím | SIGEL'
-twitter_description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli posílat e-maily vaším jménem, jak záznamy ověřit a jak je nastavit krok za krokem.'
+og_title: 'Test SPF, DKIM a DMARC zdarma: kontrola domény | SIGEL'
+og_description: 'Zadejte doménu a zjistěte, jestli může někdo posílat e-maily vaším jménem: kontrola SPF, DKIM, DMARC a DNSSEC zdarma, s postupem nápravy.'
+og_image_alt: 'SIGEL Web Intelligence — test SPF, DKIM a DMARC'
+twitter_title: 'Test SPF, DKIM a DMARC zdarma: kontrola domény | SIGEL'
+twitter_description: 'Zadejte doménu a zjistěte, jestli může někdo posílat e-maily vaším jménem: kontrola SPF, DKIM, DMARC a DNSSEC zdarma, s postupem nápravy.'
 ---
 {% extends "guide.html" %}
 {% block jsonld %}{
@@ -67,8 +67,8 @@ twitter_description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli p
       "@type": "WebPage",
       "@id": "https://sigel-industries.com/spf-dkim-dmarc/#webpage",
       "url": "https://sigel-industries.com/spf-dkim-dmarc/",
-      "name": "SPF, DKIM a DMARC: ochrana domény před zneužitím | SIGEL",
-      "description": "Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli posílat e-maily vaším jménem, jak záznamy ověřit a jak je nastavit krok za krokem.",
+      "name": "Test SPF, DKIM a DMARC zdarma: kontrola domény | SIGEL",
+      "description": "Zadejte doménu a zjistěte, jestli může někdo posílat e-maily vaším jménem: kontrola SPF, DKIM, DMARC a DNSSEC zdarma, s postupem nápravy.",
       "isPartOf": {
         "@id": "https://sigel-industries.com/#website"
       },
@@ -80,8 +80,8 @@ twitter_description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli p
     {
       "@type": "Article",
       "@id": "https://sigel-industries.com/spf-dkim-dmarc/#article",
-      "headline": "SPF, DKIM a DMARC: kdo smí posílat e-maily vaším jménem",
-      "description": "Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli posílat e-maily vaším jménem, jak záznamy ověřit a jak je nastavit krok za krokem.",
+      "headline": "Test SPF, DKIM a DMARC: kdo smí posílat e-maily vaším jménem",
+      "description": "Zadejte doménu a zjistěte, jestli může někdo posílat e-maily vaším jménem: kontrola SPF, DKIM, DMARC a DNSSEC zdarma, s postupem nápravy.",
       "inLanguage": "cs",
       "mainEntityOfPage": {
         "@id": "https://sigel-industries.com/spf-dkim-dmarc/#webpage"
@@ -95,7 +95,7 @@ twitter_description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli p
         "@id": "https://sigel-industries.com/#organization"
       },
       "datePublished": "2026-12-05",
-      "dateModified": "2026-12-05"
+      "dateModified": "2026-12-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -110,7 +110,7 @@ twitter_description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli p
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "SPF, DKIM a DMARC: kdo smí posílat e-maily vaším jménem",
+          "name": "Test SPF, DKIM a DMARC: kdo smí posílat e-maily vaším jménem",
           "item": "https://sigel-industries.com/spf-dkim-dmarc/"
         }
       ]
@@ -118,8 +118,29 @@ twitter_description: 'Co jsou SPF, DKIM a DMARC, proč bez nich může kdokoli p
   ]
 }{% endblock %}
 {% block guide_crumb %}Bezpečnost e-mailu{% endblock %}
-{% block guide_title %}SPF, DKIM a DMARC: kdo smí posílat e-maily vaším jménem{% endblock %}
-{% block guide_lead %}Bez správně nastavených DNS záznamů může podvodník poslat fakturu z vaší domény a příjemce nepozná rozdíl. Jak to funguje, jak to ověřit a co nastavit.{% endblock %}
+{% block guide_title %}Test SPF, DKIM a DMARC: kdo smí posílat e-maily vaším jménem{% endblock %}
+{% block guide_lead %}Bez správně nastavených DNS záznamů může podvodník poslat fakturu z vaší domény a příjemce nepozná rozdíl. Otestujte si doménu a níže najdete, co nastavit.{% endblock %}
+{% block guide_hero_extra %}<div class="mailtest reveal" data-mailtest="" id="mailtest">
+<form novalidate="">
+<label for="mailtestDomain">Otestujte svou doménu zdarma</label>
+<div class="mailtest-row">
+<input autocapitalize="off" autocomplete="url" id="mailtestDomain" inputmode="url" name="domain" placeholder="vasefirma.cz" spellcheck="false" type="text"/>
+<button class="btn btn-primary" type="submit">Otestovat</button>
+</div>
+</form>
+<p class="mailtest-note">Čteme jen veřejné DNS záznamy přes službu Google Public DNS. Na váš server nic neposíláme a doménu neukládáme.</p>
+<p aria-live="polite" class="mailtest-status" data-mailtest-status=""></p>
+<div data-mailtest-result="" hidden="">
+<p class="mailtest-verdict" data-mailtest-verdict=""></p>
+<ul class="mailtest-list" data-mailtest-list=""></ul>
+<p class="mailtest-fix" data-mailtest-fix=""><a href="#postup-nastaveni">Jak to opravit: postup nastavení</a></p>
+<p class="mailtest-next">E-mail je jen jedna část. Celý audit zkontroluje i techniku, SEO, UX, přístupnost a komunikaci webu.</p>
+<button class="btn btn-primary" data-mailtest-cta="" data-order-open="" data-track="mailtest" type="button">Chci audit celého webu</button>
+</div>
+<noscript><p class="mailtest-note">Test potřebuje zapnutý JavaScript.</p></noscript>
+</div>
+{{ super() }}{% endblock %}
+{% block scripts %}<script defer="" src="{{ asset('/mailtest.js') }}"></script>{% endblock %}
 {% block guide_body %}
 <p>E-mail vznikl v době, kdy se nikdo neptal, jestli je odesílatel tím, za koho se vydává. Adresu v poli „Od“ může do zprávy napsat kdokoli. SPF, DKIM a DMARC jsou tři záznamy v DNS vaší domény, které příjemcům řeknou, které servery smějí za vaši doménu posílat poštu a co dělat se zprávou, která to nesplní.</p>
 <h2>Proč to firmu zajímá</h2>
@@ -148,7 +169,7 @@ v=DMARC1; p=reject</code></pre>
 <p>Stav zjistíte v příkazové řádce nebo v libovolném online nástroji pro DNS:</p>
 <pre><code>nslookup -type=txt vasefirma.cz
 nslookup -type=txt _dmarc.vasefirma.cz</code></pre>
-<p>První příkaz ukáže SPF, druhý DMARC. DKIM se ověřuje podle selektoru, který vám řekne poskytovatel pošty, nebo v hlavičce přijaté zprávy (<code>DKIM-Signature: … s=selektor</code>).</p>
+<p>Nejrychleji to zjistíte <a href="#mailtest">testem nahoře na stránce</a>. První příkaz ukáže SPF, druhý DMARC. DKIM se ověřuje podle selektoru, který vám řekne poskytovatel pošty, nebo v hlavičce přijaté zprávy (<code>DKIM-Signature: … s=selektor</code>).</p>
 <h2>Postup nastavení</h2>
 <ol>
 <li>sepsat všechny služby, které posílají e-maily za vaši doménu,</li>

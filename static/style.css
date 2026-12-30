@@ -2457,3 +2457,23 @@ body.lb-open { overflow: hidden; }
   .sec-faq.faq-acc .faq-group:not(.is-open) details { display: none; }
   .sec-faq.faq-acc .faq-group.is-open details:first-of-type { margin-top: 4px; }
 }
+
+/* Free e-mail protection check on /spf-dkim-dmarc/ (static/mailtest.js) */
+.mailtest { margin: 22px 0 26px; padding: clamp(16px, 3vw, 24px); border: 1px solid rgba(77,223,200,.24); border-radius: var(--r2); background: var(--panel); scroll-margin-top: calc(var(--header-h) + 16px); }
+.mailtest label { display: block; margin-bottom: 10px; color: var(--ink); font-weight: 600; }
+.mailtest-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.mailtest-row input { flex: 1 1 200px; min-width: 0; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--ink); background: rgba(255,255,255,.05); border: 1px solid var(--line-2); border-radius: var(--r); }
+.mailtest-note { margin-top: 10px; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
+.mailtest-status:not(:empty) { margin-top: 14px; font-size: 14px; }
+.mailtest-verdict { margin: 8px 0 12px; color: var(--ink); font-weight: 600; }
+.mailtest-list { list-style: none; margin: 0; padding: 0; }
+.mailtest-list li { position: relative; padding: 11px 0 11px 24px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.mailtest-list li::before { content: ""; position: absolute; left: 0; top: 17px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink-3); }
+.mailtest-list li[data-state="ok"]::before { background: var(--cold); }
+.mailtest-list li[data-state="warn"]::before { background: var(--warm-2); }
+.mailtest-list li[data-state="bad"]::before { background: #FF5D5D; }
+.mailtest-list strong { display: block; font-size: 14.5px; }
+.mailtest-list span { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+.mailtest-fix, .mailtest-next { margin: 12px 0; font-size: 14px; }
+.mailtest-fix a { color: var(--cold); }
+
