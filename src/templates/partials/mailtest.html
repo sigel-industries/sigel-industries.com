@@ -1,0 +1,21 @@
+{#- Free e-mail protection check (static/mailtest.js); texts in i18n "mailtest". -#}
+{%- set m = t.mailtest -%}
+<div class="mailtest reveal" data-mailtest="" id="mailtest">
+<form novalidate="">
+<label for="mailtestDomain">{{ m.label }}</label>
+<div class="mailtest-row">
+<input autocapitalize="off" autocomplete="url" id="mailtestDomain" inputmode="url" name="domain" placeholder="{{ m.placeholder }}" spellcheck="false" type="text"/>
+<button class="btn btn-primary" type="submit">{{ m.button }}</button>
+</div>
+</form>
+<p class="mailtest-note">{{ m.note }}</p>
+<p aria-live="polite" class="mailtest-status" data-mailtest-status=""></p>
+<div data-mailtest-result="" hidden="">
+<p class="mailtest-verdict" data-mailtest-verdict=""></p>
+<ul class="mailtest-list" data-mailtest-list=""></ul>
+<p class="mailtest-fix" data-mailtest-fix=""><a href="#{{ m.fix_anchor }}">{{ m.fix }}</a></p>
+<p class="mailtest-next">{{ m.next }}</p>
+<button class="btn btn-primary" data-mailtest-cta="" data-order-open="" data-track="mailtest" type="button">{{ m.cta }}</button>
+</div>
+<noscript><p class="mailtest-note">{{ m.noscript }}</p></noscript>
+</div>

@@ -1163,6 +1163,9 @@ home_problems:
     title: Jemand kann E-Mails in Ihrem Namen versenden
     why: Ohne strikte DMARC-Richtlinie kommt eine gefälschte Rechnung von Ihrer Domain echt an.
     checks: SPF · DKIM · DMARC
+    link:
+      label: Testen Sie Ihre Domain kostenlos
+      url: /de/spf-dkim-dmarc/#mailtest
   - level: high
     title: Zertifikat oder Domain laufen ab
     why: Über Nacht zeigt der Browser eine Warnung, mit der Domain kann auch die E-Mail ausfallen.
@@ -1262,3 +1265,46 @@ home_platform:
     - 'Segment-Benchmark'
     - 'Wo Sie stehen, wie der ganze Markt aussieht und was für Gruppen, Märkte und Entwicklungen gilt.'
     - 'Märkte · Gruppen · Entwicklungen'
+mailtest:
+  label: "Testen Sie Ihre Domain kostenlos"
+  placeholder: "ihrefirma.de"
+  button: "Testen"
+  note: "Wir lesen nur öffentliche DNS-Einträge über Google Public DNS. An Ihren Server senden wir nichts. Getestete Domain, Ergebnis und Zeitpunkt speichern wir (<a href=\"/de/datenschutz.html\">Datenschutz</a>)."
+  fix: "So beheben Sie es: Vorgehen bei der Einrichtung"
+  fix_anchor: "vorgehen-bei-der-einrichtung"
+  next: "E-Mail ist nur ein Teil. Das vollständige Audit prüft auch Technik, SEO, UX, Barrierefreiheit und Kommunikation der Website."
+  cta: "Audit der ganzen Website anfragen"
+  noscript: "Für den Test muss JavaScript aktiviert sein."
+  js:
+    labels:
+      ok: "In Ordnung"
+      warn: "Achtung"
+      bad: "Fehler"
+      unknown: "Nicht feststellbar"
+    spf_missing: "Der Eintrag fehlt. Empfänger haben keine Liste der Server, die für Ihre Domain E-Mails senden dürfen."
+    spf_multiple: "Die Domain hat mehrere SPF-Einträge. Das ist ungültig, und die Prüfung schlägt fehl."
+    spf_reject: "Andere Server sollen abgewiesen werden (-all)."
+    spf_softfail: "Andere Server werden als verdächtig markiert (~all)."
+    spf_neutral: "Der Eintrag sagt nichts über andere Server (?all) und schützt daher nicht."
+    spf_pass_all: "Der Eintrag erlaubt jedem, E-Mails zu senden (+all)."
+    spf_no_all: "Der Eintrag legt nicht fest, was mit anderen Servern geschieht (die Endung all fehlt)."
+    dmarc_multiple: "Die Domain hat mehrere DMARC-Einträge, daher gilt keiner."
+    dmarc_reject: "Gefälschte Nachrichten sollen abgewiesen werden (p=reject)."
+    dmarc_quarantine: "Gefälschte Nachrichten sollen im Spam landen (p=quarantine)."
+    dmarc_reject_partial: "Gefälschte Nachrichten sollen abgewiesen werden, die Regel gilt aber nur für {pct} % davon."
+    dmarc_quarantine_partial: "Gefälschte Nachrichten sollen im Spam landen, die Regel gilt aber nur für {pct} % davon."
+    dmarc_none: "Nur Beobachtung (p=none): Gefälschte Nachrichten werden nicht blockiert."
+    dmarc_invalid: "Der Eintrag ist vorhanden, hat aber keine gültige Richtlinie."
+    dmarc_missing: "Der Eintrag fehlt. Keine Ihrer Regeln stoppt eine gefälschte E-Mail."
+    dkim_found: "Schlüssel gefunden (Selektor {selector})."
+    dkim_unknown: "Unter den üblichen Selektoren gibt es keinen Schlüssel. Das muss kein Fehler sein: Den Selektor legt der Mailanbieter fest."
+    dnssec_ok: "Die DNS-Antworten der Domain sind signiert und geprüft."
+    dnssec_off: "Nicht aktiviert. Die Echtheit der DNS-Einträge lässt sich nicht kryptografisch prüfen."
+    summary_dmarc: "Eine gefälschte E-Mail mit Ihrer Domain in der Adresse wird von Ihrer Einrichtung noch nicht gestoppt."
+    summary_spf: "DMARC blockiert, aber SPF ist nicht in Ordnung. Ihre eigenen E-Mails können im Spam landen."
+    summary_ok: "Der Schutz vor Missbrauch Ihrer Adresse ist eingerichtet."
+    enter_domain: "Geben Sie eine Domain ein, zum Beispiel ihrefirma.de."
+    reading: "DNS-Einträge von {domain} werden gelesen…"
+    not_found: "Die Domain {domain} existiert nicht. Prüfen Sie auf Tippfehler."
+    result_for: "Ergebnis für {domain}"
+    load_error: "Die DNS-Einträge konnten nicht geladen werden. Bitte versuchen Sie es erneut."

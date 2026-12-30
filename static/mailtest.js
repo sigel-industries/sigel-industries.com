@@ -1,6 +1,6 @@
-// Free e-mail protection check on /spf-dkim-dmarc/: reads public DNS records
-// through Google Public DNS (DNS over HTTPS). The tested domain and the four outcomes are logged by the
-// order backend (?action=mailtest in apps-script/Code.gs).
+// Free e-mail protection check on the SPF/DKIM/DMARC guide (all languages): reads public DNS records
+// through Google Public DNS (DNS over HTTPS). Texts come from #siteData (i18n "mailtest.js").
+// The tested domain and the four outcomes are logged by the order backend (?action=mailtest in apps-script/Code.gs).
 // The page's CSP has to allow connect-src https://dns.google.
 (() => {
   const root = document.querySelector('[data-mailtest]');
@@ -14,11 +14,11 @@
   const list = root.querySelector('[data-mailtest-list]');
   const fix = root.querySelector('[data-mailtest-fix]');
   const cta = root.querySelector('[data-mailtest-cta]');
-  const { endpoint } = JSON.parse(document.getElementById('siteData')?.textContent || '{}');
+  const { endpoint, mailtest: T } = JSON.parse(document.getElementById('siteData').textContent);
+  const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
   // DKIM keys live under a selector chosen by the mail provider; DNS cannot list them, so we try the common ones.
   const DKIM_SELECTORS = ['google', 'selector1', 'selector2', 'default', 'zoho', 'zmail', 'k1', 's1', 's2', 'mail', 'dkim', 'protonmail'];
-  const LABELS = { ok: 'V pořádku', warn: 'Pozor', bad: 'Chyba', unknown: 'Nezjištěno' };
   let checkedDomain = '';
   let prefilled = '';
 
@@ -47,19 +47,19 @@
 
   async function checkSpf(records, depth = 0) {
     const spf = records.filter((r) => /^v=spf1(\s|$)/i.test(r));
-    if (!spf.length) return ['bad', 'Záznam chybí. Příjemci nemají seznam serverů, které smějí za vaši doménu posílat poštu.'];
-    if (spf.length > 1) return ['bad', 'Doména má víc SPF záznamů. To je neplatné a ověření selže.'];
+    if (!spf.length) return ['bad', T.spf_missing];
+    if (spf.length > 1) return ['bad', T.spf_multiple];
     const all = spf[0].match(/(?:^|\s)([-~?+]?)all(?=\s|$)/i);
     if (all) {
       const q = all[1] || '+';
-      if (q === '-') return ['ok', 'Ostatní servery mají být odmítnuty (-all).'];
-      if (q === '~') return ['ok', 'Ostatní servery se označí jako podezřelé (~all).'];
-      if (q === '?') return ['warn', 'Záznam o ostatních serverech nic neříká (?all), takže nechrání.'];
-      return ['bad', 'Záznam dovoluje posílat poštu komukoli (+all).'];
+      if (q === '-') return ['ok', T.spf_reject];
+      if (q === '~') return ['ok', T.spf_softfail];
+      if (q === '?') return ['warn', T.spf_neutral];
+      return ['bad', T.spf_pass_all];
     }
     const redirect = spf[0].match(/(?:^|\s)redirect=(\S+)/i);
     if (redirect && depth < 3) return checkSpf(txt(await dns(redirect[1], 'TXT')), depth + 1);
-    return ['warn', 'Záznam neříká, co s ostatními servery (chybí koncovka all).'];
+    return ['warn', T.spf_no_all];
   }
 
   // DMARC of the domain, or of a parent domain (subdomains inherit its sp/p policy)
@@ -68,18 +68,17 @@
     for (let i = 0; i <= labels.length - 2; i += 1) {
       const records = txt(await dns('_dmarc.' + labels.slice(i).join('.'), 'TXT')).filter((r) => /^v=DMARC1/i.test(r));
       if (!records.length) continue;
-      if (records.length > 1) return ['bad', 'Doména má víc DMARC záznamů, takže se neuplatní žádný.'];
+      if (records.length > 1) return ['bad', T.dmarc_multiple];
       const policy = (i > 0 && tag(records[0], 'sp')) || tag(records[0], 'p');
       const pct = Number(tag(records[0], 'pct') ?? 100);
       if (policy === 'reject' || policy === 'quarantine') {
-        const action = policy === 'reject' ? 'mají být odmítnuty' : 'mají skončit ve spamu';
-        if (pct < 100) return ['warn', `Falešné zprávy ${action}, ale pravidlo platí jen pro ${pct} % z nich.`];
-        return ['ok', `Falešné zprávy ${action} (p=${policy}).`];
+        if (pct < 100) return ['warn', fill(T[`dmarc_${policy}_partial`], { pct })];
+        return ['ok', T[`dmarc_${policy}`]];
       }
-      if (policy === 'none') return ['warn', 'Jen sledování (p=none): falešné zprávy se neblokují.'];
-      return ['bad', 'Záznam existuje, ale nemá platné pravidlo.'];
+      if (policy === 'none') return ['warn', T.dmarc_none];
+      return ['bad', T.dmarc_invalid];
     }
-    return ['bad', 'Záznam chybí. Podle vašich pravidel nikdo podvržený e-mail nezastaví.'];
+    return ['bad', T.dmarc_missing];
   }
 
   async function checkDkim(domain) {
@@ -88,15 +87,15 @@
       return records.some((r) => /(?:^|;)\s*p=[A-Za-z0-9+/]{40,}/.test(r)) ? selector : null;
     }));
     const selector = found.find(Boolean);
-    if (selector) return ['ok', `Klíč nalezen (selektor ${selector}).`];
-    return ['unknown', 'Na běžných selektorech klíč není. Nemusí to být chyba: selektor určuje poskytovatel pošty.'];
+    if (selector) return ['ok', fill(T.dkim_found, { selector })];
+    return ['unknown', T.dkim_unknown];
   }
 
   function row([state, text], title) {
     const item = document.createElement('li');
     item.dataset.state = state;
     const head = document.createElement('strong');
-    head.textContent = `${title}: ${LABELS[state]}`;
+    head.textContent = `${title}: ${T.labels[state]}`;
     const body = document.createElement('span');
     body.textContent = text;
     item.append(head, body);
@@ -104,9 +103,9 @@
   }
 
   function summary(spf, dmarc) {
-    if (dmarc[0] !== 'ok') return 'Podvržený e-mail s vaší doménou v adrese zatím vaše nastavení nezastaví.';
-    if (spf[0] !== 'ok') return 'DMARC blokuje, ale SPF není v pořádku. Vaše vlastní pošta může končit ve spamu.';
-    return 'Ochrana před zneužitím vaší adresy je nastavená.';
+    if (dmarc[0] !== 'ok') return T.summary_dmarc;
+    if (spf[0] !== 'ok') return T.summary_spf;
+    return T.summary_ok;
   }
 
   form.addEventListener('submit', async (event) => {
@@ -114,21 +113,21 @@
     if (button.disabled) return;
     const domain = toDomain(input.value);
     result.hidden = true;
-    if (!domain) { status.textContent = 'Zadejte doménu, například vasefirma.cz.'; input.focus(); return; }
+    if (!domain) { status.textContent = T.enter_domain; input.focus(); return; }
     button.disabled = true;
-    status.textContent = `Čtu DNS záznamy domény ${domain}…`;
+    status.textContent = fill(T.reading, { domain });
     try {
       const base = await dns(domain, 'TXT');
-      if (base.Status === 3) { status.textContent = `Doména ${domain} neexistuje. Zkontrolujte překlep.`; return; }
+      if (base.Status === 3) { status.textContent = fill(T.not_found, { domain }); return; }
       const [spf, dmarc, dkim] = await Promise.all([checkSpf(txt(base)), checkDmarc(domain), checkDkim(domain)]);
       const dnssec = base.AD
-        ? ['ok', 'DNS odpovědi pro doménu jsou podepsané a ověřené.']
-        : ['warn', 'Není zapnuté. Pravost DNS záznamů domény nejde kryptograficky ověřit.'];
+        ? ['ok', T.dnssec_ok]
+        : ['warn', T.dnssec_off];
       checkedDomain = domain;
       verdict.textContent = summary(spf, dmarc);
       list.replaceChildren(row(spf, 'SPF'), row(dmarc, 'DMARC'), row(dkim, 'DKIM'), row(dnssec, 'DNSSEC'));
       fix.hidden = [spf, dmarc, dnssec].every(([state]) => state === 'ok');
-      status.textContent = `Výsledek pro ${domain}`;
+      status.textContent = fill(T.result_for, { domain });
       result.hidden = false;
       const outcome = { spf: spf[0], dmarc: dmarc[0], dkim: dkim[0], dnssec: dnssec[0] };
       // fire and forget: the visitor's result does not depend on the log
@@ -137,7 +136,7 @@
       if (typeof window.gtag === 'function') window.gtag('event', 'mail_check', outcome);
     } catch (error) {
       console.error(error);
-      status.textContent = 'DNS záznamy se nepodařilo načíst. Zkuste to prosím znovu.';
+      status.textContent = T.load_error;
     } finally {
       button.disabled = false;
     }

@@ -1,8 +1,8 @@
 ---
 url: /sk/spf-dkim-dmarc/
 lang: sk
-title: 'SPF, DKIM a DMARC: ochrana domény pred zneužitím | SIGEL'
-description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.'
+title: 'Test SPF, DKIM a DMARC zadarmo: kontrola domény | SIGEL'
+description: 'Zadajte doménu a zistite, či môže niekto posielať e-maily vaším menom: kontrola SPF, DKIM, DMARC a DNSSEC zadarmo, s postupom nápravy.'
 robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 alternates:
   cs: /spf-dkim-dmarc/
@@ -10,11 +10,11 @@ alternates:
   en: /en/spf-dkim-dmarc/
   de: /de/spf-dkim-dmarc/
 og_type: article
-og_title: 'SPF, DKIM a DMARC: ochrana domény pred zneužitím | SIGEL'
-og_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.'
-og_image_alt: 'SIGEL Web Intelligence — SPF, DKIM a DMARC: ochrana domény pred zneužitím'
-twitter_title: 'SPF, DKIM a DMARC: ochrana domény pred zneužitím | SIGEL'
-twitter_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.'
+og_title: 'Test SPF, DKIM a DMARC zadarmo: kontrola domény | SIGEL'
+og_description: 'Zadajte doménu a zistite, či môže niekto posielať e-maily vaším menom: kontrola SPF, DKIM, DMARC a DNSSEC zadarmo, s postupom nápravy.'
+og_image_alt: 'SIGEL Web Intelligence — test SPF, DKIM a DMARC'
+twitter_title: 'Test SPF, DKIM a DMARC zadarmo: kontrola domény | SIGEL'
+twitter_description: 'Zadajte doménu a zistite, či môže niekto posielať e-maily vaším menom: kontrola SPF, DKIM, DMARC a DNSSEC zadarmo, s postupom nápravy.'
 ---
 {% extends "guide.html" %}
 {% block jsonld %}{
@@ -67,8 +67,8 @@ twitter_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľv
       "@type": "WebPage",
       "@id": "https://sigel-industries.com/sk/spf-dkim-dmarc/#webpage",
       "url": "https://sigel-industries.com/sk/spf-dkim-dmarc/",
-      "name": "SPF, DKIM a DMARC: ochrana domény pred zneužitím | SIGEL",
-      "description": "Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.",
+      "name": "Test SPF, DKIM a DMARC zadarmo: kontrola domény | SIGEL",
+      "description": "Zadajte doménu a zistite, či môže niekto posielať e-maily vaším menom: kontrola SPF, DKIM, DMARC a DNSSEC zadarmo, s postupom nápravy.",
       "isPartOf": {
         "@id": "https://sigel-industries.com/#website"
       },
@@ -80,8 +80,8 @@ twitter_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľv
     {
       "@type": "Article",
       "@id": "https://sigel-industries.com/sk/spf-dkim-dmarc/#article",
-      "headline": "SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom",
-      "description": "Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľvek posielať e-maily vaším menom, ako záznamy overiť a ako ich nastaviť krok za krokom.",
+      "headline": "Test SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom",
+      "description": "Zadajte doménu a zistite, či môže niekto posielať e-maily vaším menom: kontrola SPF, DKIM, DMARC a DNSSEC zadarmo, s postupom nápravy.",
       "inLanguage": "sk",
       "mainEntityOfPage": {
         "@id": "https://sigel-industries.com/sk/spf-dkim-dmarc/#webpage"
@@ -95,7 +95,7 @@ twitter_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľv
         "@id": "https://sigel-industries.com/#organization"
       },
       "datePublished": "2026-12-05",
-      "dateModified": "2026-12-05"
+      "dateModified": "2026-12-30"
     },
     {
       "@type": "BreadcrumbList",
@@ -110,7 +110,7 @@ twitter_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľv
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom",
+          "name": "Test SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom",
           "item": "https://sigel-industries.com/sk/spf-dkim-dmarc/"
         }
       ]
@@ -118,8 +118,11 @@ twitter_description: 'Čo sú SPF, DKIM a DMARC, prečo bez nich môže ktokoľv
   ]
 }{% endblock %}
 {% block guide_crumb %}Bezpečnosť e-mailu{% endblock %}
-{% block guide_title %}SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom{% endblock %}
-{% block guide_lead %}Bez správne nastavených DNS záznamov môže podvodník poslať faktúru z vašej domény a príjemca nespozná rozdiel. Ako to funguje, ako to overiť a čo nastaviť.{% endblock %}
+{% block guide_title %}Test SPF, DKIM a DMARC: kto smie posielať e-maily vaším menom{% endblock %}
+{% block guide_lead %}Bez správne nastavených DNS záznamov môže podvodník poslať faktúru z vašej domény a príjemca nespozná rozdiel. Otestujte si doménu a nižšie nájdete, čo nastaviť.{% endblock %}
+{% block guide_hero_extra %}{% include "partials/mailtest.html" %}
+{{ super() }}{% endblock %}
+{% block scripts %}<script defer="" src="{{ asset('/mailtest.js') }}"></script>{% endblock %}
 {% block guide_body %}
 <p>E-mail vznikol v čase, keď sa nikto nepýtal, či je odosielateľ tým, za koho sa vydáva. Adresu v poli „Od“ môže do správy napísať ktokoľvek. SPF, DKIM a DMARC sú tri záznamy v DNS vašej domény, ktoré príjemcom povedia, ktoré servery smú za vašu doménu posielať poštu a čo robiť so správou, ktorá to nesplní.</p>
 <h2>Prečo to firmu zaujíma</h2>
@@ -148,7 +151,7 @@ v=DMARC1; p=reject</code></pre>
 <p>Stav zistíte v príkazovom riadku alebo v ľubovoľnom online nástroji pre DNS:</p>
 <pre><code>nslookup -type=txt vasafirma.sk
 nslookup -type=txt _dmarc.vasafirma.sk</code></pre>
-<p>Prvý príkaz ukáže SPF, druhý DMARC. DKIM sa overuje podľa selektora, ktorý vám povie poskytovateľ pošty, alebo v hlavičke prijatej správy (<code>DKIM-Signature: … s=selektor</code>).</p>
+<p>Najrýchlejšie to zistíte <a href="#mailtest">testom hore na stránke</a>. Prvý príkaz ukáže SPF, druhý DMARC. DKIM sa overuje podľa selektora, ktorý vám povie poskytovateľ pošty, alebo v hlavičke prijatej správy (<code>DKIM-Signature: … s=selektor</code>).</p>
 <h2>Postup nastavenia</h2>
 <ol>
 <li>spísať všetky služby, ktoré posielajú e-maily za vašu doménu,</li>

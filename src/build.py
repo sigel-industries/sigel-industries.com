@@ -237,6 +237,8 @@ def main():
         }
         if 'report-tab' in body:
             client['report'] = t['report']
+        if 'partials/mailtest.html' in body:
+            client['mailtest'] = t['mailtest']['js']
         if 'data-modal-target' in body:
             client['modal'] = t['modal']
         page = {key: meta.get(key) for key in FRONT_MATTER_KEYS}

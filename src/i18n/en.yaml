@@ -1161,6 +1161,9 @@ home_problems:
     title: Someone can send e-mail in your name
     why: Without a strict DMARC policy, a fake invoice from your domain arrives looking genuine.
     checks: SPF · DKIM · DMARC
+    link:
+      label: Test your domain for free
+      url: /en/spf-dkim-dmarc/#mailtest
   - level: high
     title: The certificate or domain expires
     why: Overnight the site shows a browser warning, and with the domain e-mail can stop working too.
@@ -1260,3 +1263,46 @@ home_platform:
     - 'Segment benchmark'
     - 'Where you stand, what the whole market looks like, and what holds for groups, markets and change over time.'
     - 'markets · groups · change over time'
+mailtest:
+  label: "Test your domain for free"
+  placeholder: "yourcompany.com"
+  button: "Run test"
+  note: "We only read public DNS records through Google Public DNS. Nothing is sent to your server. We store the tested domain, the result and the time (<a href=\"/en/privacy-policy.html\">privacy policy</a>)."
+  fix: "How to fix it: setup procedure"
+  fix_anchor: "setup-procedure"
+  next: "E-mail is only one part. The full audit also checks the technology, SEO, UX, accessibility and messaging of your website."
+  cta: "I want a full website audit"
+  noscript: "The test needs JavaScript."
+  js:
+    labels:
+      ok: "OK"
+      warn: "Warning"
+      bad: "Error"
+      unknown: "Not determined"
+    spf_missing: "The record is missing. Recipients have no list of servers allowed to send mail for your domain."
+    spf_multiple: "The domain has more than one SPF record. That is invalid and the check fails."
+    spf_reject: "Other servers are to be rejected (-all)."
+    spf_softfail: "Other servers are marked as suspicious (~all)."
+    spf_neutral: "The record says nothing about other servers (?all), so it does not protect."
+    spf_pass_all: "The record lets anyone send mail (+all)."
+    spf_no_all: "The record does not say what to do with other servers (the all ending is missing)."
+    dmarc_multiple: "The domain has more than one DMARC record, so none of them applies."
+    dmarc_reject: "Fake messages are to be rejected (p=reject)."
+    dmarc_quarantine: "Fake messages are to go to spam (p=quarantine)."
+    dmarc_reject_partial: "Fake messages are to be rejected, but the rule applies to only {pct}% of them."
+    dmarc_quarantine_partial: "Fake messages are to go to spam, but the rule applies to only {pct}% of them."
+    dmarc_none: "Monitoring only (p=none): fake messages are not blocked."
+    dmarc_invalid: "The record exists but has no valid policy."
+    dmarc_missing: "The record is missing. None of your rules stops a spoofed e-mail."
+    dkim_found: "Key found (selector {selector})."
+    dkim_unknown: "No key on the common selectors. This is not necessarily a fault: the mail provider chooses the selector."
+    dnssec_ok: "DNS answers for the domain are signed and verified."
+    dnssec_off: "Not enabled. The authenticity of the DNS records of the domain cannot be verified cryptographically."
+    summary_dmarc: "Your current setup does not yet stop a spoofed e-mail with your domain in the address."
+    summary_spf: "DMARC blocks, but SPF is not in order. Your own mail may end up in spam."
+    summary_ok: "Protection against abuse of your address is in place."
+    enter_domain: "Enter a domain, for example yourcompany.com."
+    reading: "Reading the DNS records of {domain}…"
+    not_found: "The domain {domain} does not exist. Check for a typo."
+    result_for: "Result for {domain}"
+    load_error: "The DNS records could not be loaded. Please try again."

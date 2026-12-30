@@ -1,8 +1,8 @@
 ---
 url: /en/spf-dkim-dmarc/
 lang: en
-title: 'SPF, DKIM and DMARC: Protect Your Domain From Abuse | SIGEL'
-description: 'What SPF, DKIM and DMARC are, why without them anyone can send e-mail in your name, how to check the records and how to set them up step by step.'
+title: 'Free SPF, DKIM and DMARC Test: Check Your Domain | SIGEL'
+description: 'Enter a domain and find out whether someone can send e-mail in your name: free SPF, DKIM, DMARC and DNSSEC check, with the steps to fix it.'
 robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 alternates:
   cs: /spf-dkim-dmarc/
@@ -10,11 +10,11 @@ alternates:
   en: /en/spf-dkim-dmarc/
   de: /de/spf-dkim-dmarc/
 og_type: article
-og_title: 'SPF, DKIM and DMARC: Protect Your Domain From Abuse | SIGEL'
-og_description: 'What SPF, DKIM and DMARC are, why without them anyone can send e-mail in your name, how to check the records and how to set them up step by step.'
-og_image_alt: 'SIGEL Web Intelligence — SPF, DKIM and DMARC: who may send e-mail in your name'
-twitter_title: 'SPF, DKIM and DMARC: Protect Your Domain From Abuse | SIGEL'
-twitter_description: 'What SPF, DKIM and DMARC are, why without them anyone can send e-mail in your name, how to check the records and how to set them up step by step.'
+og_title: 'Free SPF, DKIM and DMARC Test: Check Your Domain | SIGEL'
+og_description: 'Enter a domain and find out whether someone can send e-mail in your name: free SPF, DKIM, DMARC and DNSSEC check, with the steps to fix it.'
+og_image_alt: 'SIGEL Web Intelligence — SPF, DKIM and DMARC test'
+twitter_title: 'Free SPF, DKIM and DMARC Test: Check Your Domain | SIGEL'
+twitter_description: 'Enter a domain and find out whether someone can send e-mail in your name: free SPF, DKIM, DMARC and DNSSEC check, with the steps to fix it.'
 ---
 {% extends "guide.html" %}
 {% block jsonld %}{
@@ -67,8 +67,8 @@ twitter_description: 'What SPF, DKIM and DMARC are, why without them anyone can 
       "@type": "WebPage",
       "@id": "https://sigel-industries.com/en/spf-dkim-dmarc/#webpage",
       "url": "https://sigel-industries.com/en/spf-dkim-dmarc/",
-      "name": "SPF, DKIM and DMARC: Protect Your Domain From Abuse | SIGEL",
-      "description": "What SPF, DKIM and DMARC are, why without them anyone can send e-mail in your name, how to check the records and how to set them up step by step.",
+      "name": "Free SPF, DKIM and DMARC Test: Check Your Domain | SIGEL",
+      "description": "Enter a domain and find out whether someone can send e-mail in your name: free SPF, DKIM, DMARC and DNSSEC check, with the steps to fix it.",
       "isPartOf": {
         "@id": "https://sigel-industries.com/#website"
       },
@@ -90,7 +90,7 @@ twitter_description: 'What SPF, DKIM and DMARC are, why without them anyone can 
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "SPF, DKIM and DMARC: who may send e-mail in your name",
+          "name": "SPF, DKIM and DMARC test: who may send e-mail in your name",
           "item": "https://sigel-industries.com/en/spf-dkim-dmarc/"
         }
       ]
@@ -98,8 +98,11 @@ twitter_description: 'What SPF, DKIM and DMARC are, why without them anyone can 
   ]
 }{% endblock %}
 {% block guide_crumb %}E-mail security{% endblock %}
-{% block guide_title %}SPF, DKIM and DMARC: who may send e-mail in your name{% endblock %}
-{% block guide_lead %}Without correctly configured DNS records, a fraudster can send an invoice from your domain and the recipient cannot tell the difference. How it works, how to check it and what to set up.{% endblock %}
+{% block guide_title %}SPF, DKIM and DMARC test: who may send e-mail in your name{% endblock %}
+{% block guide_lead %}Without correctly configured DNS records, a fraudster can send an invoice from your domain and the recipient cannot tell the difference. Test your domain and see below what to set up.{% endblock %}
+{% block guide_hero_extra %}{% include "partials/mailtest.html" %}
+{{ super() }}{% endblock %}
+{% block scripts %}<script defer="" src="{{ asset('/mailtest.js') }}"></script>{% endblock %}
 {% block guide_body %}
 <p>E-mail was designed at a time when nobody asked whether the sender was who they claimed to be. Anyone can write any address into the “From” field. SPF, DKIM and DMARC are three records in your domain’s DNS that tell recipients which servers may send mail for your domain and what to do with a message that fails the check.</p>
 <h2>Why it matters to a company</h2>
@@ -127,7 +130,7 @@ v=DMARC1; p=reject</code></pre>
 <p>You can check the state on the command line or in any online DNS tool:</p>
 <pre><code>nslookup -type=txt yourcompany.com
 nslookup -type=txt _dmarc.yourcompany.com</code></pre>
-<p>The first command shows SPF, the second DMARC. DKIM is checked using the selector your mail provider gives you, or in the header of a received message (<code>DKIM-Signature: … s=selector</code>).</p>
+<p>The quickest way is the <a href="#mailtest">test at the top of the page</a>. The first command shows SPF, the second DMARC. DKIM is checked using the selector your mail provider gives you, or in the header of a received message (<code>DKIM-Signature: … s=selector</code>).</p>
 <h2>Setup procedure</h2>
 <ol>
 <li>list every service that sends e-mail for your domain,</li>

@@ -120,25 +120,7 @@ twitter_description: 'Zadejte doménu a zjistěte, jestli může někdo posílat
 {% block guide_crumb %}Bezpečnost e-mailu{% endblock %}
 {% block guide_title %}Test SPF, DKIM a DMARC: kdo smí posílat e-maily vaším jménem{% endblock %}
 {% block guide_lead %}Bez správně nastavených DNS záznamů může podvodník poslat fakturu z vaší domény a příjemce nepozná rozdíl. Otestujte si doménu a níže najdete, co nastavit.{% endblock %}
-{% block guide_hero_extra %}<div class="mailtest reveal" data-mailtest="" id="mailtest">
-<form novalidate="">
-<label for="mailtestDomain">Otestujte svou doménu zdarma</label>
-<div class="mailtest-row">
-<input autocapitalize="off" autocomplete="url" id="mailtestDomain" inputmode="url" name="domain" placeholder="vasefirma.cz" spellcheck="false" type="text"/>
-<button class="btn btn-primary" type="submit">Otestovat</button>
-</div>
-</form>
-<p class="mailtest-note">Čteme jen veřejné DNS záznamy přes službu Google Public DNS. Na váš server nic neposíláme. Testovanou doménu, výsledek a čas si ukládáme (<a href="/ochrana-osobnich-udaju.html">ochrana osobních údajů</a>).</p>
-<p aria-live="polite" class="mailtest-status" data-mailtest-status=""></p>
-<div data-mailtest-result="" hidden="">
-<p class="mailtest-verdict" data-mailtest-verdict=""></p>
-<ul class="mailtest-list" data-mailtest-list=""></ul>
-<p class="mailtest-fix" data-mailtest-fix=""><a href="#postup-nastaveni">Jak to opravit: postup nastavení</a></p>
-<p class="mailtest-next">E-mail je jen jedna část. Celý audit zkontroluje i techniku, SEO, UX, přístupnost a komunikaci webu.</p>
-<button class="btn btn-primary" data-mailtest-cta="" data-order-open="" data-track="mailtest" type="button">Chci audit celého webu</button>
-</div>
-<noscript><p class="mailtest-note">Test potřebuje zapnutý JavaScript.</p></noscript>
-</div>
+{% block guide_hero_extra %}{% include "partials/mailtest.html" %}
 {{ super() }}{% endblock %}
 {% block scripts %}<script defer="" src="{{ asset('/mailtest.js') }}"></script>{% endblock %}
 {% block guide_body %}

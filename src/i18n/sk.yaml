@@ -1182,6 +1182,9 @@ home_problems:
     title: Niekto môže posielať e-maily vaším menom
     why: Bez prísnej politiky DMARC dorazí podvodná faktúra z vašej domény ako pravá.
     checks: SPF · DKIM · DMARC
+    link:
+      label: Otestujte svoju doménu zadarmo
+      url: /sk/spf-dkim-dmarc/#mailtest
   - level: high
     title: Certifikát alebo doména expiruje
     why: Web cez noc ukáže varovanie prehliadača, s doménou môže prestať fungovať aj e-mail.
@@ -1343,3 +1346,46 @@ home_platform:
     - 'Segmentový benchmark'
     - 'Kde stojíte vy, ako vyzerá celý trh a čo platí pre skupiny, trhy aj vývoj v čase.'
     - 'trhy · skupiny · vývoj v čase'
+mailtest:
+  label: "Otestujte svoju doménu zadarmo"
+  placeholder: "vasafirma.sk"
+  button: "Otestovať"
+  note: "Čítame len verejné DNS záznamy cez službu Google Public DNS. Na váš server nič neposielame. Testovanú doménu, výsledok a čas si ukladáme (<a href=\"/sk/ochrana-osobnych-udajov.html\">ochrana osobných údajov</a>)."
+  fix: "Ako to opraviť: postup nastavenia"
+  fix_anchor: "postup-nastavenia"
+  next: "E-mail je len jedna časť. Celý audit skontroluje aj techniku, SEO, UX, prístupnosť a komunikáciu webu."
+  cta: "Chcem audit celého webu"
+  noscript: "Test potrebuje zapnutý JavaScript."
+  js:
+    labels:
+      ok: "V poriadku"
+      warn: "Pozor"
+      bad: "Chyba"
+      unknown: "Nezistené"
+    spf_missing: "Záznam chýba. Príjemcovia nemajú zoznam serverov, ktoré smú za vašu doménu posielať poštu."
+    spf_multiple: "Doména má viac SPF záznamov. To je neplatné a overenie zlyhá."
+    spf_reject: "Ostatné servery majú byť odmietnuté (-all)."
+    spf_softfail: "Ostatné servery sa označia ako podozrivé (~all)."
+    spf_neutral: "Záznam o ostatných serveroch nič nehovorí (?all), takže nechráni."
+    spf_pass_all: "Záznam dovoľuje posielať poštu komukoľvek (+all)."
+    spf_no_all: "Záznam nehovorí, čo s ostatnými servermi (chýba koncovka all)."
+    dmarc_multiple: "Doména má viac DMARC záznamov, takže sa neuplatní žiadny."
+    dmarc_reject: "Falošné správy majú byť odmietnuté (p=reject)."
+    dmarc_quarantine: "Falošné správy majú skončiť v spame (p=quarantine)."
+    dmarc_reject_partial: "Falošné správy majú byť odmietnuté, ale pravidlo platí len pre {pct} % z nich."
+    dmarc_quarantine_partial: "Falošné správy majú skončiť v spame, ale pravidlo platí len pre {pct} % z nich."
+    dmarc_none: "Len sledovanie (p=none): falošné správy sa neblokujú."
+    dmarc_invalid: "Záznam existuje, ale nemá platné pravidlo."
+    dmarc_missing: "Záznam chýba. Podľa vašich pravidiel nikto podvrhnutý e-mail nezastaví."
+    dkim_found: "Kľúč nájdený (selektor {selector})."
+    dkim_unknown: "Na bežných selektoroch kľúč nie je. Nemusí to byť chyba: selektor určuje poskytovateľ pošty."
+    dnssec_ok: "DNS odpovede pre doménu sú podpísané a overené."
+    dnssec_off: "Nie je zapnuté. Pravosť DNS záznamov domény sa nedá kryptograficky overiť."
+    summary_dmarc: "Podvrhnutý e-mail s vašou doménou v adrese zatiaľ vaše nastavenie nezastaví."
+    summary_spf: "DMARC blokuje, ale SPF nie je v poriadku. Vaša vlastná pošta môže končiť v spame."
+    summary_ok: "Ochrana pred zneužitím vašej adresy je nastavená."
+    enter_domain: "Zadajte doménu, napríklad vasafirma.sk."
+    reading: "Čítam DNS záznamy domény {domain}…"
+    not_found: "Doména {domain} neexistuje. Skontrolujte preklep."
+    result_for: "Výsledok pre {domain}"
+    load_error: "DNS záznamy sa nepodarilo načítať. Skúste to prosím znova."
