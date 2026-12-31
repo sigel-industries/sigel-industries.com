@@ -1306,3 +1306,18 @@ mailtest:
     not_found: "The domain {domain} does not exist. Check for a typo."
     result_for: "Result for {domain}"
     load_error: "The DNS records could not be loaded. Please try again."
+newsletter:
+  kicker: 'SIGEL newsletter'
+  title_guide: 'Be the first to know'
+  title_study: 'How will your industry do?'
+  text_guide: 'New market studies, practical guides and changes that affect company websites. Only what is worth reading. Unsubscribe with one click.'
+  text_study: 'Each study measures hundreds of websites in one industry. Subscribe and get the results of the next studies first. Unsubscribe with one click.'
+  label: Your e-mail
+  placeholder: you@company.com
+  button: 'Subscribe'
+  sending: Saving…
+  consent: 'By subscribing you agree to receive the Sigel, s.r.o. newsletter (studies, guides and offers) You can withdraw your consent at any time. <a href="{privacy}">Privacy policy</a>'
+  ok: 'Done. We will send you the news by e-mail.'
+  already: This e-mail is already subscribed. Thank you.
+  invalid: Please check the e-mail address.
+  error: Could not save. Please try again in a moment.

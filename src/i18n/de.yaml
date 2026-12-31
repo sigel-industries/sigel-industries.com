@@ -1308,3 +1308,18 @@ mailtest:
     not_found: "Die Domain {domain} existiert nicht. Prüfen Sie auf Tippfehler."
     result_for: "Ergebnis für {domain}"
     load_error: "Die DNS-Einträge konnten nicht geladen werden. Bitte versuchen Sie es erneut."
+newsletter:
+  kicker: 'SIGEL Newsletter'
+  title_guide: 'Als Erste erfahren'
+  title_study: 'Wie schneidet Ihre Branche ab?'
+  text_guide: 'Neue Marktstudien, praktische Leitfäden und Änderungen, die Firmenwebsites betreffen. Nur, was sich zu lesen lohnt. Abmeldung mit einem Klick.'
+  text_study: 'Jede Studie misst Hunderte Websites einer Branche. Melden Sie sich an und erhalten Sie die Ergebnisse der nächsten Studien als Erste. Abmeldung mit einem Klick.'
+  label: Ihre E-Mail
+  placeholder: sie@firma.de
+  button: 'Abonnieren'
+  sending: Wird gespeichert…
+  consent: 'Mit dem Absenden stimmen Sie dem Erhalt des Newsletters der Sigel, s.r.o. (Studien, Leitfäden und Angebote) zu. Sie können die Einwilligung jederzeit widerrufen. <a href="{privacy}">Datenschutz</a>'
+  ok: 'Fertig. Wir senden Ihnen die Neuigkeiten per E-Mail.'
+  already: Diese E-Mail ist bereits angemeldet. Danke.
+  invalid: Bitte prüfen Sie die E-Mail-Adresse.
+  error: Speichern fehlgeschlagen. Bitte versuchen Sie es gleich noch einmal.

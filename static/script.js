@@ -1301,3 +1301,55 @@ document.querySelectorAll('[data-hc]').forEach((root) => {
   mq.addEventListener?.('change', sync);
   sync();
 })();
+
+/* Newsletter sign-up (end of guides and studies): one row per e-mail in the private sheet via Apps Script.
+   POST as text/plain like the order form (a CORS simple request); the backend only appends, never reads out. */
+(() => {
+  const boxes = document.querySelectorAll('[data-newsletter]');
+  if (!boxes.length) return;
+  let endpoint = '';
+  try { endpoint = JSON.parse(document.getElementById('siteData').textContent).endpoint || ''; } catch (_) {}
+  const valid = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  boxes.forEach((box) => {
+    const form = box.querySelector('form');
+    const input = form.querySelector('input[name="email"]');
+    const btn = form.querySelector('button[type="submit"]');
+    const status = box.querySelector('[data-nl-status]');
+    const consent = box.querySelector('[data-nl-consent]');
+    const say = (msg, isError) => { status.textContent = msg; status.classList.toggle('is-error', !!isError); };
+    input.addEventListener('input', () => { input.setAttribute('aria-invalid', 'false'); if (status.classList.contains('is-error')) say('', false); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = input.value.trim();
+      if (!valid(email)) { input.setAttribute('aria-invalid', 'true'); say(box.dataset.msgInvalid, true); input.focus(); return; }
+      if (!endpoint) { say(box.dataset.msgError, true); return; }
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = box.dataset.msgSending;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            kind: 'newsletter',
+            email,
+            lang: document.documentElement.lang || '',
+            page: location.pathname,
+            source: box.dataset.nlSource || '',
+            consentText: consent ? consent.textContent.trim() : '',
+            website_extra: form.querySelector('input[name="website_extra"]')?.value || ''
+          })
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'failed');
+        box.classList.add('is-done');
+        say(data.already ? box.dataset.msgAlready : box.dataset.msgOk, false);
+        if (typeof window.gtag === 'function') window.gtag('event', 'newsletter_signup', { cta_source: box.dataset.nlSource || '' });
+      } catch (_) {
+        say(box.dataset.msgError, true);
+      } finally {
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
+  });
+})();
+

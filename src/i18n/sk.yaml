@@ -1389,3 +1389,18 @@ mailtest:
     not_found: "Doména {domain} neexistuje. Skontrolujte preklep."
     result_for: "Výsledok pre {domain}"
     load_error: "DNS záznamy sa nepodarilo načítať. Skúste to prosím znova."
+newsletter:
+  kicker: 'Newsletter SIGEL'
+  title_guide: 'Dozviete sa to ako prví'
+  title_study: 'Ako dopadne váš odbor?'
+  text_guide: 'Nové štúdie trhu, praktickí sprievodcovia a zmeny, ktoré sa týkajú firemných webov. Len to, čo má zmysel čítať. Odhlásite sa jedným klikom.'
+  text_study: 'Každá štúdia zmeria stovky webov jedného odboru. Prihláste sa a výsledky ďalších štúdií dostanete ako prví. Odhlásite sa jedným klikom.'
+  label: Váš e-mail
+  placeholder: vas@email.sk
+  button: 'Chcem odoberať'
+  sending: Ukladám…
+  consent: 'Odoslaním súhlasíte so zasielaním newslettera Sigel, s.r.o. (štúdie, sprievodcovia a ponuky) Súhlas môžete kedykoľvek odvolať. <a href="{privacy}">Ochrana osobných údajov</a>'
+  ok: 'Hotovo. Novinky vám pošleme e-mailom.'
+  already: Tento e-mail už odoberá. Ďakujeme.
+  invalid: Skontrolujte, prosím, e-mailovú adresu.
+  error: Nepodarilo sa uložiť. Skúste to, prosím, znova o chvíľu.

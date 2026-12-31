@@ -1,0 +1,20 @@
+{#- Newsletter sign-up box (guides and studies). Variant: set nl_variant = 'study' before include. Copy in i18n newsletter. -#}
+{%- set N = t.newsletter -%}
+{%- set nl_kind = nl_variant | default('guide') -%}
+<aside class="nl-box reveal" data-newsletter="" data-nl-source="{{ nl_kind }}" data-msg-sending="{{ N.sending }}" data-msg-ok="{{ N.ok }}" data-msg-already="{{ N.already }}" data-msg-invalid="{{ N.invalid }}" data-msg-error="{{ N.error }}" aria-labelledby="nl-title-{{ nl_kind }}">
+<div class="nl-copy">
+<p class="nl-kicker">{{ N.kicker }}</p>
+<h2 class="nl-title" id="nl-title-{{ nl_kind }}">{{ N['title_' ~ nl_kind] | replace('e-mail', '<span class="nl-nw">e-mail</span>') | replace('E-Mail', '<span class="nl-nw">E-Mail</span>') }}</h2>
+<p class="nl-text">{{ N['text_' ~ nl_kind] }}</p>
+</div>
+<form class="nl-form" novalidate="">
+<label class="sr-only" for="nl-email-{{ nl_kind }}">{{ N.label }}</label>
+<div class="nl-row">
+<input autocomplete="email" id="nl-email-{{ nl_kind }}" inputmode="email" name="email" placeholder="{{ N.placeholder }}" required="" type="email"/>
+<input aria-hidden="true" autocomplete="off" class="nl-hp" name="website_extra" tabindex="-1" type="text"/>
+<button class="btn btn-primary nl-btn" type="submit">{{ N.button }}</button>
+</div>
+<p class="nl-consent" data-nl-consent="">{{ N.consent | replace('{privacy}', t.chrome.privacy[0]) }}</p>
+<p aria-live="polite" class="nl-status" data-nl-status=""></p>
+</form>
+</aside>

@@ -158,6 +158,10 @@ function doPost(e) {
       return handleInquiry_(payload);
     }
 
+    if (payload.kind === "newsletter") {
+      return json_(handleNewsletter_(payload));
+    }
+
     const normalized = normalizeIncomingPayload_(payload);
 
     const sheet = getOrCreateSheet_();
@@ -181,6 +185,53 @@ function doPost(e) {
       ok: false,
       error: String(err && err.message ? err.message : err)
     });
+  }
+}
+
+/* =========================
+   NEWSLETTER SIGN-UPS
+   The web can only append a sign-up here; nothing in this script reads the list back out.
+========================= */
+
+const NEWSLETTER_SHEET_NAME = "SIGEL Newsletter";
+const NEWSLETTER_HEADERS = ["receivedAt", "email", "lang", "page", "source", "consentText"];
+
+function handleNewsletter_(payload) {
+  const email = String(payload.email || "").trim().toLowerCase().slice(0, 254);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return { ok: false, error: "invalid_email" };
+  }
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    let sheet = ss.getSheetByName(NEWSLETTER_SHEET_NAME);
+    if (!sheet) {
+      sheet = ss.insertSheet(NEWSLETTER_SHEET_NAME);
+      sheet.getRange(1, 1, 1, NEWSLETTER_HEADERS.length).setValues([NEWSLETTER_HEADERS]);
+      sheet.setFrozenRows(1);
+    }
+
+    const last = sheet.getLastRow();
+    if (last > 1) {
+      const known = sheet.getRange(2, 2, last - 1, 1).getValues()
+        .some((r) => String(r[0] || "").trim().toLowerCase() === email);
+      if (known) return { ok: true, already: true };
+    }
+
+    const clip = (v, n) => String(v || "").trim().slice(0, n);
+    sheet.appendRow([
+      Utilities.formatDate(new Date(), "Europe/Prague", "yyyy-MM-dd HH:mm:ss"),
+      email,
+      clip(payload.lang, 8),
+      clip(payload.page, 300),
+      clip(payload.source, 20),
+      clip(payload.consentText, 600)
+    ]);
+    return { ok: true, already: false };
+  } finally {
+    lock.releaseLock();
   }
 }
 
