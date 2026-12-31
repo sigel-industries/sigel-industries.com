@@ -1316,7 +1316,7 @@ newsletter:
   placeholder: you@company.com
   button: 'Subscribe'
   sending: Saving…
-  consent: 'By subscribing you agree to receive the Sigel, s.r.o. newsletter (studies, guides and offers) You can withdraw your consent at any time. <a href="{privacy}">Privacy policy</a>'
+  consent: 'By subscribing you agree to receive the Sigel, s.r.o. newsletter (studies, guides and offers). You can withdraw your consent at any time. <a href="{privacy}">Privacy policy</a>'
   ok: 'Done. We will send you the news by e-mail.'
   already: This e-mail is already subscribed. Thank you.
   invalid: Please check the e-mail address.

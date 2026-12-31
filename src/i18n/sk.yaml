@@ -1399,7 +1399,7 @@ newsletter:
   placeholder: vas@email.sk
   button: 'Chcem odoberať'
   sending: Ukladám…
-  consent: 'Odoslaním súhlasíte so zasielaním newslettera Sigel, s.r.o. (štúdie, sprievodcovia a ponuky) Súhlas môžete kedykoľvek odvolať. <a href="{privacy}">Ochrana osobných údajov</a>'
+  consent: 'Odoslaním súhlasíte so zasielaním newslettera Sigel, s.r.o. (štúdie, sprievodcovia a ponuky). Súhlas môžete kedykoľvek odvolať. <a href="{privacy}">Ochrana osobných údajov</a>'
   ok: 'Hotovo. Novinky vám pošleme e-mailom.'
   already: Tento e-mail už odoberá. Ďakujeme.
   invalid: Skontrolujte, prosím, e-mailovú adresu.

@@ -1411,7 +1411,7 @@ newsletter:
   placeholder: vas@email.cz
   button: 'Chci odebírat'
   sending: Ukládám…
-  consent: 'Odesláním souhlasíte se zasíláním newsletteru Sigel, s.r.o. (studie, průvodci a nabídky) Souhlas můžete kdykoli odvolat. <a href="{privacy}">Ochrana osobních údajů</a>'
+  consent: 'Odesláním souhlasíte se zasíláním newsletteru Sigel, s.r.o. (studie, průvodci a nabídky). Souhlas můžete kdykoli odvolat. <a href="{privacy}">Ochrana osobních údajů</a>'
   ok: 'Hotovo. Novinky vám pošleme e-mailem.'
   already: Tento e-mail už odebírá. Děkujeme.
   invalid: Zkontrolujte prosím e-mailovou adresu.
